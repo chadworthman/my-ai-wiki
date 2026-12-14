@@ -21,9 +21,13 @@ export default async function News() {
   const freshTerms = await db.terms.list({ where: { fresh: 1 }, limit: 50 });
   const freshModels = await db.models.list({ where: { fresh: 1 }, limit: 50 });
   const freshProducts = await db.products.list({ where: { fresh: 1 }, limit: 50 });
-  const freshSurfaces = await db.surfaces.list({ where: { fresh: 1 }, limit: 50 });
-  const freshFeatures = await db.features.list({ where: { fresh: 1 }, limit: 50 });
+  const freshSurfaces = await db.surfaces.list({ where: { fresh: 1 }, limit: 500 });
+  const freshFeatures = await db.features.list({ where: { fresh: 1 }, limit: 1000 });
   const freshLinks = await db.links.list({ where: { fresh: 1 }, limit: 50 });
+  const sheetNames: string[] = freshSurfaces.map((x) => x.vendor).concat(freshFeatures.map((x) => x.vendor));
+  const uniq: string[] = [];
+  for (const r of sheetNames) if (uniq.indexOf(r) < 0) uniq.push(r);
+  const sheetVendors = uniq.map((name) => ({ name: name, n: sheetNames.filter((r) => r === name).length })).sort((a, b) => b.n - a.n);
   const freshCount = freshTerms.length + freshModels.length + freshProducts.length + freshSurfaces.length + freshFeatures.length + freshLinks.length;
 
   return (
@@ -31,17 +35,24 @@ export default async function News() {
       <main>
         {lastCheck && <p class="checked solo">updated <b>{lastCheck.checkedOn}</b></p>}
         {freshCount > 0 && (
-          <section class="box fresh">
-            <h2>updated this week · {freshCount}</h2>
-            <div class="freshrow">
-              {freshModels.map((m) => <a href="/models">{m.name}</a>)}
-              {freshProducts.map((p) => <a href={"/p/" + p.slug}>{p.name}</a>)}
-              {freshTerms.map((t) => <a href={"/t/" + t.slug}>{t.term}</a>)}
-              {freshSurfaces.map((s) => <a href={"/cheatsheets?v=" + encodeURIComponent(s.vendor)}>{s.name}</a>)}
-              {freshFeatures.map((x) => <a href={"/cheatsheets?v=" + encodeURIComponent(x.vendor)}>{x.product}: {x.name}</a>)}
-              {freshLinks.map((l) => <a href={l.url} rel="noopener" target="_blank">{l.title}</a>)}
-            </div>
-          </section>
+          <p class="freshline">
+            <b>new on the wiki this week</b>
+            {freshModels.length > 0 && (
+              <span><i>models</i> {freshModels.map((m) => <a href="/models">{m.name}</a>)}</span>
+            )}
+            {freshTerms.length > 0 && (
+              <span><i>terms</i> {freshTerms.map((t) => <a href={"/t/" + t.slug}>{t.term}</a>)}</span>
+            )}
+            {freshProducts.length > 0 && (
+              <span><i>products</i> {freshProducts.map((p) => <a href={"/p/" + p.slug}>{p.name}</a>)}</span>
+            )}
+            {sheetVendors.length > 0 && (
+              <span><i>cheat sheets</i> {sheetVendors.map((v) => <a href={"/cheatsheets?v=" + encodeURIComponent(v.name)}>{v.name} <em>{v.n}</em></a>)}</span>
+            )}
+            {freshLinks.length > 0 && (
+              <span><i>links</i> <a href="/links">{freshLinks.length} new</a></span>
+            )}
+          </p>
         )}
         <div class="news" style={{ gridTemplateColumns: "repeat(" + BUCKETS.filter((b) => all.some((s) => s.bucket === b.key)).length + ", minmax(0, 1fr))" }}>
           {BUCKETS.filter((b) => all.some((s) => s.bucket === b.key)).map((b) => (

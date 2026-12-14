@@ -945,3 +945,10 @@ body { padding: 0 !important; }
 .mustwhy { color: var(--dim); }
 .musthow { display: block; margin-top: 4px; padding: 5px 8px; border-radius: 6px; background: color-mix(in srgb, var(--text) 6%, transparent); font-size: 12px; white-space: pre-wrap; word-break: break-word; }
 @media print { .mustgrid { grid-template-columns: repeat(3, 1fr); } }
+/* news: compact "new on the wiki" line */
+.freshline { margin: 0 0 14px; font-size: 13px; line-height: 1.9; color: var(--dim); }
+.freshline > b { color: var(--text); margin-right: 10px; }
+.freshline > span { margin-right: 14px; }
+.freshline i { font-style: normal; color: var(--dim); margin-right: 4px; }
+.freshline a { margin-right: 8px; white-space: nowrap; }
+.freshline em { font-style: normal; color: var(--dim); font-size: 11.5px; }
