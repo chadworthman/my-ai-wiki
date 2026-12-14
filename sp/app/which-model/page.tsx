@@ -20,7 +20,7 @@ export default async function WhichModel() {
   for (const p of await db.products.list({ orderBy: { sort: "asc" }, limit: 500 })) {
     if (!p.roles) continue;
     const price = p.priceUsage || "";
-    prods.push({ slug: p.slug, name: p.name, what: p.what.length > 90 ? p.what.slice(0, 88) + "…" : p.what, icon: p.icon || "", price: price.length > 90 ? price.slice(0, 88) + "…" : price, roles: p.roles || "" });
+    prods.push({ slug: p.slug, name: p.name, what: p.what.length > 90 ? p.what.slice(0, 88) + "…" : p.what, icon: p.icon || "", price: price.length > 90 ? price.slice(0, 88) + "…" : price, roles: p.roles || "", free: p.priceModel === "free" || (p.freeTier || "").toLowerCase().indexOf("open") >= 0 ? 1 : 0 });
   }
   return (
     <Shell tab="models" q="">

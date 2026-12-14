@@ -18,7 +18,7 @@ export type WizModel = {
   ollama: string;
 };
 
-export type WizProduct = { slug: string; name: string; what: string; icon: string; price: string; roles: string };
+export type WizProduct = { slug: string; name: string; what: string; icon: string; price: string; roles: string; free: number };
 
 // "Which model should I use?": pick what the project needs (or a preset), get ranked models plus the
 // voice / image / video products to pair them with.
@@ -117,7 +117,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
   const pairs = products
     .map((p) => ({ p: p, n: wantRoles.filter((r) => ("," + p.roles + ",").indexOf("," + r + ",") >= 0).length }))
     .filter((x) => x.n > 0)
-    .sort((a, b) => b.n - a.n)
+    .sort((a, b) => ((openOnly || local) ? b.p.free - a.p.free : 0) || b.n - a.n)
     .map((x) => x.p)
     .slice(0, 8);
 
@@ -230,7 +230,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
             {pairs.map((p) => (
               <a key={p.slug} href={"/p/" + p.slug} class="pairrow">
                 {p.icon !== "" && <img src={p.icon} alt="" width="18" height="18" />}
-                <span><b>{p.name}</b><small>{p.price !== "" ? p.price : p.what}</small></span>
+                <span><b>{p.name}</b>{p.free === 1 && <em class="freeb">free · self-host</em>}<small>{p.price !== "" ? p.price : p.what}</small></span>
               </a>
             ))}
           </div>
