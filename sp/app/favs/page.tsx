@@ -1,14 +1,6 @@
-import { Shell } from "../../components/ui";
-import { FavList } from "../../components/FavList";
+import { redirect } from "spacepress/app";
 
-export const metadata = { title: "my-ai-wiki · favourites" };
-
+// Favourites were removed; keep old links working.
 export default function Favs() {
-  return (
-    <Shell tab="favs" q="">
-      <main>
-        <FavList />
-      </main>
-    </Shell>
-  );
+  return redirect("/");
 }

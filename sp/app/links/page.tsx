@@ -1,7 +1,6 @@
 import { db } from "spacepress/server";
 import { Shell } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
-import { FavStar } from "../../components/FavStar";
 
 export const metadata = { title: "my-ai-wiki · links" };
 
@@ -43,7 +42,7 @@ export default async function Links() {
               <ul class="linklist">
                 {all.filter((l) => l.grp === g.key).map((l) => (
                   <li class={l.star ? "star" : ""}>
-                    <span class="tcell">{l.icon && <img class="ico" src={l.icon} alt="" width="18" height="18" loading="lazy" />}<FavStar id={"link:" + l.url} kind="link" title={l.title} href={l.url} /><a href={l.url} rel="noopener" target="_blank">{l.title}</a><NewBadge on={l.fresh} /></span>
+                    <span class="tcell">{l.icon && <img class="ico" src={l.icon} alt="" width="18" height="18" loading="lazy" />}<a href={l.url} rel="noopener" target="_blank">{l.title}</a><NewBadge on={l.fresh} /></span>
                     <span class="host">{l.url.replace("https://github.com/", "")}</span>
                     {l.note && <span class="note">{l.note}</span>}
                   </li>
@@ -60,7 +59,7 @@ export default async function Links() {
               <ul class="linklist">
                 {all.filter((l) => l.grp === g.key).map((l) => (
                   <li class={l.star ? "star" : ""}>
-                    <span class="tcell">{l.icon && <img class="ico" src={l.icon} alt="" width="18" height="18" loading="lazy" />}<FavStar id={"link:" + l.url} kind="link" title={l.title} href={l.url} /><a href={l.url} rel="noopener" target="_blank">{l.title}</a><NewBadge on={l.fresh} /></span>
+                    <span class="tcell">{l.icon && <img class="ico" src={l.icon} alt="" width="18" height="18" loading="lazy" />}<a href={l.url} rel="noopener" target="_blank">{l.title}</a><NewBadge on={l.fresh} /></span>
                     <span class="host">{host(l.url)}</span>
                     {l.note && <span class="note">{l.note}</span>}
                   </li>

@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Shell } from "../../components/ui";
+import { Shell, SubNav, SUB_NEWS } from "../../components/ui";
 import { TlRow, TlStar } from "../../components/Timeline";
 import type { Ev } from "../../components/Timeline";
 import type { Ref } from "../../components/ui";
@@ -67,8 +67,9 @@ export default async function Timeline({ search: params }: PageProps<typeof sear
   };
 
   return (
-    <Shell tab="timeline" q="">
+    <Shell tab="news" q="">
       <main>
+        <SubNav items={SUB_NEWS} on="history" />
         <div class="bar" id="tltop">
           <input type="checkbox" id="tlf" class="tlf-toggle" />
           <label for="tlf" class="tlf-label">filters{k !== "" || lab !== "" ? " · " + [k, lab].filter((x) => x !== "").join(", ") : ""}</label>

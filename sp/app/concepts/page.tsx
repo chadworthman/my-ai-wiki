@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { Shell } from "../../components/ui";
+import { Shell, SubNav, SUB_GLOSSARY } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · concepts" };
@@ -9,8 +9,9 @@ export const metadata = { title: "my-ai-wiki · concepts" };
 export default async function Concepts() {
   const rows = await db.concepts.list({ orderBy: { sort: "asc" }, limit: 200 });
   return (
-    <Shell tab="concepts" q="">
+    <Shell tab="glossary" q="">
       <main class="cpage">
+        <SubNav items={SUB_GLOSSARY} on="concepts" />
         <div class="cviewers">
           {rows.map((c) => (
             <section class="cview" id={c.slug} aria-label={c.title}>

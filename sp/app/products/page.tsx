@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Shell, asOf, live, SHELF } from "../../components/ui";
+import { Shell, SubNav, SUB_PRODUCTS, asOf, live, SHELF } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · products" };
@@ -31,26 +31,6 @@ function usd(n: number | null | undefined): string {
   if (n === null || n === undefined) return "";
   return n === 0 ? "$0" : "$" + String(n);
 }
-
-const VENDORS = [
-  { name: "Anthropic", logo: "/logos/anthropic.com.png" },
-  { name: "OpenAI", logo: "/logos/openai.com.png" },
-  { name: "Google", logo: "/logos/deepmind.google.png" },
-  { name: "xAI", logo: "/logos/x.ai.png" },
-  { name: "Meta", logo: "/logos/meta.com.png" },
-  { name: "Microsoft", logo: "/logos/microsoft.com.png" },
-  { name: "Others", logo: "" },
-];
-
-// Section bands for the across-companies matrix; categories not listed fall into "other".
-const EQSECTIONS = [
-  { name: "apps & agents", cats: ["chat assistant app", "desktop app", "always-on / proactive agent", "AI browser / browser agent"] },
-  { name: "coding", cats: ["coding agent: terminal", "coding agent: IDE", "coding agent: cloud / async", "app builder"] },
-  { name: "research & work", cats: ["deep research", "grounded notebook", "office & workspace integration"] },
-  { name: "build with it", cats: ["agent SDK / framework", "tool protocol & connectors"] },
-  { name: "models", cats: ["frontier model", "small fast model", "open-weights model"] },
-  { name: "media & voice", cats: ["image generation", "video generation", "realtime voice", "text-to-speech"] },
-];
 
 type ApiRow = { name: string; href: string; icon: string; what: string; inP: string; outP: string; unit: string; note: string; kind: string; lic: string };
 
@@ -85,17 +65,7 @@ function money(v: string | null | undefined): string {
 export default async function Products({ search: params }: PageProps<typeof search>) {
   const costs = params.view === "costs";
   const api = params.view === "api";
-  const matrix = params.view === "matrix";
-  const equiv = (matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : []).filter((e) => live(e.verifiedOn || "", e.createdAt || "", SHELF.equivalents));
-  const checks = await db.checks.list({ orderBy: { id: "desc" }, limit: 1 });
-  const lastCheck = checks[0];
-  const lastRun = lastCheck ? lastCheck.checkedOn : "";
-  const cats: string[] = [];
-  for (const e of equiv) if (cats.indexOf(e.category) < 0) cats.push(e.category);
-  const listed: string[] = [];
-  for (const sec of EQSECTIONS) for (const c of sec.cats) listed.push(c);
-  const eqSecs = EQSECTIONS.concat([{ name: "other", cats: cats.filter((c) => listed.indexOf(c) < 0) }]).filter((sec) => cats.some((c) => sec.cats.indexOf(c) >= 0));
-  const view = costs ? "costs" : api ? "api" : matrix ? "matrix" : "";
+  const view = costs ? "costs" : api ? "api" : "";
   const kindF = params.kind || "";
   const licF = "";
   const qs = (v: string, kk: string, ll: string, so: string): string => {
@@ -131,20 +101,19 @@ export default async function Products({ search: params }: PageProps<typeof sear
   return (
     <Shell tab="products" q="">
       <main>
+        <SubNav items={SUB_PRODUCTS} on="products" />
         <div class="bar pbar">
           <div class="seg" role="group" aria-label="Compare">
             <a href={qs("", kindF, "", "")} class={view === "" ? "on" : ""}>browse</a>
             <a href={qs("costs", kindF, "", "")} class={costs ? "on" : ""}>plans</a>
             <a href={qs("api", kindF, "", "")} class={api ? "on" : ""}>API prices</a>
-            <a href="/products?view=matrix" class={matrix ? "on" : ""}>across companies</a>
           </div>
           <span class="where">
-            showing: {matrix ? "the same kind of product, company by company" : costs ? "subscription plans" : api ? "API prices" : "all products"}
+            showing: {costs ? "subscription plans" : api ? "API prices" : "all products"}
             {kindF !== "" ? " · " + (kindF === "model" ? "models" : kindF) : ""}
             {kindF !== "" && <a href={qs(view, "", "", "")}> · clear</a>}
           </span>
         </div>
-        {!matrix && (
         <div class="pfilters">
         <nav class="quick" aria-label="Quick comparisons">
           <span class="dim">compare:</span>
@@ -163,47 +132,6 @@ export default async function Products({ search: params }: PageProps<typeof sear
           ))}
         </nav>
         </div>
-        )}
-        {matrix && equiv.length === 0 && <p class="empty">Comparison table loading soon.</p>}
-        {matrix && equiv.length > 0 && <p class="hint pricenote"><b class="asof">As of {asOf([lastRun])}.</b> Plan qualifiers in a cell (e.g. "Pro+ plans") can change: check the vendor before buying.</p>}
-        {matrix && equiv.length > 0 && (
-          <section class="box eqbox">
-            <table class="eq">
-              <thead>
-                <tr>
-                  <th></th>
-                  {VENDORS.map((v) => (
-                    <th>
-                      {v.logo !== "" && <img class="ico" src={v.logo} alt="" width="16" height="16" />}{v.name}
-                      <span class="eqcov">{cats.filter((c) => equiv.some((e) => e.category === c && e.vendor === v.name)).length} of {cats.length}</span>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              {eqSecs.map((sec) => (
-                <tbody>
-                  <tr class="eqband"><th colspan="8">{sec.name}</th></tr>
-                  {cats.filter((c) => sec.cats.indexOf(c) >= 0).map((c) => (
-                    <tr class="eqr">
-                      <th scope="row">{c}</th>
-                      {VENDORS.map((v) => (
-                        <td data-k={v.name}>
-                          {equiv.filter((e) => e.category === c && e.vendor === v.name).map((e) => (
-                            <span class="eqi">
-                              {e.href ? <a href={e.href}>{e.icon && <img class="eqico" src={e.icon} alt="" width="16" height="16" loading="lazy" />}{e.name}</a> : <span>{e.icon && <img class="eqico" src={e.icon} alt="" width="16" height="16" loading="lazy" />}{e.name}</span>}
-                              {e.note && <span class="eqn">{e.note}</span>}
-                            </span>
-                          ))}
-                          {!equiv.some((e) => e.category === c && e.vendor === v.name) && <span class="eqnone">none</span>}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              ))}
-            </table>
-          </section>
-        )}
         {costs && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
         {api && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
         {costs && (
@@ -262,7 +190,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
         ))}
         {api && apiShown.length === 0 && <p class="empty">No normalized API prices for this filter yet.</p>}
         {costs && shown.filter((p) => p.priceModel).length === 0 && <p class="empty">No pricing for this filter yet.</p>}
-        {!costs && !api && !matrix && (
+        {!costs && !api && (
         <div class="pgroups">
         {KINDS.filter((k) => k.label !== "" && shown.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
           <section class={shown.filter((p) => match(p.kind, k.key)).length > 2 ? "pgroup big" : "pgroup small"}>

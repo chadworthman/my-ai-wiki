@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { Linked, Shell, short } from "../../components/ui";
+import { Linked, Shell, SubNav, SUB_NEWS, short } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
 
@@ -33,6 +33,7 @@ export default async function News() {
   return (
     <Shell tab="news" q="">
       <main>
+        <SubNav items={SUB_NEWS} on="news" />
         {lastCheck && <p class="checked solo">updated <b>{lastCheck.checkedOn}</b></p>}
         {freshCount > 0 && (
           <p class="freshline">

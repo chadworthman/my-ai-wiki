@@ -152,6 +152,21 @@ export function NewBadge({ on }: { on: number }) {
   return on ? <span class="newb" title="changed in the last 7 days">new</span> : <span></span>;
 }
 
+// Second-level views inside a tab (products · cheat sheets, terms · concepts, news · history).
+export function SubNav({ items, on }: { items: { href: string; label: string }[]; on: string }) {
+  return (
+    <nav class="subnav" aria-label="View">
+      {items.map((x) => (
+        <a href={x.href} class={x.label === on ? "on" : ""}>{x.label}</a>
+      ))}
+    </nav>
+  );
+}
+
+export const SUB_PRODUCTS = [{ href: "/products", label: "products" }, { href: "/cheatsheets", label: "cheat sheets" }];
+export const SUB_GLOSSARY = [{ href: "/glossary", label: "terms" }, { href: "/concepts", label: "concepts" }];
+export const SUB_NEWS = [{ href: "/news", label: "news" }, { href: "/timeline", label: "history" }];
+
 export function Shell({ tab, q, children }: { tab: string; q: string; children: JSX.Element }) {
   return (
     <div class="wrap">
@@ -165,15 +180,11 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><b class="wm">my-ai-<span>wiki</span></b></a>
         <nav class="tabs" aria-label="Sections">
           <a href="/" class={tab === "map" ? "on" : ""}>map</a>
-          <a href="/glossary" class={tab === "glossary" ? "on" : ""}>glossary</a>
           <a href="/models" class={tab === "models" ? "on" : ""}>models</a>
           <a href="/products" class={tab === "products" ? "on" : ""}>products</a>
-          <a href="/cheatsheets" class={tab === "cheatsheets" ? "on" : ""}>cheat sheets</a>
+          <a href="/glossary" class={tab === "glossary" ? "on" : ""}>glossary</a>
           <a href="/news" class={tab === "news" ? "on" : ""}>news</a>
-          <a href="/concepts" class={tab === "concepts" ? "on" : ""}>concepts</a>
-          <a href="/timeline" class={tab === "timeline" ? "on" : ""}>timeline</a>
           <a href="/links" class={tab === "links" ? "on" : ""}>links</a>
-          <a href="/favs" class={tab === "favs" ? "on" : ""}>★ favs</a>
         </nav>
         <form class="search" action="/find" method="get" role="search">
           <SiteSearch q={q} />

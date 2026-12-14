@@ -1,9 +1,8 @@
 import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Linked, Shell, lines, paragraphs } from "../../../components/ui";
-import { asOf, live, SHELF } from "../../../components/ui";
+import { asOf, live, SHELF, short } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
-import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
 
 export async function metadata({ params }: { params: { slug: string } }) {
@@ -25,12 +24,25 @@ export default async function Product({ params }: { params: { slug: string } }) 
   const refs: Ref[] = [];
   for (const r of all) refs.push({ term: r.term, slug: r.slug });
   const others = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
+  // the company's cheat sheet, if it has a full one (same 8-row bar as /cheatsheets)
+  const surfaces = await db.surfaces.list({ orderBy: { sort: "asc" }, limit: 500 });
+  const features = await db.features.list({ orderBy: { sort: "asc" }, limit: 2000 });
+  const ess = await db.essentials.list({ orderBy: { sort: "asc" }, limit: 500 });
+  const sheetVendors: string[] = [];
+  for (const x of surfaces) if (sheetVendors.indexOf(x.vendor) < 0) sheetVendors.push(x.vendor);
+  for (const x of features) if (sheetVendors.indexOf(x.vendor) < 0) sheetVendors.push(x.vendor);
+  for (const x of ess) if (sheetVendors.indexOf(x.vendor) < 0) sheetVendors.push(x.vendor);
+  const words = (p.maker + " " + p.name).toLowerCase().split("(").join(" ").split(")").join(" ").split(",").join(" ").split(".").join(" ").split(" ");
+  const sheet = sheetVendors
+    .filter((v) => words.indexOf(v.toLowerCase().split(" ")[0] || "") >= 0)
+    .filter((v) => surfaces.filter((x) => x.vendor === v).length + features.filter((x) => x.vendor === v).length + ess.filter((x) => x.vendor === v).length >= 8)
+    .concat([""])[0] || "";
 
   return (
     <Shell tab="products" q="">
       <main class="page wide">
         <p class="crumb"><a href="/products">products</a> / {p.maker}</p>
-        <h1>{p.icon && <img class="ico big" src={p.icon} alt="" width="32" height="32" />}{p.name} <FavStar id={"product:" + p.slug} kind="product" title={p.name} href={"/p/" + p.slug} /> <NewBadge on={p.fresh} /></h1>
+        <h1>{p.icon && <img class="ico big" src={p.icon} alt="" width="32" height="32" />}{p.name} <NewBadge on={p.fresh} /></h1>
         <p class="lede"><Linked text={p.what} refs={refs} self="" /></p>
         {p.image && (
           <figure class="hero">
@@ -78,6 +90,12 @@ export default async function Product({ params }: { params: { slug: string } }) 
                   {p.pricingUrl && <li><a href={p.pricingUrl} rel="noopener" target="_blank">official pricing</a></li>}
                 </ul>
               </section>
+            )}
+            {sheet !== "" && (
+              <a class="box sheetlink" href={"/cheatsheets?v=" + encodeURIComponent(sheet)}>
+                <b>{short(sheet)} cheat sheet</b>
+                <span>surfaces, features and the setup most users should try</span>
+              </a>
             )}
             <section class="box">
               <h2>facts</h2>

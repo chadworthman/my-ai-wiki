@@ -30,7 +30,7 @@ const TABLES = ["terms", "concepts", "models", "checks", "links", "stories", "co
 const META = new Set(["author", "createdAt", "updatedAt", "deletedAt", "deletedBy", "deletedGroup", "_live"]);
 const CAPS = { day: 8, week: 12, month: 15 };
 // Tables that carry verifiedOn/changedOn/fresh, with re-check intervals in days.
-const AUDIT = { events: 90, models: 1, products: 5, surfaces: 5, features: 5, equivalents: 5, essentials: 7, links: 30, compares: 60, concepts: 60, terms: 60 };
+const AUDIT = { events: 90, models: 1, products: 5, surfaces: 5, features: 5, essentials: 7, links: 30, compares: 60, concepts: 60, terms: 60 };
 const QUIET = new Set(["id", "verifiedOn", "changedOn", "fresh", "sort", "bucket", "score", "icon", "image"]);
 const today = () => now().slice(0, 10);
 const daysAgo = (d) => Math.round((Date.parse(today()) - Date.parse(d)) / 86400000);

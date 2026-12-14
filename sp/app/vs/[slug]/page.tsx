@@ -2,7 +2,6 @@ import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Linked, Shell, cells, lines } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
-import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
 
 export async function metadata({ params }: { params: { slug: string } }) {
@@ -26,7 +25,6 @@ export default async function Compare({ params }: { params: { slug: string } }) 
           {c.aSlug ? <a href={"/t/" + c.aSlug}>{c.a}</a> : <span>{c.a}</span>}
           <span class="vs">vs</span>
           {c.bSlug ? <a href={"/t/" + c.bSlug}>{c.b}</a> : <span>{c.b}</span>}
-          <FavStar id={"compare:" + c.slug} kind="compare" title={c.a + " vs " + c.b} href={"/vs/" + c.slug} />
           <NewBadge on={c.fresh} />
         </h1>
         <p class="lede"><Linked text={c.summary} refs={refs} self="" /></p>

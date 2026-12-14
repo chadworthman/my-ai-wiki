@@ -2,7 +2,6 @@ import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Article, Linked, Shell, cells, csv, lines } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
-import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
 
 export async function metadata({ params }: { params: { slug: string } }) {
@@ -40,7 +39,7 @@ export default async function Term({ params }: { params: { slug: string } }) {
     <Shell tab="glossary" q="">
       <main class="page">
         <p class="crumb"><a href="/glossary">glossary</a> / <a href={"/glossary?cat=" + t.category}>{t.category}</a></p>
-        <h1>{t.term} <FavStar id={"term:" + t.slug} kind="term" title={t.term} href={"/t/" + t.slug} /> <NewBadge on={t.fresh} /></h1>
+        <h1>{t.term} <NewBadge on={t.fresh} /></h1>
         <div class="cols">
         <div>
         <p class="lede"><Linked text={t.short} refs={refs} self={t.slug} /></p>

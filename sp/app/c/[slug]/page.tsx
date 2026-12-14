@@ -2,7 +2,6 @@ import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Article, Linked, Shell, csv } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
-import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
 
 export async function metadata({ params }: { params: { slug: string } }) {
@@ -24,10 +23,10 @@ export default async function Concept({ params }: { params: { slug: string } }) 
   const others = await db.concepts.list({ orderBy: { sort: "asc" }, limit: 200 });
 
   return (
-    <Shell tab="concepts" q="">
+    <Shell tab="glossary" q="">
       <main class="page wide">
         <p class="crumb"><a href="/concepts">concepts</a></p>
-        <h1>{c.title} <FavStar id={"concept:" + c.slug} kind="concept" title={c.title} href={"/c/" + c.slug} /> <NewBadge on={c.fresh} /></h1>
+        <h1>{c.title} <NewBadge on={c.fresh} /></h1>
         <p class="lede"><Linked text={c.summary} refs={refs} self="" /></p>
         {c.diagram && (
           <figure class="diagram">

@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell, asOf, live, SHELF, short } from "../../components/ui";
+import { Linked, Shell, SubNav, SUB_PRODUCTS, asOf, live, SHELF, short } from "../../components/ui";
 import { CopyButton } from "../../components/CopyButton";
 import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
@@ -43,12 +43,12 @@ export default async function Agents({ search: params }: PageProps<typeof search
   for (const x of feats) if (products.indexOf(x.product) < 0) products.push(x.product);
 
   return (
-    <Shell tab="cheatsheets" q="">
+    <Shell tab="products" q="">
       <main class="cheatsheet">
+        <SubNav items={SUB_PRODUCTS} on="cheat sheets" />
         <header class="cshead">
           <h1 class="csh">{short(v)} cheat sheet</h1>
           <PrintButton label="print / save as PDF" />
-          <a class="cscompare" href="/products?view=matrix">compare across companies →</a>
           <p class="csasof">as of {sheetAsOf}</p>
           <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces, features and plan requirements as of {sheetAsOf}</p>
         </header>
