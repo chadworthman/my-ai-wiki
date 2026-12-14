@@ -1,7 +1,7 @@
 import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Linked, Shell, lines, paragraphs } from "../../../components/ui";
-import { asOf } from "../../../components/ui";
+import { asOf, live, SHELF } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
 import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
@@ -14,6 +14,13 @@ export async function metadata({ params }: { params: { slug: string } }) {
 export default async function Product({ params }: { params: { slug: string } }) {
   const p = await db.products.get({ slug: params.slug });
   if (!p) return notFound();
+  if (!live(p.verifiedOn || "", p.createdAt || "", SHELF.products)) {
+    return (
+      <Shell tab="products" q="">
+        <main class="page"><h1>{p.name}</h1><p class="hint stalenote">This page is hidden pending re-verification: its details haven't been checked in the last {SHELF.products} days, and this wiki doesn't show stale product information.</p></main>
+      </Shell>
+    );
+  }
   const all = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
   const refs: Ref[] = [];
   for (const r of all) refs.push({ term: r.term, slug: r.slug });

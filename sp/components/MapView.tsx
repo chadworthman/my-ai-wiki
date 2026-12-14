@@ -1,4 +1,5 @@
 import { db } from "spacepress/server";
+import { live, SHELF } from "./ui";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
 export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; models: TreeModel[] };
@@ -34,10 +35,10 @@ function cols(cs: { label: string; tiles: Tile[] }[]): string {
 }
 
 export async function loadLayers(): Promise<Layer[]> {
-  const products = await db.products.list({ orderBy: { sort: "asc" }, limit: 1000 });
+  const products = (await db.products.list({ orderBy: { sort: "asc" }, limit: 1000 })).filter((p) => live(p.verifiedOn || "", p.createdAt || "", SHELF.products));
   const labs = await db.quadrant.list({ orderBy: { x: "desc" }, limit: 50 });
   const allModels = await db.models.list({ orderBy: { released: "desc" }, limit: 500 });
-  const current = allModels.filter((m) => m.status !== "legacy");
+  const current = allModels.filter((m) => m.status !== "legacy" && live(m.verifiedOn || "", m.createdAt || "", SHELF.models));
   const makerOf = (maker: string): string => (maker.indexOf("xAI") === 0 ? "xAI" : maker);
   const makers: string[] = [];
   for (const m of current) if (makers.indexOf(makerOf(m.maker)) < 0) makers.push(makerOf(m.maker));

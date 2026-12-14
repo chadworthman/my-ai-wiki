@@ -873,3 +873,5 @@ body { padding: 0 !important; }
 .buzz a:hover { border-color: #ffb86b; color: #ffb86b; text-decoration: none; }
 .buzz a b { font-size: 11px; font-weight: 700; color: #ffb86b; }
 :root[data-theme="light"] .buzz a b, :root[data-theme="light"] .buzz a:hover { color: #a35a00; }
+.stalenote { color: #f0a64b; }
+:root[data-theme="light"] .stalenote { color: #a35a00; }

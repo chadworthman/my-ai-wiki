@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell, asOf } from "../../components/ui";
+import { Linked, Shell, asOf, live, SHELF } from "../../components/ui";
 import { Quadrant } from "../../components/Quadrant";
 import { NewBadge } from "../../components/ui";
 import { FavStar } from "../../components/FavStar";
@@ -13,7 +13,10 @@ export const search = { kind: f.text().optional() };
 
 export default async function Models({ search: params }: PageProps<typeof search>) {
   const kind = params.kind === "open" || params.kind === "closed" || params.kind === "frontier" ? params.kind : "";
-  const all = await db.models.list({ orderBy: { maker: "asc" }, limit: 500 });
+  const allRaw = await db.models.list({ orderBy: { maker: "asc" }, limit: 500 });
+  // never show volatile data past its shelf life
+  const all = allRaw.filter((m) => m.status === "legacy" || live(m.verifiedOn || "", m.createdAt || "", SHELF.models));
+  const nHidden = allRaw.length - all.length;
   const terms = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
   const refs: Ref[] = [];
   for (const t of terms) refs.push({ term: t.term, slug: t.slug });
@@ -47,6 +50,7 @@ export default async function Models({ search: params }: PageProps<typeof search
             <p class="checked" title={lastCheck.summary}>checked <b>{lastCheck.checkedOn}</b> · {lastCheck.summary}</p>
           )}
         </div>
+        {nHidden > 0 && <p class="hint stalenote">{nHidden} model{nHidden === 1 ? " is" : "s are"} hidden pending re-verification (not checked in the last {SHELF.models} days).</p>}
         <p class="hint"><span class="frontb">frontier</span> = the most capable models available right now, from the labs setting the pace. See <a href="/t/frontier-model">frontier model</a>.</p>
         <section class="box">
           <table class="models">

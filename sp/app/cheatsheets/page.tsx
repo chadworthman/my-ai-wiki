@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell, asOf } from "../../components/ui";
+import { Linked, Shell, asOf, live, SHELF } from "../../components/ui";
 import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
@@ -25,8 +25,8 @@ export default async function Agents({ search: params }: PageProps<typeof search
   for (const x of features) if (vendors.indexOf(x.vendor) < 0) vendors.push(x.vendor);
   const v = params.v && vendors.indexOf(params.v) >= 0 ? params.v : "Anthropic";
 
-  const surf = surfaces.filter((s) => s.vendor === v);
-  const feats = features.filter((x) => x.vendor === v);
+  const surf = surfaces.filter((s) => s.vendor === v && live(s.verifiedOn || "", s.createdAt || "", SHELF.cheatsheets));
+  const feats = features.filter((x) => x.vendor === v && live(x.verifiedOn || "", x.createdAt || "", SHELF.cheatsheets));
   const sheetDates: string[] = [];
   for (const s of surf) sheetDates.push(s.verifiedOn || s.changedOn || "");
   for (const x of feats) sheetDates.push(x.verifiedOn || x.changedOn || "");

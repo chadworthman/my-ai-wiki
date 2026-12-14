@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Shell, asOf } from "../../components/ui";
+import { Shell, asOf, live, SHELF } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · products" };
@@ -76,7 +76,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const costs = params.view === "costs";
   const api = params.view === "api";
   const matrix = params.view === "matrix";
-  const equiv = matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : [];
+  const equiv = (matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : []).filter((e) => live(e.verifiedOn || "", e.createdAt || "", SHELF.equivalents));
   const checks = await db.checks.list({ orderBy: { id: "desc" }, limit: 1 });
   const lastCheck = checks[0];
   const lastRun = lastCheck ? lastCheck.checkedOn : "";
@@ -94,14 +94,14 @@ export default async function Products({ search: params }: PageProps<typeof sear
     return parts.length > 0 ? "/products?" + parts.join("&") : "/products";
   };
   const sortBy = "price";
-  const rows = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
+  const rows = (await db.products.list({ orderBy: { sort: "asc" }, limit: 500 })).filter((p) => live(p.verifiedOn || "", p.createdAt || "", SHELF.products));
   const priceDates: string[] = [];
   for (const p of rows) if (p.priceCheckedOn) priceDates.push(p.priceCheckedOn);
   const pricesAsOf = asOf(priceDates);
   const models = await db.models.list({ orderBy: { name: "asc" }, limit: 500 });
   const apiRows: ApiRow[] = [];
   for (const m of models) {
-    if (m.status !== "legacy" && m.apiIn && m.apiOut) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "", kind: "model", lic: "api" });
+    if (m.status !== "legacy" && m.apiIn && m.apiOut && live(m.verifiedOn || "", m.createdAt || "", SHELF.models)) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "", kind: "model", lic: "api" });
   }
   for (const p of rows) {
     if (p.ttsPrice && p.usageUnit !== "1M characters") apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind + " · TTS", inP: p.ttsPrice, outP: "", unit: "1M characters", note: "", kind: p.kind, lic: licOf(p.priceModel || "", true) });

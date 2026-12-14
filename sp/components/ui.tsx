@@ -123,6 +123,11 @@ export function ageDays(d: string): number {
   return Math.floor((Date.now() - t) / 86400000);
 }
 
+// True while a row is within its shelf life (never-verified rows age from creation).
+export function live(verifiedOn: string, createdAt: string, days: number): boolean {
+  return ageDays(verifiedOn !== "" ? verifiedOn : createdAt) <= days;
+}
+
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Latest YYYY-MM-DD among the given dates, formatted "Dec 14, 2026" ("" if none).
