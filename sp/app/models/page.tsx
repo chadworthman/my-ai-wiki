@@ -51,6 +51,7 @@ export default async function Models({ search: params }: PageProps<typeof search
           )}
         </div>
         {nHidden > 0 && <p class="hint stalenote">{nHidden} model{nHidden === 1 ? " is" : "s are"} hidden pending re-verification (not checked in the last {SHELF.models} days).</p>}
+        <p class="wizcta"><a href="/which-model">Which model should I use? Answer four questions →</a></p>
         <p class="hint"><span class="frontb">frontier</span> = the most capable models available right now, from the labs setting the pace. See <a href="/t/frontier-model">frontier model</a>.</p>
         <section class="box">
           <table class="models">
