@@ -38,6 +38,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
   const vendors = all.filter((name) => surfaces.filter((s) => s.vendor === name).length + features.filter((x) => x.vendor === name).length >= MIN_ROWS);
   const v = params.v && vendors.indexOf(params.v) >= 0 ? params.v : "Anthropic";
 
+  const ess = (await db.essentials.list({ orderBy: { sort: "asc" }, limit: 500 })).filter((e) => e.vendor === v && live(e.verifiedOn || "", e.createdAt || "", SHELF.cheatsheets));
   const surf = surfaces.filter((s) => s.vendor === v && live(s.verifiedOn || "", s.createdAt || "", SHELF.cheatsheets));
   const feats = features.filter((x) => x.vendor === v && live(x.verifiedOn || "", x.createdAt || "", SHELF.cheatsheets));
   const sheetDates: string[] = [];
@@ -62,6 +63,27 @@ export default async function Agents({ search: params }: PageProps<typeof search
             <a href={"/cheatsheets?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"} title={name}>{short(name)}</a>
           ))}
         </nav>
+        {ess.length > 0 && (
+          <section class="box must" id="must">
+            <h2>must check out <span>the setup most {short(v)} users should at least try</span></h2>
+            <ul class="mustgrid">
+              {ess.map((e) => (
+                <li>
+                  <div class="musthd">
+                    {e.icon && <img class="ico" src={e.icon} alt="" width="18" height="18" loading="lazy" />}
+                    {e.url ? <a class="mname" href={e.url} rel="noopener" target="_blank">{e.name}</a> : <span class="mname">{e.name}</span>}
+                    <NewBadge on={e.fresh} />
+                    <span class={"mustk mk-" + e.kind}>{e.kind}</span>
+                  </div>
+                  <p class="mustp">{e.product}{e.stars ? " · " + (e.stars >= 1000 ? Math.round(e.stars / 1000) + "k" : String(e.stars)) + " stars" : ""}</p>
+                  <p>{e.what}</p>
+                  <p class="mustwhy">{e.why}</p>
+                  {e.how && <code class="musthow">{e.how}</code>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
         {surf.length > 0 && (
           <section class="box">
             <h2>{v} surfaces compared</h2>

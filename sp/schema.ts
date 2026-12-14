@@ -263,3 +263,24 @@ export const equivalents = table(
   },
   { access: READ_ONLY },
 );
+
+// "Must check out": the configs, MCP servers, plugins and settings most users of a vendor's tools should try.
+export const essentials = table(
+  {
+    vendor: f.text().max(40),
+    product: f.text().max(60),
+    name: f.text().max(80),
+    kind: f.text().max(20),
+    what: f.text().max(300),
+    why: f.text().max(300),
+    how: f.text().max(300).optional(),
+    url: f.text().max(191).optional(),
+    stars: f.integer().optional(),
+    icon: f.text().max(200).optional(),
+    sort: f.integer().default(100),
+    verifiedOn: f.text().max(10).optional(),
+    changedOn: f.text().max(10).optional(),
+    fresh: f.integer().default(0),
+  },
+  { access: READ_ONLY },
+);
