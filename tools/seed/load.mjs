@@ -43,7 +43,8 @@ function add(table, key, rows) {
   console.log(`${table}: +${fresh.length} (had ${seen.size})`);
 }
 
-const terms = [...SEED_TERMS, ...EXTRA_TERMS].map((t) => ({ ...t, alternatives: ALTERNATIVES[t.slug] ?? null }));
+// `level` was dropped from the schema; strip it from the seed rows
+const terms = [...SEED_TERMS, ...EXTRA_TERMS].map(({ level, ...t }) => ({ ...t, alternatives: ALTERNATIVES[t.slug] ?? null }));
 const models = SEED_MODELS.map((m) => ({ ...m, updatedOn: "2026-06-01" }));
 
 const plan = {
