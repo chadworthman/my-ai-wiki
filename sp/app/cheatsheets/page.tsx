@@ -60,23 +60,30 @@ export default async function Agents({ search: params }: PageProps<typeof search
         {ess.length > 0 && (
           <section class="box must" id="must">
             <h2>must check out <span>the setup most {short(v)} users should at least try</span></h2>
-            <ul class="mustgrid">
-              {ess.map((e) => (
-                <li>
-                  <div class="musthd">
-                    {e.icon && <img class="ico" src={e.icon} alt="" width="18" height="18" loading="lazy" />}
-                    {e.url ? <a class="mname" href={e.url} rel="noopener" target="_blank">{e.name}</a> : <span class="mname">{e.name}</span>}
-                    <NewBadge on={e.fresh} />
-                    <span class={"mustk mk-" + e.kind}>{e.kind}</span>
-                  </div>
-                  <p class="mustp">{e.product}{e.stars ? " · " + (e.stars >= 1000 ? Math.round(e.stars / 1000) + "k" : String(e.stars)) + " stars" : ""}</p>
-                  <p>{e.what}</p>
-                  <p class="mustwhy">{e.why}</p>
-                  {e.how && <div class="musthowrap"><code class="musthow">{e.how}</code><CopyButton text={e.how} /></div>}
-                  {e.note && <p class="mustnote">{e.note}</p>}
-                </li>
-              ))}
-            </ul>
+            <table class="surf musttab">
+              <thead>
+                <tr><th>item</th><th>what it does · why try it</th><th>command</th></tr>
+              </thead>
+              <tbody>
+                {ess.map((e) => (
+                  <tr>
+                    <td data-k="item">
+                      <div class="musthd">
+                        {e.icon && <img class="ico" src={e.icon} alt="" width="18" height="18" loading="lazy" />}
+                        {e.url ? <a class="mname" href={e.url} rel="noopener" target="_blank">{e.name}</a> : <span class="mname">{e.name}</span>}
+                        <NewBadge on={e.fresh} />
+                      </div>
+                      <div class="mustmeta"><span class={"mustk mk-" + e.kind}>{e.kind}</span> {e.product}{e.stars ? " · " + (e.stars >= 1000 ? Math.round(e.stars / 1000) + "k" : String(e.stars)) + " ★" : ""}</div>
+                    </td>
+                    <td data-k="what">{e.what}<span class="mustwhy">{e.why}</span></td>
+                    <td data-k="command">
+                      {e.how && <div class="musthowrap"><code class="musthow">{e.how}</code><CopyButton text={e.how} /></div>}
+                      {e.note && <p class="mustnote">{e.note}</p>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </section>
         )}
         {surf.length > 0 && (

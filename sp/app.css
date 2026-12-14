@@ -960,3 +960,14 @@ body { padding: 0 !important; }
 .copybtn.done { color: var(--green, #4fd18b); border-color: currentColor; }
 @media print { .copybtn { display: none; } }
 .mustnote { color: var(--dim); font-size: 12px !important; }
+/* must check out as a table */
+.musttab td[data-k="item"] { width: 19%; }
+.musttab td[data-k="what"] { width: 38%; font-size: 13.5px; }
+.musttab td[data-k="command"] { width: 43%; }
+.musttab .mustwhy { display: block; margin-top: 4px; color: var(--dim); }
+.musttab .mustmeta { margin-top: 4px; font-size: 12px; color: var(--dim); display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.musttab .mustk { margin-left: 0; }
+.musttab .musthowrap { margin-top: 0; padding-top: 0; }
+.musttab .copybtn { top: 4px; }
+.musttab .mustnote { margin: 5px 0 0; }
+@media (max-width: 760px) { .musttab td[data-k] { width: auto; } }
