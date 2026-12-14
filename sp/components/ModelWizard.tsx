@@ -116,7 +116,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     .split(",")
     .filter((x) => x !== "")
     .reduce((acc, x) => (acc.indexOf(x) >= 0 ? acc : acc.concat([x])), noSlugs);
-  const pairs = pairSlugs.map((s) => products.filter((p) => p.slug === s)[0]).filter((p) => !!p).slice(0, 6);
+  const pairs = products.filter((p) => pairSlugs.indexOf(p.slug) >= 0).sort((a, b) => pairSlugs.indexOf(a.slug) - pairSlugs.indexOf(b.slug)).slice(0, 6);
 
   const toggleTask = (k: string) => {
     setPreset("");
