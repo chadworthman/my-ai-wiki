@@ -34,10 +34,14 @@ export default async function Links() {
   return (
     <Shell tab="links" q="">
       <main>
-        <h2 class="sec">open-source repos</h2>
+        <nav class="linktoc" aria-label="Sections">
+          <div><span>open-source repos</span>{REPOS.map((g) => <a class="chip" href={"#" + g.key}>{g.label} <b class="dim">{all.filter((l) => l.grp === g.key).length}</b></a>)}</div>
+          <div><span>sites & channels</span>{GROUPS.map((g) => <a class="chip" href={"#" + g.key}>{g.label} <b class="dim">{all.filter((l) => l.grp === g.key).length}</b></a>)}</div>
+        </nav>
+        <h2 class="sec" id="repos">open-source repos</h2>
         <div class="linkgrid">
           {REPOS.map((g) => (
-            <section class="box">
+            <section class="box" id={g.key}>
               <h2>{g.label}</h2>
               <ul class="linklist">
                 {all.filter((l) => l.grp === g.key).map((l) => (
@@ -54,7 +58,7 @@ export default async function Links() {
         <h2 class="sec gap">sites & channels</h2>
         <div class="linkgrid">
           {GROUPS.map((g) => (
-            <section class="box">
+            <section class="box" id={g.key}>
               <h2>{g.label}</h2>
               <ul class="linklist">
                 {all.filter((l) => l.grp === g.key).map((l) => (

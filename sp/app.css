@@ -1062,3 +1062,11 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .mustpop .musttab { margin: 0; }
 @media (max-width: 760px) { .qpop.mustpop { padding: 14px 12px; max-height: calc(100vh - 24px); } }
 @media print { .mustbtn { display: none !important; } .mustpop { display: block !important; position: static !important; inset: auto !important; width: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 12px !important; } .mustpop .qpopx { display: none !important; } }
+
+/* links: table of contents */
+.linktoc { display: grid; gap: 6px; margin: 4px 0 14px; }
+.linktoc > div { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.linktoc span { color: var(--dim); font-size: 13px; min-width: 130px; }
+.linkgrid > section { scroll-margin-top: 12px; }
+.linkgrid > section:target { border-color: var(--acc); }
+@media (max-width: 600px) { .linktoc span { min-width: 0; width: 100%; } }
