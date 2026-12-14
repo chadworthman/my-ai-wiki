@@ -22,7 +22,7 @@ const KINDS = [
   { key: "search", label: "" },
 ];
 
-export const search = { view: f.text().optional(), sort: f.text().optional() };
+export const search = { view: f.text().optional(), sort: f.text().optional(), kind: f.text().optional(), lic: f.text().optional() };
 
 const MODELS = ["free", "freemium", "subscription", "usage", "subscription + usage", "enterprise"];
 
@@ -31,7 +31,7 @@ function usd(n: number | null | undefined): string {
   return n === 0 ? "$0" : "$" + String(n);
 }
 
-type ApiRow = { name: string; href: string; icon: string; what: string; inP: string; outP: string; unit: string; note: string };
+type ApiRow = { name: string; href: string; icon: string; what: string; inP: string; outP: string; unit: string; note: string; kind: string; lic: string };
 
 const UNITS = [
   { unit: "1M tokens", label: "text & LLM APIs · USD per 1M tokens", two: true },
@@ -41,6 +41,21 @@ const UNITS = [
   { unit: "second", label: "video generation · USD per second", two: false },
 ];
 
+// licensing bucket used by the filter
+function licOf(model: string, hasUsage: boolean): string {
+  if (model === "free") return "free";
+  if (model === "usage" || hasUsage) return model === "subscription" || model === "freemium" || model === "subscription + usage" ? "both" : "api";
+  if (model === "subscription" || model === "freemium") return "sub";
+  if (model === "subscription + usage") return "both";
+  return "";
+}
+
+function licMatch(want: string, have: string): boolean {
+  if (want === "") return true;
+  if (have === "both") return want === "sub" || want === "api";
+  return want === have;
+}
+
 function money(v: string | null | undefined): string {
   if (v === null || v === undefined || v === "") return "";
   return "$" + v;
@@ -49,31 +64,50 @@ function money(v: string | null | undefined): string {
 export default async function Products({ search: params }: PageProps<typeof search>) {
   const costs = params.view === "costs";
   const api = params.view === "api";
+  const view = costs ? "costs" : api ? "api" : "";
+  const kindF = params.kind || "";
+  const licF = params.lic === "sub" || params.lic === "api" || params.lic === "free" ? params.lic : "";
+  const qs = (v: string, kk: string, ll: string, so: string): string => {
+    const parts: string[] = [];
+    if (v !== "") parts.push("view=" + v);
+    if (so !== "" && v === "costs") parts.push("sort=" + so);
+    if (kk !== "") parts.push("kind=" + encodeURIComponent(kk));
+    if (ll !== "") parts.push("lic=" + ll);
+    return parts.length > 0 ? "/products?" + parts.join("&") : "/products";
+  };
   const sortBy = params.sort === "model" ? "model" : "price";
   const rows = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
   const models = await db.models.list({ orderBy: { name: "asc" }, limit: 500 });
   const apiRows: ApiRow[] = [];
   for (const m of models) {
-    if (m.status !== "legacy" && m.apiIn && m.apiOut) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "" });
+    if (m.status !== "legacy" && m.apiIn && m.apiOut) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "", kind: "model", lic: "api" });
   }
   for (const p of rows) {
-    if (p.usageIn && p.usageUnit) apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind, inP: p.usageIn, outP: p.usageOut || "", unit: p.usageUnit, note: p.priceUsage || "" });
+    if (p.usageIn && p.usageUnit) apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind, inP: p.usageIn, outP: p.usageOut || "", unit: p.usageUnit, note: p.priceUsage || "", kind: p.kind, lic: licOf(p.priceModel || "", true) });
   }
   const known = KINDS.map((k) => k.key);
+  const shown = rows.filter((p) => (kindF === "" || p.kind === kindF || (kindF === "research" && p.kind === "search")) && licMatch(licF, licOf(p.priceModel || "", !!p.usageIn)));
+  const apiShown = apiRows.filter((r) => (kindF === "" || r.kind === kindF) && licMatch(licF, r.lic));
   const match = (kind: string, key: string): boolean => kind === key || (key === "research" && kind === "search") || (key === "assistant" && known.indexOf(kind) < 0);
   return (
     <Shell tab="products" q="">
       <main>
         <div class="bar">
           <div class="seg" role="group" aria-label="View">
-            <a href="/products" class={!costs ? "on" : ""}>cards</a>
-            <a href="/products?view=costs" class={costs ? "on" : ""}>costs</a>
-            <a href="/products?view=api" class={api ? "on" : ""}>API pricing</a>
+            <a href={qs("", kindF, licF, "")} class={view === "" ? "on" : ""}>cards</a>
+            <a href={qs("costs", kindF, licF, "")} class={costs ? "on" : ""}>costs</a>
+            <a href={qs("api", kindF, licF, "")} class={api ? "on" : ""}>API pricing</a>
+          </div>
+          <div class="seg" role="group" aria-label="Licensing">
+            <a href={qs(view, kindF, "", "")} class={licF === "" ? "on" : ""}>any licensing</a>
+            <a href={qs(view, kindF, "sub", "")} class={licF === "sub" ? "on" : ""}>subscription</a>
+            <a href={qs(view, kindF, "api", "")} class={licF === "api" ? "on" : ""}>API / usage</a>
+            <a href={qs(view, kindF, "free", "")} class={licF === "free" ? "on" : ""}>free / open source</a>
           </div>
           {costs && (
             <div class="seg" role="group" aria-label="Sort">
-              <a href="/products?view=costs" class={sortBy === "price" ? "on" : ""}>by entry price</a>
-              <a href="/products?view=costs&sort=model" class={sortBy === "model" ? "on" : ""}>by pricing model</a>
+              <a href={qs("costs", kindF, licF, "")} class={sortBy === "price" ? "on" : ""}>by entry price</a>
+              <a href={qs("costs", kindF, licF, "model")} class={sortBy === "model" ? "on" : ""}>by pricing model</a>
             </div>
           )}
           {api && <p class="hint pricenote">Normalized to one unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens is shown as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
@@ -86,7 +120,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
                 <tr><th>product</th><th>kind</th><th>pricing model</th><th>free tier</th><th class="num">entry /mo</th><th class="num">top /mo</th><th>usage pricing</th><th>checked</th></tr>
               </thead>
               <tbody>
-                {rows
+                {shown
                   .filter((p) => p.priceModel)
                   .sort((a, b) =>
                     sortBy === "model"
@@ -109,7 +143,14 @@ export default async function Products({ search: params }: PageProps<typeof sear
             </table>
           </section>
         )}
-        {api && UNITS.filter((u) => apiRows.some((r) => r.unit === u.unit)).map((u) => (
+        <nav class="chips kindchips" aria-label="Product type">
+          <a href={qs(view, "", licF, "")} class={kindF === "" ? "chip on" : "chip"}>all types</a>
+          {api && <a href={qs(view, "model", licF, "")} class={kindF === "model" ? "chip on" : "chip"}>models</a>}
+          {KINDS.filter((k) => k.label !== "").map((k) => (
+            <a href={qs(view, k.key, licF, "")} class={kindF === k.key ? "chip on" : "chip"}>{k.label}</a>
+          ))}
+        </nav>
+        {api && UNITS.filter((u) => apiShown.some((r) => r.unit === u.unit)).map((u) => (
           <section class="box apibox">
             <h2>{u.label}</h2>
             <table class="costs">
@@ -117,7 +158,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
                 <tr><th>name</th><th>what</th><th class="num">{u.two ? "input" : "price"}</th>{u.two && <th class="num">output</th>}<th>vendor's wording</th></tr>
               </thead>
               <tbody>
-                {apiRows
+                {apiShown
                   .filter((r) => r.unit === u.unit)
                   .sort((a, b) => Number(a.inP) - Number(b.inP))
                   .map((r) => (
@@ -133,13 +174,15 @@ export default async function Products({ search: params }: PageProps<typeof sear
             </table>
           </section>
         ))}
+        {api && apiShown.length === 0 && <p class="empty">No normalized API prices for this filter yet.</p>}
+        {costs && shown.filter((p) => p.priceModel).length === 0 && <p class="empty">No pricing for this filter yet.</p>}
         {!costs && !api && (
         <div class="pgroups">
-        {KINDS.filter((k) => k.label !== "" && rows.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
-          <section class={rows.filter((p) => match(p.kind, k.key)).length > 2 ? "pgroup big" : "pgroup small"}>
+        {KINDS.filter((k) => k.label !== "" && shown.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
+          <section class={shown.filter((p) => match(p.kind, k.key)).length > 2 ? "pgroup big" : "pgroup small"}>
             <h2 class="sec">{k.label}</h2>
             <ul class="pcards">
-              {rows
+              {shown
                 .filter((p) => match(p.kind, k.key))
                 .map((p) => (
                   <li>
