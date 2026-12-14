@@ -59,6 +59,8 @@ export const models = table(
     strengths: f.text().max(600),
     weaknesses: f.text().max(600),
     bestFor: f.text().max(200),
+    // task tags for the "which model" wizard: coding, agents, chat, volume, research, multimodal, local, restricted
+    fit: f.text().max(120).optional(),
     // closed: official page. open: weights download page (Hugging Face), plus optional Ollama page.
     url: f.text().max(191).optional(),
     ollama: f.text().max(191).optional(),
