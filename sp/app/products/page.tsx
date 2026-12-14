@@ -79,9 +79,6 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const checks = await db.checks.list({ orderBy: { id: "desc" }, limit: 1 });
   const lastCheck = checks[0];
   const lastRun = lastCheck ? lastCheck.checkedOn : "";
-  const priceDates: string[] = [];
-  for (const p of rows) if (p.priceCheckedOn) priceDates.push(p.priceCheckedOn);
-  const pricesAsOf = asOf(priceDates);
   const cats: string[] = [];
   for (const e of equiv) if (cats.indexOf(e.category) < 0) cats.push(e.category);
   const view = costs ? "costs" : api ? "api" : matrix ? "matrix" : "";
@@ -97,6 +94,9 @@ export default async function Products({ search: params }: PageProps<typeof sear
   };
   const sortBy = "price";
   const rows = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
+  const priceDates: string[] = [];
+  for (const p of rows) if (p.priceCheckedOn) priceDates.push(p.priceCheckedOn);
+  const pricesAsOf = asOf(priceDates);
   const models = await db.models.list({ orderBy: { name: "asc" }, limit: 500 });
   const apiRows: ApiRow[] = [];
   for (const m of models) {
