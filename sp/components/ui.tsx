@@ -148,13 +148,13 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         </form>
         <ThemeToggle />
       </header>
-      {children}
       <a class="sfban" href="https://spacefast.com/" rel="noopener" aria-label="Spacefast: Home for what your AI makes. Make it with Spacefast.">
         <picture>
           <source media="(max-width: 760px)" srcset="/img/spacefast-320x100.png" width="320" height="100" />
-          <img src="/img/spacefast-728x90.png" alt="Spacefast: Home for what your AI makes. Make it with Spacefast." width="728" height="90" loading="lazy" />
+          <img src="/img/spacefast-728x90.png" alt="Spacefast: Home for what your AI makes. Make it with Spacefast." width="728" height="90" fetchpriority="high" />
         </picture>
       </a>
+      {children}
       <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">all content is AI-generated (Claude Code) and not necessarily verified</span> · hosted on <a href="https://spacefast.com/" rel="noopener">space.fast</a></footer>
     </div>
   );

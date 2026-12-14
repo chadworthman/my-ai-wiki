@@ -52,7 +52,8 @@ export async function loadLayers(): Promise<Layer[]> {
       const models: TreeModel[] = ms.map((m) => ({ name: m.name, released: m.released, kind: m.kind, frontier: m.frontier, tier: m.qx || 0, cost: Number(m.apiOut || "0"), price: m.apiIn && m.apiOut ? "$" + m.apiIn + " / $" + m.apiOut : "" })).sort(rank);
       const withCountry = ms.filter((m) => m.country);
       const c0 = withCountry[0];
-      const flag = c0 ? (c0.country || "").split(" ")[0] : "";
+      const parts = c0 ? (c0.country || "").split(" ") : [];
+      const flag = parts[0] || "";
       return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, models: models };
     })
     .sort((a, b) => b.best - a.best);

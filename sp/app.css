@@ -853,11 +853,11 @@ body { padding: 0 !important; }
 @media (max-width: 800px) { .qlines { display: none; } }
 
 /* Spacefast banner (above the footer on every page) */
-.sfban { display: block; width: fit-content; max-width: 100%; margin: 28px auto 0; min-height: 90px; border-radius: 8px; overflow: hidden; line-height: 0; }
+.sfban { display: block; width: fit-content; max-width: 100%; margin: 12px auto 0; min-height: 90px; border-radius: 8px; overflow: hidden; line-height: 0; }
 .sfban img { display: block; width: 728px; max-width: 100%; height: auto; }
 .sfban:hover { opacity: .95; text-decoration: none; }
 @media (max-width: 760px) { .sfban { min-height: 100px; } .sfban img { width: 320px; } }
-.cpage ~ .sfban { display: none; }
+.wrap:has(.cpage) .sfban { display: none; }
 @media print { .sfban { display: none !important; } }
 /* country flag on the map's model trees */
 .mtflag { margin-left: auto; font-size: 15px; line-height: 1; }
