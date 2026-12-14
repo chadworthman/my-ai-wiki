@@ -877,7 +877,7 @@ body { padding: 0 !important; }
 :root[data-theme="light"] .stalenote { color: #a35a00; }
 /* quadrant: how it's scored */
 .qhow { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); }
-.qhow summary { cursor: pointer; color: var(--accent, #6ea8ff); display: inline-block; }
+.qhow summary { cursor: pointer; color: var(--acc); display: inline-block; }
 .qhow summary:hover { text-decoration: underline; }
 .qhow div { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 760px; }
 .qhow p { margin: 0 0 6px; line-height: 1.5; color: var(--text); }
@@ -888,7 +888,7 @@ body { padding: 0 !important; }
 /* quadrant scoring popover */
 .qhow { display: none; }
 .qhowp { margin: -4px 18px 12px 30px; }
-.qhowbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--accent, #6ea8ff); cursor: pointer; }
+.qhowbtn { background: none; border: 0; padding: 0; font: inherit; font-size: 12px; color: var(--acc); cursor: pointer; }
 .qhowbtn:hover { text-decoration: underline; }
 .qpop { width: min(560px, calc(100vw - 32px)); padding: 18px 20px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--text); box-shadow: 0 18px 60px rgba(0,0,0,.45); font-size: 13.5px; }
 .qpop::backdrop { background: rgba(10,12,18,.35); }
@@ -896,3 +896,28 @@ body { padding: 0 !important; }
 .qpop p { margin: 0 0 8px; line-height: 1.5; }
 .qpopx { position: absolute; top: 8px; right: 10px; background: none; border: 0; font-size: 22px; line-height: 1; color: var(--dim); cursor: pointer; }
 .qpopx:hover { color: var(--text); }
+/* across-companies matrix v2 */
+.eq thead th { vertical-align: bottom; }
+.eqcov { display: block; margin-top: 2px; font-size: 11px; font-weight: 500; color: var(--dim); }
+.eq tr.eqband th { text-align: left; padding: 14px 12px 6px; font-family: "Iowan Old Style", Charter, Georgia, serif; font-weight: 400; font-style: italic; font-size: 16px; color: var(--text); background: var(--bg); border-top: 2px solid var(--line); text-transform: none; letter-spacing: 0; }
+.eq tr.eqr:nth-child(odd) td, .eq tr.eqr:nth-child(odd) th { background: color-mix(in srgb, var(--text) 4.5%, transparent); }
+.eq tr.eqr:hover td, .eq tr.eqr:hover th { background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.eq .eqi a { display: inline-flex; align-items: flex-start; gap: 6px; }
+.eq .eqico { width: 16px; height: 16px; border-radius: 4px; flex: none; margin-top: 2px; background: #fff; object-fit: contain; }
+.eq .eqnone { color: var(--dim); opacity: .45; font-size: 12px; font-style: italic; }
+.eq .eqn { padding-left: 22px; }
+
+/* ── one table style site-wide (models, plans, API prices, matrix, cheat sheets, compare) ── */
+:is(.models, .surf, .costs, .eq, .cmp) { border-collapse: collapse; }
+:is(.models, .surf, .costs, .eq, .cmp) thead th {
+  background: color-mix(in srgb, var(--panel) 70%, var(--line)); box-shadow: inset 0 -2px 0 var(--line);
+  text-align: left; vertical-align: bottom; font-size: 12px; font-weight: 600; color: var(--dim);
+  padding: 9px 10px; border-bottom: 0; white-space: nowrap;
+}
+.eq thead th { font-size: 13.5px; color: var(--text); }
+.cmp thead th { font-size: 13.5px; color: var(--acc); }
+:is(.models, .surf, .costs, .eq, .cmp) td, :is(.models, .surf, .costs, .eq, .cmp) tbody th { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+:is(.models, .surf, .costs, .cmp) tbody tr:nth-child(even) > * { background: color-mix(in srgb, var(--text) 4.5%, transparent); }
+:is(.models, .surf, .costs, .eq, .cmp) tbody tr:hover > :is(td, th) { background: color-mix(in srgb, var(--acc) 9%, transparent); }
+.eq tbody tr.eqband:hover > th { background: var(--bg); }
+:is(.models, .surf, .costs, .eq) td a { font-weight: 600; }

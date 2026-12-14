@@ -42,6 +42,16 @@ const VENDORS = [
   { name: "Others", logo: "" },
 ];
 
+// Section bands for the across-companies matrix; categories not listed fall into "other".
+const EQSECTIONS = [
+  { name: "apps & agents", cats: ["chat assistant app", "desktop app", "always-on / proactive agent", "AI browser / browser agent"] },
+  { name: "coding", cats: ["coding agent: terminal", "coding agent: IDE", "coding agent: cloud / async", "app builder"] },
+  { name: "research & work", cats: ["deep research", "grounded notebook", "office & workspace integration"] },
+  { name: "build with it", cats: ["agent SDK / framework", "tool protocol & connectors"] },
+  { name: "models", cats: ["frontier model", "small fast model", "open-weights model"] },
+  { name: "media & voice", cats: ["image generation", "video generation", "realtime voice", "text-to-speech"] },
+];
+
 type ApiRow = { name: string; href: string; icon: string; what: string; inP: string; outP: string; unit: string; note: string; kind: string; lic: string };
 
 const UNITS = [
@@ -82,6 +92,9 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const lastRun = lastCheck ? lastCheck.checkedOn : "";
   const cats: string[] = [];
   for (const e of equiv) if (cats.indexOf(e.category) < 0) cats.push(e.category);
+  const listed: string[] = [];
+  for (const sec of EQSECTIONS) for (const c of sec.cats) listed.push(c);
+  const eqSecs = EQSECTIONS.concat([{ name: "other", cats: cats.filter((c) => listed.indexOf(c) < 0) }]).filter((sec) => cats.some((c) => sec.cats.indexOf(c) >= 0));
   const view = costs ? "costs" : api ? "api" : matrix ? "matrix" : "";
   const kindF = params.kind || "";
   const licF = "";
@@ -160,28 +173,34 @@ export default async function Products({ search: params }: PageProps<typeof sear
                 <tr>
                   <th></th>
                   {VENDORS.map((v) => (
-                    <th>{v.logo !== "" && <img class="ico" src={v.logo} alt="" width="16" height="16" />}{v.name}</th>
+                    <th>
+                      {v.logo !== "" && <img class="ico" src={v.logo} alt="" width="16" height="16" />}{v.name}
+                      <span class="eqcov">{cats.filter((c) => equiv.some((e) => e.category === c && e.vendor === v.name)).length} of {cats.length}</span>
+                    </th>
                   ))}
                 </tr>
               </thead>
-              <tbody>
-                {cats.map((c) => (
-                  <tr>
-                    <th scope="row">{c}</th>
-                    {VENDORS.map((v) => (
-                      <td data-k={v.name}>
-                        {equiv.filter((e) => e.category === c && e.vendor === v.name).map((e) => (
-                          <span class="eqi">
-                            {e.href ? <a href={e.href}>{e.name}</a> : <span>{e.name}</span>}
-                            {e.note && <span class="eqn">{e.note}</span>}
-                          </span>
-                        ))}
-                        {!equiv.some((e) => e.category === c && e.vendor === v.name) && <span class="eqnone">·</span>}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
+              {eqSecs.map((sec) => (
+                <tbody>
+                  <tr class="eqband"><th colspan="8">{sec.name}</th></tr>
+                  {cats.filter((c) => sec.cats.indexOf(c) >= 0).map((c) => (
+                    <tr class="eqr">
+                      <th scope="row">{c}</th>
+                      {VENDORS.map((v) => (
+                        <td data-k={v.name}>
+                          {equiv.filter((e) => e.category === c && e.vendor === v.name).map((e) => (
+                            <span class="eqi">
+                              {e.href ? <a href={e.href}>{e.icon && <img class="eqico" src={e.icon} alt="" width="16" height="16" loading="lazy" />}{e.name}</a> : <span>{e.icon && <img class="eqico" src={e.icon} alt="" width="16" height="16" loading="lazy" />}{e.name}</span>}
+                              {e.note && <span class="eqn">{e.note}</span>}
+                            </span>
+                          ))}
+                          {!equiv.some((e) => e.category === c && e.vendor === v.name) && <span class="eqnone">none</span>}
+                        </td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
             </table>
           </section>
         )}
