@@ -77,6 +77,13 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
+      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees,
+      cells: [
+        { label: "closed / API labs", tiles: labTiles(false) },
+        { label: "open-weights labs", tiles: labTiles(true) },
+      ],
+    },
+    {
       key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [],
       cells: [
         { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "" }, { name: "Agent Skills", href: "/t/skill", icon: "" }, { name: "Tool use", href: "/t/tool-use", icon: "" }] },
@@ -84,13 +91,6 @@ export async function loadLayers(): Promise<Layer[]> {
         { label: "agent frameworks", tiles: uniq(byKind("agent framework").concat(repos("repo-agents", 8))) },
         { label: "model gateways", tiles: byKind("model gateway") },
         { label: "memory & RAG", tiles: repos("repo-memory", 6) },
-      ],
-    },
-    {
-      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees,
-      cells: [
-        { label: "closed / API labs", tiles: labTiles(false) },
-        { label: "open-weights labs", tiles: labTiles(true) },
       ],
     },
     {
@@ -109,7 +109,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
   return (
       <main>
         <h1 class="maph">The AI landscape on one page</h1>
-        <p class="hint">Top to bottom: what you use → what you build with → who makes the models → how you run them yourself. Every tile links to its page. Updated daily. <a href="/products?view=matrix">Compare by company →</a></p>
+        <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily. <a href="/products?view=matrix">Compare by company →</a></p>
         <div class="map">
           {layers.map((L) => (
             <section class={"layer ly-" + L.key}>
