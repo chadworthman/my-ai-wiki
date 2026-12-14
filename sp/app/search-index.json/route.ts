@@ -22,9 +22,9 @@ export async function GET(request: RouteRequest, { db }: RouteCtx): Promise<Rout
   const models = await db.models.list({ limit: 500 });
   for (const r of models) items.push({ t: "model", n: r.name, s: r.maker + " · " + r.kind + " · " + r.bestFor, b: r.strengths + " " + r.weaknesses, h: "/models" });
   const surfaces = await db.surfaces.list({ limit: 1000 });
-  for (const r of surfaces) items.push({ t: "agent", n: r.name, s: r.vendor + " · " + r.bestFor, b: r.runs + " " + r.access, h: "/agents?v=" + encodeURIComponent(r.vendor) });
+  for (const r of surfaces) items.push({ t: "agent", n: r.name, s: r.vendor + " · " + r.bestFor, b: r.runs + " " + r.access, h: "/cheatsheets?v=" + encodeURIComponent(r.vendor) });
   const features = await db.features.list({ limit: 3000 });
-  for (const r of features) items.push({ t: "feature", n: r.product + ": " + r.name, s: r.what, b: (r.when || "") + " " + (r.how || ""), h: "/agents?v=" + encodeURIComponent(r.vendor) });
+  for (const r of features) items.push({ t: "feature", n: r.product + ": " + r.name, s: r.what, b: (r.when || "") + " " + (r.how || ""), h: "/cheatsheets?v=" + encodeURIComponent(r.vendor) });
   const links = await db.links.list({ limit: 2000 });
   for (const r of links) items.push({ t: r.grp.indexOf("repo") === 0 ? "repo" : "link", n: r.title, s: r.note || "", b: r.url, h: r.url });
   const stories = await db.stories.list({ limit: 500 });

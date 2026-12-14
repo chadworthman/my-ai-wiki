@@ -37,8 +37,8 @@ export default async function News() {
               {freshModels.map((m) => <a href="/models">{m.name}</a>)}
               {freshProducts.map((p) => <a href={"/p/" + p.slug}>{p.name}</a>)}
               {freshTerms.map((t) => <a href={"/t/" + t.slug}>{t.term}</a>)}
-              {freshSurfaces.map((s) => <a href={"/agents?v=" + encodeURIComponent(s.vendor)}>{s.name}</a>)}
-              {freshFeatures.map((x) => <a href={"/agents?v=" + encodeURIComponent(x.vendor)}>{x.product}: {x.name}</a>)}
+              {freshSurfaces.map((s) => <a href={"/cheatsheets?v=" + encodeURIComponent(s.vendor)}>{s.name}</a>)}
+              {freshFeatures.map((x) => <a href={"/cheatsheets?v=" + encodeURIComponent(x.vendor)}>{x.product}: {x.name}</a>)}
               {freshLinks.map((l) => <a href={l.url} rel="noopener" target="_blank">{l.title}</a>)}
             </div>
           </section>

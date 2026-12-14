@@ -74,8 +74,8 @@ const GROUPS = [
   { key: "compare", label: "comparisons" },
   { key: "product", label: "products" },
   { key: "model", label: "models" },
-  { key: "agent", label: "agent surfaces" },
-  { key: "feature", label: "agent features" },
+  { key: "agent", label: "cheat sheets: surfaces" },
+  { key: "feature", label: "cheat sheets: features" },
   { key: "repo", label: "open-source repos" },
   { key: "link", label: "links" },
   { key: "news", label: "news" },
@@ -94,8 +94,8 @@ export default async function Search({ search: params }: PageProps<typeof search
     for (const r of await db.compares.list({ limit: 500 })) add("compare", r.a + " vs " + r.b, r.summary, r.verdict, "/vs/" + r.slug);
     for (const r of await db.products.list({ limit: 1000 })) add("product", r.name, r.what, r.maker + " " + (r.why || "") + " " + r.workflows, "/p/" + r.slug);
     for (const r of await db.models.list({ limit: 500 })) add("model", r.name, r.maker + " · " + r.bestFor, r.strengths + " " + r.weaknesses, "/models");
-    for (const r of await db.surfaces.list({ limit: 1000 })) add("agent", r.name, r.vendor + " · " + r.bestFor, r.runs + " " + r.access, "/agents?v=" + encodeURIComponent(r.vendor));
-    for (const r of await db.features.list({ limit: 3000 })) add("feature", r.product + ": " + r.name, r.what, (r.when || "") + " " + (r.how || ""), "/agents?v=" + encodeURIComponent(r.vendor));
+    for (const r of await db.surfaces.list({ limit: 1000 })) add("agent", r.name, r.vendor + " · " + r.bestFor, r.runs + " " + r.access, "/cheatsheets?v=" + encodeURIComponent(r.vendor));
+    for (const r of await db.features.list({ limit: 3000 })) add("feature", r.product + ": " + r.name, r.what, (r.when || "") + " " + (r.how || ""), "/cheatsheets?v=" + encodeURIComponent(r.vendor));
     for (const r of await db.links.list({ limit: 2000 })) add(r.grp.indexOf("repo") === 0 ? "repo" : "link", r.title, r.note || "", r.url, r.url);
     for (const r of await db.stories.list({ limit: 500 })) add("news", r.title, r.source + " · " + r.storyDate, r.summary, r.url);
   }
