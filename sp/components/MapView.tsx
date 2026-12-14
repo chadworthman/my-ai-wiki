@@ -25,7 +25,7 @@ function cols(cs: { label: string; tiles: Tile[] }[]): string {
   const out: string[] = [];
   for (const c of cs) {
     if (c.tiles.length === 0) continue;
-    const shown = Math.min(c.tiles.length, 8) + (c.tiles.length > 8 ? 1 : 0);
+    const shown = c.tiles.length;
     out.push("minmax(150px, " + String(Math.max(shown, 2)) + "fr)");
   }
   return out.join(" ");
@@ -103,13 +103,12 @@ export function MapView({ layers }: { layers: Layer[] }) {
                   <div class="cell">
                     <h3>{c.label}</h3>
                     <div class="tiles">
-                      {c.tiles.slice(0, 8).map((t) => (
+                      {c.tiles.map((t) => (
                         <a class="tile" href={t.href} title={t.name}>
                           {t.icon ? <img src={t.icon} alt="" width="28" height="28" loading="lazy" /> : <span class="tinit">{t.name.slice(0, 1)}</span>}
                           <span>{t.name}</span>
                         </a>
                       ))}
-                      {c.tiles.length > 8 && <a class="tile more" href={L.key === "use" ? "/products" : "/links"}><span class="tinit">+{c.tiles.length - 8}</span><span>more</span></a>}
                     </div>
                   </div>
                 ))}
