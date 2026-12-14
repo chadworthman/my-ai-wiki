@@ -882,3 +882,6 @@ body { padding: 0 !important; }
 .qhow div { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 760px; }
 .qhow p { margin: 0 0 6px; line-height: 1.5; color: var(--text); }
 .qhow p:last-child { margin-bottom: 0; }
+.qhow { margin: -4px 18px 12px 30px; }
+.qhow summary { font-size: 12px; }
+.qhow div { max-width: none; }
