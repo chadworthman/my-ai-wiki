@@ -85,6 +85,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
     <section class="box quad">
       <input type="checkbox" id="qf-closed" class="qf" checked />
       <input type="checkbox" id="qf-open" class="qf" checked />
+      <input type="checkbox" id="qf-front" class="qf" />
       <h2>models, magic-quadrant style · opinionated · as of {asOf}</h2>
       <div class="qwrap">
         <div class="qaxis-y"><i>low</i><span>value: price-performance, speed, access →</span><i>high</i></div>
@@ -95,21 +96,21 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
           <div class="qq q-vi"><span>visionaries</span></div>
           <svg class="qlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {laid.map((l) => (
-              <line class={"qk-" + l.p.kind} x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
+              <line class={"qk-" + l.p.kind + (l.p.frontier === 1 ? "" : " qnf")} x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
             ))}
           </svg>
           {laid.map((l) => (
-            <div class={"qdot2 qk-" + l.p.kind + (l.p.frontier === 1 ? " qfront" : "")} style={{ left: l.dx + "%", bottom: l.dy + "%" }} title={l.p.name + ": " + l.p.note} tabindex="0">
+            <div class={"qdot2 qk-" + l.p.kind + (l.p.frontier === 1 ? " qfront" : " qnf")} style={{ left: l.dx + "%", bottom: l.dy + "%" }} title={l.p.name + ": " + l.p.note} tabindex="0">
               {l.p.icon !== "" ? <img src={l.p.icon} alt="" width="20" height="20" /> : <span class="qpip"></span>}
             </div>
           ))}
           {laid.map((l) => (
-            <span class={"qlbl qk-" + l.p.kind} style={{ left: l.right ? l.lx + "%" : "auto", right: l.right ? "auto" : 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
+            <span class={"qlbl qk-" + l.p.kind + (l.p.frontier === 1 ? "" : " qnf")} style={{ left: l.right ? l.lx + "%" : "auto", right: l.right ? "auto" : 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
           ))}
         </div>
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
       </div>
-      <p class="qlegend"><label for="qf-closed" class="qfl qk-closed" title="show or hide closed models">● closed</label> <label for="qf-open" class="qfl qk-open" title="show or hide open-weights models">● open weights</label> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
+      <p class="qlegend"><label for="qf-closed" class="qfl qk-closed" title="show or hide closed models">● closed</label> <label for="qf-open" class="qfl qk-open" title="show or hide open-weights models">● open weights</label> <label for="qf-front" class="qfl qfl-front" title="show only frontier models">◎ frontier only</label> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
       <p class="qhowp"><button type="button" class="qhowbtn" popovertarget="qhowpop">ⓘ how it's scored</button></p>
       <div id="qhowpop" class="qpop" popover="auto">
         <button type="button" class="qpopx" popovertarget="qhowpop" popovertargetaction="hide" aria-label="Close">×</button>

@@ -1109,3 +1109,7 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .quad:has(#qf-closed:not(:checked)) .qfl.qk-closed, .quad:has(#qf-open:not(:checked)) .qfl.qk-open { opacity: .45; text-decoration: line-through; border-style: dashed; }
 .quad:has(#qf-closed:not(:checked)) :is(.qdot2, .qlbl, .qlines line).qk-closed,
 .quad:has(#qf-open:not(:checked)) :is(.qdot2, .qlbl, .qlines line).qk-open { display: none; }
+.qlegend .qfl-front { color: var(--dim); border-style: dashed; font-weight: 500; }
+.quad:has(#qf-front:checked) .qfl-front { color: var(--acc); border-style: solid; font-weight: 600; background: color-mix(in srgb, var(--acc) 12%, transparent); }
+.quad:has(#qf-front:focus-visible) .qfl-front { outline: 2px solid var(--acc); outline-offset: 2px; }
+.quad:has(#qf-front:checked) :is(.qdot2, .qlbl, .qlines line).qnf { display: none; }
