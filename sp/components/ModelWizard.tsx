@@ -86,7 +86,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     if ((openOnly || local) && m.kind !== "open") return false;
     if (local && tags.indexOf(",local,") < 0) return false;
     if (noChina && m.country.indexOf("China") >= 0) return false;
-    if (eu && m.country.indexOf("France") < 0) return false;
+    if (eu && ["France", "Germany", "Netherlands", "Spain", "Italy", "Sweden", "Finland", "Belgium", "Austria", "Ireland", "Poland", "Denmark"].filter((c) => m.country.indexOf(c) >= 0).length === 0) return false;
     const c = m.context.toUpperCase();
     const big = c.indexOf("M") >= 0;
     if (ctx === "1m" && !big) return false;
@@ -119,7 +119,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     .filter((x) => x.n > 0)
     .sort((a, b) => b.n - a.n)
     .map((x) => x.p)
-    .slice(0, 6);
+    .slice(0, 8);
 
   const toggleTask = (k: string) => {
     setPreset("");

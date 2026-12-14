@@ -46,6 +46,8 @@ After any change to `models` (new model, new generation, legacy), `list equivale
 - "DeepSeek V4 / V4.1 Flash": V4-Pro reportedly retired when V4.1 Flash launched (Sep 10); price reportedly ~$0.30/$1.20 vs stored $1.32/$3.96.
 - "Mistral Large 4 / Medium 3.5": Medium 3.5 reportedly deprecated since Oct 31, 2026; Large 4 replaces it.
 - "MiniMax M3.1 Flash": stored as open; sources disagree on whether weights are released.
+- "GLM-5.3": GLM-5.4 reportedly released; check and update the row.
+- New models/products added 2026-12-14 (GPT-6.1 Terra, GPT-6 Luna, Muse Ember 1.1, Mistral Small 4 / Ministral 3, Tiny Aya, grok-voice, mistral-voxtral, muse-voice-transcribe, microsoft-mai-speech, open-tts, deepl): fill their `equivalents` cells.
 Remove each line once handled.
 
 ## 3d. Coverage check: what don't we know yet? (weekly, Wednesdays)
