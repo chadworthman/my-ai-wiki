@@ -759,3 +759,14 @@ body { padding: 0 !important; }
   .featlist .fname a::after, .surf td:first-child a::after { content: " (" attr(href) ")"; font-size: 8pt; color: #555; font-weight: 400; word-break: break-all; }
   .featlist li { grid-template-columns: 30% 1fr 25% !important; }
 }
+@media print {
+  .surf { display: table !important; width: 100%; table-layout: fixed; }
+  .surf thead { display: table-header-group !important; }
+  .surf tbody { display: table-row-group !important; }
+  .surf tr { display: table-row !important; padding: 0 !important; }
+  .surf th, .surf td { display: table-cell !important; padding: 4px 6px !important; border-bottom: 1px solid #cfd4da !important; font-size: 8.5pt; vertical-align: top; }
+  .surf td::before { content: none !important; }
+  .surf td:first-child { width: 16% !important; }
+  .surf td:first-child a::after { display: block; }
+  .how, .fhow { font-size: 8pt; color: #0b6b60 !important; }
+}
