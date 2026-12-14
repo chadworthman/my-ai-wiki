@@ -3,8 +3,6 @@ import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
 import { Linked, Shell, asOf, live, SHELF } from "../../components/ui";
 import { Quadrant } from "../../components/Quadrant";
-import { ModelWizard } from "../../components/ModelWizard";
-import type { WizModel, WizProduct } from "../../components/ModelWizard";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
 
@@ -29,17 +27,6 @@ export default async function Models({ search: params }: PageProps<typeof search
   const quadAsOf = lastCheck ? lastCheck.checkedOn : "";
 
   const current = all.filter((m) => m.status !== "legacy");
-  const wizModels: WizModel[] = current.map((m) => ({
-    name: m.name, maker: m.maker, kind: m.kind, fit: m.fit || "", qx: m.qx || 0, qy: m.qy || 0,
-    apiIn: m.apiIn || "", apiOut: m.apiOut || "", context: m.context || "", country: m.country || "",
-    frontier: m.frontier, bestFor: m.bestFor, icon: m.icon || "", ollama: m.ollama || "",
-  }));
-  const prodRows = (await db.products.list({ orderBy: { sort: "asc" }, limit: 500 })).filter((p) => !!p.roles && live(p.verifiedOn || "", p.createdAt || "", SHELF.products));
-  const wizProducts: WizProduct[] = prodRows.map((p) => ({
-    slug: p.slug, name: p.name, what: p.what.length > 90 ? p.what.slice(0, 88) + "…" : p.what, icon: p.icon || "",
-    price: (p.priceUsage || "").length > 90 ? (p.priceUsage || "").slice(0, 88) + "…" : p.priceUsage || "",
-    roles: p.roles || "", free: p.priceModel === "free" || (p.freeTier || "").toLowerCase().indexOf("open") >= 0 ? 1 : 0,
-  }));
   const nOpen = current.filter((m) => m.kind === "open").length;
   const nClosed = current.length - nOpen;
   const nFrontier = current.filter((m) => m.frontier === 1).length;
@@ -51,10 +38,6 @@ export default async function Models({ search: params }: PageProps<typeof search
     <Shell tab="models" q="">
       <main>
         {quad.length > 0 && <Quadrant rows={quad} asOf={quadAsOf} />}
-        <section class="box wizbox" id="pick">
-          <h2>help me pick</h2>
-          <ModelWizard models={wizModels} products={wizProducts} />
-        </section>
         <div class="bar" id="mtable">
           <div class="seg" role="group" aria-label="Kind">
             <a href="/models#mtable" class={kind === "" ? "on" : ""}>all <b>{nOpen + nClosed}</b></a>

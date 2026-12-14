@@ -1,6 +1,6 @@
 import { redirect } from "spacepress/app";
 
-// The wizard now lives on the models page.
+// The model picker was removed; keep old links working.
 export default function WhichModel() {
-  return redirect("/models#pick");
+  return redirect("/models");
 }
