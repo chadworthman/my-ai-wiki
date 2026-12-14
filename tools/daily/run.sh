@@ -19,7 +19,7 @@ git -C "$ROOT" pull --ff-only --quiet || echo "git pull failed; continuing with 
 find tmp -name "*.json" -delete
 
 PROMPT_FILE="${1:-prompt.md}"   # e.g. backfill.md for a one-off run
-PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{TMP}}|$DIR/tmp|g" "$PROMPT_FILE")"
+PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{TMP}}|$DIR/tmp|g" -e "s|{{DIR}}|$DIR|g" "$PROMPT_FILE")"
 
 {
   echo "== $(date) =="
@@ -27,6 +27,15 @@ PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{
     --max-turns 120 \
     --allowedTools "WebSearch" "WebFetch" "Read" "Edit(./tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
     --output-format text
+  # independent verifier pass over today's changes (skipped for one-off prompts)
+  if [[ "$PROMPT_FILE" == "prompt.md" ]]; then
+    VPROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{TMP}}|$DIR/tmp|g" -e "s|{{DIR}}|$DIR|g" verify.md)"
+    echo "-- verifier --"
+    claude -p "$VPROMPT" \
+      --max-turns 120 \
+      --allowedTools "WebSearch" "WebFetch" "Read" "Edit(./tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
+      --output-format text
+  fi
   # self-host logos/previews for anything new, then push them so Spacefast redeploys
   node "$DIR/../media/fetch.mjs" >"$DIR/tmp/media.out" 2>>"$LOG" || true
   if [[ -n "$(git -C "$ROOT" status --porcelain -- public)" ]]; then

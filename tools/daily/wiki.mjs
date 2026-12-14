@@ -11,6 +11,7 @@
 //   node wiki.mjs due [N]                          the N rows most overdue for fact-checking (default 40)
 //   node wiki.mjs verify <table> <id> [id ...]     mark rows checked today without marking them new
 //   node wiki.mjs links                            HTTP-check every URL on the site; prints failures
+//   node wiki.mjs refs "<name>"                    every row/field in every table that mentions the name
 //   node wiki.mjs repos                            refresh GitHub star counts on repo links; flag archived/moved repos
 //   node wiki.mjs log "<summary>"                  record a check in the log
 //
@@ -29,7 +30,7 @@ const TABLES = ["terms", "concepts", "models", "checks", "links", "stories", "co
 const META = new Set(["author", "createdAt", "updatedAt", "deletedAt", "deletedBy", "deletedGroup", "_live"]);
 const CAPS = { day: 8, week: 12, month: 15 };
 // Tables that carry verifiedOn/changedOn/fresh, with re-check intervals in days.
-const AUDIT = { events: 90, models: 7, products: 7, surfaces: 7, features: 7, links: 30, compares: 60, concepts: 60, terms: 60 };
+const AUDIT = { events: 90, models: 1, products: 5, surfaces: 5, features: 5, equivalents: 5, links: 30, compares: 60, concepts: 60, terms: 60 };
 const QUIET = new Set(["id", "verifiedOn", "changedOn", "fresh", "sort", "bucket", "score", "icon", "image"]);
 const today = () => now().slice(0, 10);
 const daysAgo = (d) => Math.round((Date.parse(today()) - Date.parse(d)) / 86400000);
@@ -191,6 +192,23 @@ async function repos() {
   return { checked: rows.length, starCountsUpdated: changes.length, archived, moved, failed };
 }
 
+// Find every mention of a name across all tables (for renames, new generations, retirements).
+function refs(name) {
+  const needle = name.toLowerCase();
+  const hitsOut = [];
+  for (const t of TABLES) {
+    for (const r of list(t)) {
+      for (const [k, v] of Object.entries(r)) {
+        if (typeof v !== "string" || k === "slug") continue;
+        const i = v.toLowerCase().indexOf(needle);
+        if (i < 0) continue;
+        hitsOut.push({ table: t, id: r.id, field: k, label: r.name || r.term || r.title || r.slug || "", text: v.slice(Math.max(0, i - 40), i + needle.length + 40) });
+      }
+    }
+  }
+  return { name, count: hitsOut.length, hits: hitsOut };
+}
+
 const [cmd, ...rest] = process.argv.slice(2);
 const readJson = (f) => JSON.parse(readFileSync(f, "utf8"));
 let out;
@@ -204,6 +222,7 @@ switch (cmd) {
   case "verify": out = { verified: verify(rest[0], rest.slice(1)) }; break;
   case "links": out = await links(); break;
   case "repos": out = await repos(); break;
+  case "refs": out = refs(rest.join(" ")); break;
   case "log": out = { logged: add("checks", [{ checkedOn: now().slice(0, 10), summary: rest.join(" ").slice(0, 1000) }]) }; break;
   default:
     console.error("usage: wiki.mjs list|add|update|delete|age|log …  (see header)");

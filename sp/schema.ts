@@ -256,6 +256,9 @@ export const equivalents = table(
     name: f.text().max(120),
     href: f.text().max(191).optional(),
     note: f.text().max(120).optional(),
+    verifiedOn: f.text().max(10).optional(),
+    changedOn: f.text().max(10).optional(),
+    fresh: f.integer().default(0),
   },
   { access: READ_ONLY },
 );

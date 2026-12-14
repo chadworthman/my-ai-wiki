@@ -112,6 +112,17 @@ export function csv(value: string): string[] {
   return out;
 }
 
+// Shelf life: volatile rows unverified for longer than this many days are hidden.
+export const SHELF = { models: 3, products: 15, cheatsheets: 15, equivalents: 15 };
+
+// Whole days since a YYYY-MM-DD date (large if missing or unparseable).
+export function ageDays(d: string): number {
+  if (!d || d.length < 10) return 9999;
+  const t = Date.parse(d.slice(0, 10) + "T00:00:00Z");
+  if (!(t > 0)) return 9999;
+  return Math.floor((Date.now() - t) / 86400000);
+}
+
 const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 // Latest YYYY-MM-DD among the given dates, formatted "Dec 14, 2026" ("" if none).

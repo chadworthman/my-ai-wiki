@@ -21,5 +21,8 @@ Emergency only: `tools/publish.sh` uploads the working tree as an archive, bypas
 Compiler rules learned: shared JSX only in `sp/components/`; no `any`, no `typeof` types, guard possibly-undefined values, `children: JSX.Element`; `/sitemap.xml` is reserved; meta asset paths as `./public/...`. Client components (`"use client"`): no generic `useState<T>`, no module-level helpers/constants referenced in render or handlers, `key` on mapped items.
 Brand: logo A (serif italic "ai" + blue underline) = `public/favicon.svg`; icons in `public/icons/`, share card `public/og.png`.
 
+## Updating content
+When a model or product is discovered, updated, renamed or retired, follow `tools/daily/UPDATE-CHECKLIST.md` and run `node tools/daily/wiki.mjs refs "<name>"` to find every mention.
+
 ## Daily job
 `tools/daily/run.sh` runs on the Mac mini (a git clone at ~/claude-projects/ai-glossary; launchd `com.chadworthman.my-ai-wiki`, 06:30). It `git pull`s, runs headless Claude with `tools/daily/prompt.md`: news (ages day → week → month via `wiki.mjs age`), models, products, new terms, check log. After the run it fetches media and commits/pushes new images. It uses `SPACEFAST_CREDENTIAL_STORE=plaintext` (launchd can't read the keychain; sign in once there with `SPACEFAST_CREDENTIAL_STORE=plaintext sf login`). Claude's sign-in on the mini expires ~Dec 21–24 2026: run `claude setup-token` there for a long-lived token. Logs: `~/Library/Logs/my-ai-wiki/`.
