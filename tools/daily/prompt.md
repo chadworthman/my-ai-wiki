@@ -48,6 +48,9 @@ After any change to `models` (new model, new generation, legacy), `list equivale
 - "MiniMax M3.1 Flash": stored as open; sources disagree on whether weights are released.
 Remove each line once handled.
 
+## 3d. Coverage check: what don't we know yet? (weekly, Wednesdays)
+For each /which-model category (coding, agents, tutor/chat, multilingual & translation, writing, realtime voice, TTS, STT, multimodal input, image gen, video gen, high volume, long docs, RAG, structured extraction) and each filter (open weights, self-hostable, non-China, EU provider), ask: is a notable current option missing from `models` or `products`? Search leaderboards, launch news and vendor model lists. Add verified gaps (models with `fit` tags; products with `roles`: realtime, tts, stt, imagegen, videogen), max 3/week, and log what you checked.
+
 ## 3c. Model task fit (field `fit` on `models`)
 Comma-separated tags from: coding, agents, chat, volume, research, multimodal, local, restricted. Set them for every new model and revise when evidence changes (from its bestFor/strengths, vendor positioning and benchmarks). `local` only for open models that realistically run on one workstation/GPU; `restricted` for vetted/gated access. The /which-model wizard ranks on these, so keep them honest.
 
