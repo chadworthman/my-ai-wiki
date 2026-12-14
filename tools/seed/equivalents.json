@@ -1,0 +1,1181 @@
+[
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Anthropic",
+  "name": "Claude",
+  "href": "/p/claude-app"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "OpenAI",
+  "name": "ChatGPT",
+  "href": "/p/chatgpt"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Google",
+  "name": "Gemini app",
+  "href": "/p/gemini-app"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "xAI",
+  "name": "Grok",
+  "href": "/p/grok-app",
+  "note": "web, iOS, Android, inside X"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Meta",
+  "name": "Meta AI",
+  "href": "/p/meta-ai-app",
+  "note": "also in WhatsApp, Instagram, Messenger"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Microsoft",
+  "name": "Microsoft Copilot",
+  "href": "/p/microsoft-copilot",
+  "note": "consumer and Microsoft 365 Copilot in one app"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Others",
+  "name": "DeepSeek",
+  "href": "/p/deepseek-app",
+  "note": "free"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Others",
+  "name": "Mistral Vibe",
+  "href": "/p/mistral-vibe",
+  "note": "formerly Le Chat"
+ },
+ {
+  "category": "chat assistant app",
+  "catSort": 1,
+  "vendor": "Others",
+  "name": "Perplexity",
+  "href": "/p/perplexity",
+  "note": "answer engine with citations"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Anthropic",
+  "name": "Claude Desktop",
+  "href": "https://claude.com/download",
+  "note": "Mac, Windows; local files, computer use"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "OpenAI",
+  "name": "ChatGPT desktop app",
+  "href": "https://chatgpt.com/download",
+  "note": "built-in browser and Codex"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Google",
+  "name": "Gemini for Mac",
+  "href": "https://gemini.google/mac/",
+  "note": "macOS only"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "xAI",
+  "name": "Grok Bot desktop",
+  "href": "/p/grok-bot",
+  "note": "agent app; no native Grok chat app"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Meta",
+  "name": "Meta AI for Mac",
+  "href": "/p/meta-ai-app",
+  "note": "beta; Windows promised"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Microsoft",
+  "name": "Copilot app",
+  "href": "/p/microsoft-copilot",
+  "note": "Windows and macOS"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Others",
+  "name": "LM Studio",
+  "href": "/p/lm-studio",
+  "note": "local models"
+ },
+ {
+  "category": "desktop app",
+  "catSort": 2,
+  "vendor": "Others",
+  "name": "Ollama",
+  "href": "/p/ollama",
+  "note": "local models"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Anthropic",
+  "name": "Claude Duet",
+  "href": "/p/claude-duet",
+  "note": "Pro and up; not EEA/UK/CH yet"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "OpenAI",
+  "name": "Dots",
+  "href": "/p/openai-dots",
+  "note": "ChatGPT Pro and Business Premium"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Google",
+  "name": "Tasks in Gemini",
+  "href": "https://support.google.com/gemini/answer/17094507",
+  "note": "formerly Gemini Spark"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "xAI",
+  "name": "Grok Bot",
+  "href": "/p/grok-bot"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Meta",
+  "name": "Muse",
+  "href": "/p/meta-muse",
+  "note": "US only"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Microsoft",
+  "name": "Autopilot (formerly Scout)",
+  "href": "https://learn.microsoft.com/microsoft-scout",
+  "note": "Frontier preview; work accounts"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Others",
+  "name": "OpenClaw",
+  "href": "/p/openclaw",
+  "note": "open source, self-hosted"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Others",
+  "name": "Hermes Agent",
+  "href": "/p/hermes-agent",
+  "note": "open source"
+ },
+ {
+  "category": "always-on / proactive agent",
+  "catSort": 3,
+  "vendor": "Others",
+  "name": "Perplexity Computer",
+  "href": "/p/perplexity-computer"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "Anthropic",
+  "name": "Claude in Chrome",
+  "href": "https://support.claude.com/en/articles/12012173-get-started-with-claude-in-chrome",
+  "note": "extension"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "OpenAI",
+  "name": "ChatGPT browser",
+  "href": "https://learn.chatgpt.com/docs/browser",
+  "note": "in desktop app; Atlas shut Aug 2026"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "OpenAI",
+  "name": "ChatGPT browser extension",
+  "href": "https://learn.chatgpt.com/docs/chrome-extension"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "Google",
+  "name": "Gemini in Chrome",
+  "href": "https://support.google.com/chrome/answer/16821166",
+  "note": "auto browse"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "Meta",
+  "name": "Manus Browser Operator",
+  "href": "/p/manus",
+  "note": "Meta-owned Manus; drives your Chrome/Edge"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "Microsoft",
+  "name": "Copilot in Edge",
+  "href": "https://www.microsoft.com/en-us/edge/copilot",
+  "note": "Browse with Copilot: M365 Premium, US"
+ },
+ {
+  "category": "AI browser / browser agent",
+  "catSort": 4,
+  "vendor": "Others",
+  "name": "Perplexity Comet",
+  "href": "/p/perplexity-comet",
+  "note": "free AI browser"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Anthropic",
+  "name": "Claude Code",
+  "href": "/p/claude-code",
+  "note": "CLI"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "OpenAI",
+  "name": "Codex CLI",
+  "href": "/p/codex-cli"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Google",
+  "name": "Antigravity CLI",
+  "href": "/p/google-antigravity",
+  "note": "agy; consumer accounts"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Google",
+  "name": "Gemini CLI",
+  "href": "/p/gemini-cli",
+  "note": "API key or Code Assist licence only"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "xAI",
+  "name": "Grok Build CLI",
+  "href": "/p/grok-build",
+  "note": "formerly Cursor CLI"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Meta",
+  "name": "Muse Code",
+  "href": "https://dev.meta.ai/products/muse-code",
+  "note": "macOS and Linux"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Microsoft",
+  "name": "GitHub Copilot CLI",
+  "href": "/p/github-copilot"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Others",
+  "name": "OpenCode",
+  "href": "/p/opencode",
+  "note": "open source, any model"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Others",
+  "name": "Amp",
+  "href": "/p/amp"
+ },
+ {
+  "category": "coding agent: terminal",
+  "catSort": 5,
+  "vendor": "Others",
+  "name": "Devin CLI",
+  "href": "/p/devin"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Anthropic",
+  "name": "Claude Code for VS Code and JetBrains",
+  "href": "/p/claude-code",
+  "note": "extensions"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "OpenAI",
+  "name": "Codex IDE extension",
+  "href": "/p/codex-cli"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Google",
+  "name": "Google Antigravity",
+  "href": "/p/google-antigravity",
+  "note": "agent-first IDE and desktop app"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Google",
+  "name": "Gemini Code Assist",
+  "href": "https://codeassist.google/",
+  "note": "Standard and Enterprise"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "xAI",
+  "name": "Grok Build",
+  "href": "/p/grok-build",
+  "note": "desktop editor, formerly Cursor"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Microsoft",
+  "name": "GitHub Copilot in VS Code",
+  "href": "/p/github-copilot",
+  "note": "agent mode; also JetBrains and others"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Others",
+  "name": "Devin Desktop",
+  "href": "/p/devin",
+  "note": "formerly Windsurf"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Others",
+  "name": "Kiro",
+  "href": "/p/kiro",
+  "note": "AWS"
+ },
+ {
+  "category": "coding agent: IDE",
+  "catSort": 6,
+  "vendor": "Others",
+  "name": "Cline",
+  "href": "/p/cline",
+  "note": "open source"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Anthropic",
+  "name": "Claude Code on the web",
+  "href": "https://code.claude.com/docs/en/claude-code-on-the-web",
+  "note": "cloud sessions"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "OpenAI",
+  "name": "Codex Cloud",
+  "href": "/p/codex-cli"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Google",
+  "name": "Antigravity Remote Agents",
+  "href": "/p/google-antigravity",
+  "note": "Jules winding down into Antigravity"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "xAI",
+  "name": "Grok Build cloud agents",
+  "href": "/p/grok-build"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Microsoft",
+  "name": "Copilot cloud agent",
+  "href": "/p/github-copilot",
+  "note": "assign an issue, get a PR"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Others",
+  "name": "Devin",
+  "href": "/p/devin"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Others",
+  "name": "Kiro Web",
+  "href": "/p/kiro",
+  "note": "autonomous mode opens PRs"
+ },
+ {
+  "category": "coding agent: cloud / async",
+  "catSort": 7,
+  "vendor": "Others",
+  "name": "Amp",
+  "href": "/p/amp",
+  "note": "orbs keep working offline"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Anthropic",
+  "name": "Claude Artifacts",
+  "href": "https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them",
+  "note": "live pages and apps, shared by link"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "OpenAI",
+  "name": "ChatGPT Sites",
+  "href": "https://learn.chatgpt.com/docs/sites",
+  "note": "hosted apps with database and storage"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Google",
+  "name": "AI Studio Build mode",
+  "href": "https://ai.google.dev/gemini-api/docs/aistudio-build-mode",
+  "note": "Firebase backend"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "xAI",
+  "name": "Grok Build in chat",
+  "href": "https://grok.com/news/grok-build-for-everyone",
+  "note": "publishes to grok.me"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Microsoft",
+  "name": "App Builder",
+  "href": "https://support.microsoft.com/en-us/topic/a50c7eb7-ed36-45b5-baa4-b24e70f3b550",
+  "note": "Microsoft 365 Copilot; Frontier program"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Others",
+  "name": "Lovable",
+  "href": "/p/lovable"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Others",
+  "name": "Replit Agent",
+  "href": "/p/replit-agent"
+ },
+ {
+  "category": "app builder",
+  "catSort": 8,
+  "vendor": "Others",
+  "name": "v0",
+  "href": "/p/v0",
+  "note": "Vercel"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "Anthropic",
+  "name": "Claude Research",
+  "href": "https://support.claude.com/en/articles/11088861-use-research-on-claude",
+  "note": "web plus connectors"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "OpenAI",
+  "name": "ChatGPT deep research",
+  "href": "https://help.openai.com/en/articles/10500283-deep-research-in-chatgpt"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "Google",
+  "name": "Gemini Deep Research",
+  "href": "https://support.google.com/gemini/answer/15719111",
+  "note": "also in the Gemini API"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "xAI",
+  "name": "DeepSearch",
+  "href": "https://grok.com",
+  "note": "in the Grok app"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "Meta",
+  "name": "Manus Wide Research",
+  "href": "/p/manus",
+  "note": "Meta-owned Manus"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "Microsoft",
+  "name": "Researcher",
+  "href": "https://support.microsoft.com/microsoft-365-copilot/get-started-with-researcher-in-microsoft-365-copilot",
+  "note": "M365 Premium or Copilot licence"
+ },
+ {
+  "category": "deep research",
+  "catSort": 9,
+  "vendor": "Others",
+  "name": "Perplexity",
+  "href": "/p/perplexity",
+  "note": "Research mode"
+ },
+ {
+  "category": "grounded notebook",
+  "catSort": 10,
+  "vendor": "Anthropic",
+  "name": "Claude Projects",
+  "href": "https://support.claude.com/en/articles/9517075-what-are-projects",
+  "note": "closest match; not a source notebook"
+ },
+ {
+  "category": "grounded notebook",
+  "catSort": 10,
+  "vendor": "OpenAI",
+  "name": "ChatGPT Projects",
+  "href": "https://learn.chatgpt.com/docs/projects",
+  "note": "closest match; project sources"
+ },
+ {
+  "category": "grounded notebook",
+  "catSort": 10,
+  "vendor": "Google",
+  "name": "Gemini Notebook",
+  "href": "/p/notebooklm",
+  "note": "formerly NotebookLM"
+ },
+ {
+  "category": "grounded notebook",
+  "catSort": 10,
+  "vendor": "Microsoft",
+  "name": "Copilot Notebooks",
+  "href": "https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-microsoft-365-copilot-notebooks",
+  "note": "answers only from added references"
+ },
+ {
+  "category": "office & workspace integration",
+  "catSort": 11,
+  "vendor": "Anthropic",
+  "name": "Claude for Microsoft 365",
+  "href": "https://claude.com/claude-for-microsoft-365",
+  "note": "Excel, PowerPoint, Word; Outlook beta"
+ },
+ {
+  "category": "office & workspace integration",
+  "catSort": 11,
+  "vendor": "OpenAI",
+  "name": "ChatGPT for Excel and Google Sheets",
+  "href": "https://help.openai.com/en/articles/20001063-chatgpt-for-excel-and-google-sheets",
+  "note": "also Word and PowerPoint add-ins"
+ },
+ {
+  "category": "office & workspace integration",
+  "catSort": 11,
+  "vendor": "Google",
+  "name": "Gemini in Google Workspace",
+  "href": "https://workspace.google.com/solutions/ai/"
+ },
+ {
+  "category": "office & workspace integration",
+  "catSort": 11,
+  "vendor": "Microsoft",
+  "name": "Microsoft 365 Copilot",
+  "href": "/p/microsoft-copilot",
+  "note": "Word, Excel, PowerPoint, Outlook, Teams"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "Anthropic",
+  "name": "Claude Agent SDK",
+  "href": "/p/claude-agent-sdk"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "OpenAI",
+  "name": "OpenAI Agents SDK",
+  "href": "/p/openai-agents-sdk"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "Google",
+  "name": "Agent Development Kit (ADK)",
+  "href": "/p/google-adk"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "xAI",
+  "name": "Grok Build Agent SDK",
+  "href": "https://docs.grok.com/build/agents-window/agent-sdk",
+  "note": "@grok/agent-sdk"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "Microsoft",
+  "name": "Microsoft Agent Framework",
+  "href": "https://learn.microsoft.com/agent-framework/",
+  "note": "succeeds Semantic Kernel and AutoGen"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "Others",
+  "name": "LangGraph",
+  "href": "/p/langgraph"
+ },
+ {
+  "category": "agent SDK / framework",
+  "catSort": 12,
+  "vendor": "Others",
+  "name": "CrewAI",
+  "href": "/p/crewai"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Anthropic",
+  "name": "Model Context Protocol (MCP)",
+  "href": "https://modelcontextprotocol.io",
+  "note": "created by Anthropic; now open governance"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Anthropic",
+  "name": "Claude Connectors",
+  "href": "https://claude.com/docs/connectors/getting-started",
+  "note": "remote MCP"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "OpenAI",
+  "name": "ChatGPT plugins",
+  "href": "https://learn.chatgpt.com/docs/plugins",
+  "note": "apps, skills and MCP; replaced connectors"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Google",
+  "name": "Agent2Agent (A2A)",
+  "href": "https://a2a-protocol.org",
+  "note": "agent-to-agent; donated to Linux Foundation"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "xAI",
+  "name": "Grok connectors",
+  "href": "https://docs.grok.com/grok/connectors",
+  "note": "includes custom MCP"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Meta",
+  "name": "Meta AI Connectors",
+  "href": "https://dev.meta.ai/products/connectors"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Microsoft",
+  "name": "Copilot connectors",
+  "href": "https://learn.microsoft.com/microsoft-365-copilot/extensibility/overview-copilot-connector",
+  "note": "Microsoft 365 Copilot"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Others",
+  "name": "Zapier",
+  "href": "/p/zapier",
+  "note": "MCP access to thousands of apps"
+ },
+ {
+  "category": "tool protocol & connectors",
+  "catSort": 13,
+  "vendor": "Others",
+  "name": "n8n",
+  "href": "/p/n8n",
+  "note": "self-hostable"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Anthropic",
+  "name": "Claude Fable 5.2",
+  "href": "/models"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Anthropic",
+  "name": "Claude Opus 5.5",
+  "href": "/models"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "OpenAI",
+  "name": "GPT-6.3 Astra",
+  "href": "/models",
+  "note": "Dec 11, 2026"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Google",
+  "name": "Gemini 4 Carbon",
+  "href": "https://deepmind.google/models/gemini/",
+  "note": "strongest Gemini 4; Argon deprecated"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "xAI",
+  "name": "Grok 4.7",
+  "href": "/models"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Meta",
+  "name": "Muse Wonder",
+  "href": "https://dev.meta.ai/models/muse-wonder",
+  "note": "Meta's top model; Muse Spark 1.3 below it"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Microsoft",
+  "name": "MAI Thinking 1",
+  "href": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/",
+  "note": "in-house flagship; mid-size"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Others",
+  "name": "Kimi K3",
+  "href": "/models",
+  "note": "Moonshot AI"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Others",
+  "name": "DeepSeek V4",
+  "href": "/models"
+ },
+ {
+  "category": "frontier model",
+  "catSort": 14,
+  "vendor": "Others",
+  "name": "Qwen3.8",
+  "href": "/models",
+  "note": "Alibaba"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "Anthropic",
+  "name": "Claude Haiku 5.5",
+  "href": "/models"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "OpenAI",
+  "name": "GPT-6 Luna",
+  "href": "https://developers.openai.com/api/docs/models",
+  "note": "most efficient GPT-6 tier"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "Google",
+  "name": "Gemini 4 Hydrogen",
+  "href": "https://deepmind.google/models/gemini/",
+  "note": "replaces the Flash name"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "Meta",
+  "name": "Muse Ember",
+  "href": "https://dev.meta.ai/models/muse-ember",
+  "note": "high-volume agentic work"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "Microsoft",
+  "name": "MAI Code 1 Flash",
+  "href": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/",
+  "note": "coding; about 5B active"
+ },
+ {
+  "category": "small fast model",
+  "catSort": 15,
+  "vendor": "Others",
+  "name": "DeepSeek V4.1 Flash",
+  "href": "/models",
+  "note": "MIT licence"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "OpenAI",
+  "name": "gpt-oss-120b",
+  "href": "/models",
+  "note": "Apache 2.0; also 20b"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Google",
+  "name": "Gemma 4",
+  "href": "/models",
+  "note": "Apache 2.0"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "xAI",
+  "name": "Grok 2.5",
+  "href": "https://huggingface.co/xai-org/grok-2",
+  "note": "2025 weights; restrictive licence"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Meta",
+  "name": "Muse Spark Open",
+  "href": "https://dev.meta.ai/models/muse-spark-open",
+  "note": "816B MoE; Muse Model License"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Meta",
+  "name": "Muse Glimmer",
+  "href": "https://huggingface.co/meta-models/Muse-Glimmer-30B",
+  "note": "30B, Apache 2.0"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Microsoft",
+  "name": "Phi-4",
+  "href": "https://huggingface.co/microsoft/phi-4",
+  "note": "MIT; small models"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Others",
+  "name": "Qwen3.8",
+  "href": "/models",
+  "note": "Alibaba"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Others",
+  "name": "DeepSeek V4",
+  "href": "/models"
+ },
+ {
+  "category": "open-weights model",
+  "catSort": 16,
+  "vendor": "Others",
+  "name": "Kimi K3",
+  "href": "/models"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "OpenAI",
+  "name": "GPT-Image 2.6",
+  "href": "/p/openai-images",
+  "note": "Flare and Sunburst variants"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Google",
+  "name": "Nano Banana 3",
+  "href": "/p/nano-banana"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "xAI",
+  "name": "Grok Imagine",
+  "href": "https://grok.com/imagine",
+  "note": "image and video"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Meta",
+  "name": "Muse Image",
+  "href": "https://dev.meta.ai/models/muse-image"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Microsoft",
+  "name": "MAI-Image-2.5",
+  "href": "https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/",
+  "note": "powers Bing Image Creator"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Others",
+  "name": "Midjourney",
+  "href": "/p/midjourney"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Others",
+  "name": "FLUX",
+  "href": "/p/flux",
+  "note": "Black Forest Labs"
+ },
+ {
+  "category": "image generation",
+  "catSort": 17,
+  "vendor": "Others",
+  "name": "Seedream",
+  "href": "/p/seedream",
+  "note": "ByteDance"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "Google",
+  "name": "Gemini Omni",
+  "href": "/p/gemini-omni",
+  "note": "Veo successor; Flow and Gemini app"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "xAI",
+  "name": "Grok Imagine",
+  "href": "https://grok.com/imagine",
+  "note": "Imagine Video 1.5"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "Meta",
+  "name": "Vibes",
+  "href": "https://about.fb.com/news/2025/09/introducing-vibes-ai-videos/",
+  "note": "AI video feed in Meta AI app"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "Others",
+  "name": "Kling",
+  "href": "/p/kling",
+  "note": "Kuaishou"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "Others",
+  "name": "Runway",
+  "href": "/p/runway"
+ },
+ {
+  "category": "video generation",
+  "catSort": 18,
+  "vendor": "Others",
+  "name": "Seedance",
+  "href": "/p/seedance",
+  "note": "ByteDance"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Anthropic",
+  "name": "Claude voice mode",
+  "href": "https://support.claude.com/en/articles/11101966-use-voice-mode",
+  "note": "apps only; turn-based, no voice API"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "OpenAI",
+  "name": "GPT-Realtime-2.1",
+  "href": "/p/openai-voice",
+  "note": "API; ChatGPT voice for users"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Google",
+  "name": "Gemini Live",
+  "href": "/p/google-audio",
+  "note": "Live API and Gemini app"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "xAI",
+  "name": "Grok Voice",
+  "href": "https://docs.grok.com/developers/model-capabilities/audio/speech-to-speech",
+  "note": "grok-voice-3.0 API; voice in app"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Meta",
+  "name": "Meta AI voice",
+  "href": "/p/meta-ai-app",
+  "note": "in-app voice chat; no public voice API"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Microsoft",
+  "name": "Azure Voice Live API",
+  "href": "https://learn.microsoft.com/azure/ai-services/speech-service/voice-live",
+  "note": "Foundry speech-to-speech"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Others",
+  "name": "ElevenLabs Agents",
+  "href": "/p/elevenlabs"
+ },
+ {
+  "category": "realtime voice",
+  "catSort": 19,
+  "vendor": "Others",
+  "name": "Deepgram",
+  "href": "/p/deepgram",
+  "note": "Voice Agent API"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "OpenAI",
+  "name": "gpt-4o-mini-tts",
+  "href": "/p/openai-voice",
+  "note": "retiring Jan 6, 2027"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "Google",
+  "name": "Gemini 3.8 Flash TTS",
+  "href": "/p/google-audio"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "xAI",
+  "name": "Grok TTS",
+  "href": "https://docs.grok.com/developers/model-capabilities/audio/text-to-speech",
+  "note": "API"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "Microsoft",
+  "name": "MAI-Voice-2",
+  "href": "https://learn.microsoft.com/azure/ai-services/speech-service/mai-voices",
+  "note": "Azure Speech; Flash variant in preview"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "Others",
+  "name": "ElevenLabs",
+  "href": "/p/elevenlabs",
+  "note": "Eleven v4"
+ },
+ {
+  "category": "text-to-speech",
+  "catSort": 20,
+  "vendor": "Others",
+  "name": "Cartesia",
+  "href": "/p/cartesia",
+  "note": "Sonic 3.6, low latency"
+ }
+]

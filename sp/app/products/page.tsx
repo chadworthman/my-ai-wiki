@@ -37,7 +37,7 @@ const VENDORS = [
   { name: "Google", logo: "/logos/deepmind.google.png" },
   { name: "xAI", logo: "/logos/x.ai.png" },
   { name: "Meta", logo: "/logos/meta.com.png" },
-  { name: "Microsoft", logo: "" },
+  { name: "Microsoft", logo: "/logos/microsoft.com.png" },
   { name: "Others", logo: "" },
 ];
 
