@@ -41,6 +41,9 @@ export const models = table(
   {
     name: f.text().max(120).unique(),
     maker: f.text().max(80),
+    // API list price, USD per 1M tokens (standard tier, shortest context band)
+    apiIn: f.text().max(12).optional(),
+    apiOut: f.text().max(12).optional(),
     // magic-quadrant placement (0–100, split at 50): qx = capability, qy = value (price-performance, speed, access)
     qx: f.integer().optional(),
     qy: f.integer().optional(),
@@ -136,6 +139,17 @@ export const products = table(
     kind: f.text().max(40),
     url: f.text().max(191).optional(),
     what: f.text().max(500),
+    // pricing, normalized for comparison (individual plans, USD per month, monthly billing)
+    // priceModel: free | freemium | subscription | usage | subscription + usage | enterprise
+    priceModel: f.text().max(30).optional(),
+    freeTier: f.text().max(160).optional(),
+    priceEntry: f.integer().optional(),
+    priceEntryName: f.text().max(60).optional(),
+    priceTop: f.integer().optional(),
+    priceTopName: f.text().max(60).optional(),
+    priceUsage: f.text().max(200).optional(),
+    pricingUrl: f.text().max(191).optional(),
+    priceCheckedOn: f.text().max(10).optional(),
     why: f.text().optional(),
     skip: f.text().optional(),
     workflows: f.text(),
