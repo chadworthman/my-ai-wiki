@@ -83,6 +83,8 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
   const laid = layout(rows);
   return (
     <section class="box quad">
+      <input type="checkbox" id="qf-closed" class="qf" checked />
+      <input type="checkbox" id="qf-open" class="qf" checked />
       <h2>models, magic-quadrant style · opinionated · as of {asOf}</h2>
       <div class="qwrap">
         <div class="qaxis-y"><i>low</i><span>value: price-performance, speed, access →</span><i>high</i></div>
@@ -93,7 +95,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
           <div class="qq q-vi"><span>visionaries</span></div>
           <svg class="qlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
             {laid.map((l) => (
-              <line x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
+              <line class={"qk-" + l.p.kind} x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
             ))}
           </svg>
           {laid.map((l) => (
@@ -107,7 +109,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
         </div>
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
       </div>
-      <p class="qlegend"><span class="qk-closed">● closed</span> <span class="qk-open">● open weights</span> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
+      <p class="qlegend"><label for="qf-closed" class="qfl qk-closed" title="show or hide closed models">● closed</label> <label for="qf-open" class="qfl qk-open" title="show or hide open-weights models">● open weights</label> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
       <p class="qhowp"><button type="button" class="qhowbtn" popovertarget="qhowpop">ⓘ how it's scored</button></p>
       <div id="qhowpop" class="qpop" popover="auto">
         <button type="button" class="qpopx" popovertarget="qhowpop" popovertargetaction="hide" aria-label="Close">×</button>

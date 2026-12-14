@@ -1100,3 +1100,12 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 /* map: bolder dividers between category columns */
 .cells { gap: 2px; background: color-mix(in srgb, var(--dim) 55%, var(--line)); }
 :root[data-theme="light"] .cells { background: color-mix(in srgb, var(--dim) 70%, var(--line)); }
+
+/* quadrant: closed / open weights legend items filter the plot (CSS only) */
+.quad .qf { position: absolute; opacity: 0; pointer-events: none; width: 1px; height: 1px; }
+.qlegend .qfl { display: inline-flex; align-items: center; margin-right: 6px; padding: 2px 10px; border: 1px solid currentColor; border-radius: 999px; cursor: pointer; font-weight: 600; user-select: none; }
+.qlegend .qfl:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.quad:has(#qf-closed:focus-visible) .qfl.qk-closed, .quad:has(#qf-open:focus-visible) .qfl.qk-open { outline: 2px solid var(--acc); outline-offset: 2px; }
+.quad:has(#qf-closed:not(:checked)) .qfl.qk-closed, .quad:has(#qf-open:not(:checked)) .qfl.qk-open { opacity: .45; text-decoration: line-through; border-style: dashed; }
+.quad:has(#qf-closed:not(:checked)) :is(.qdot2, .qlbl, .qlines line).qk-closed,
+.quad:has(#qf-open:not(:checked)) :is(.qdot2, .qlbl, .qlines line).qk-open { display: none; }
