@@ -4,12 +4,18 @@
 # Scheduled by ~/Library/LaunchAgents/com.chadworthman.my-ai-wiki.plist
 set -euo pipefail
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
+# launchd jobs can't read the login keychain; use sf's plaintext store
+# (sign in once on the job machine with: SPACEFAST_CREDENTIAL_STORE=plaintext sf login)
+export SPACEFAST_CREDENTIAL_STORE=plaintext
 DIR="${0:A:h}"
 LOGDIR="$HOME/Library/Logs/my-ai-wiki"
 mkdir -p "$LOGDIR" "$DIR/tmp"
 TODAY="$(date +%F)"
 LOG="$LOGDIR/$TODAY.log"
 cd "$DIR"
+ROOT="${DIR:h:h}"
+# start from the latest code and prompt
+git -C "$ROOT" pull --ff-only --quiet || echo "git pull failed; continuing with local copy" >>"$LOG"
 find tmp -name "*.json" -delete
 
 PROMPT_FILE="${1:-prompt.md}"   # e.g. backfill.md for a one-off run
@@ -21,10 +27,15 @@ PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{
     --max-turns 120 \
     --allowedTools "WebSearch" "WebFetch" "Read" "Edit(./tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
     --output-format text
-  # self-host logos/previews for anything new, then republish if files were added
-  NEW="$(node "$DIR/../media/fetch.mjs" 2>/dev/null | tail -1 | python3 -c 'import json,sys; print(json.load(sys.stdin)["newFiles"])' || echo 0)"
-  echo "media: $NEW new files"
-  if [[ "$NEW" != "0" ]]; then "$DIR/../publish.sh" --local; fi
+  # self-host logos/previews for anything new, then push them so Spacefast redeploys
+  node "$DIR/../media/fetch.mjs" >"$DIR/tmp/media.out" 2>>"$LOG" || true
+  if [[ -n "$(git -C "$ROOT" status --porcelain -- public)" ]]; then
+    git -C "$ROOT" add public
+    git -C "$ROOT" -c user.name=chadworthman -c user.email=chadworthman@gmail.com commit -q -m "Daily job: new logos and preview images ($TODAY)" \
+      && git -C "$ROOT" push --quiet && echo "media: pushed new files" || echo "media: push failed"
+  else
+    echo "media: nothing new"
+  fi
   echo "== done $(date) =="
 } >>"$LOG" 2>&1
 
