@@ -853,16 +853,16 @@ body { padding: 0 !important; }
 @media (max-width: 800px) { .qlines { display: none; } }
 
 /* Spacefast banner (above the footer on every page) */
-.sfban { display: block; width: fit-content; max-width: 100%; margin: 12px auto 0; min-height: 90px; border-radius: 8px; overflow: hidden; line-height: 0; }
-.sfban img { display: block; width: 728px; max-width: 100%; height: auto; }
-.sfban:hover { opacity: .95; text-decoration: none; }
-@media (max-width: 760px) { .sfban { min-height: 100px; } .sfban img { width: 320px; } }
-.wrap:has(.cpage) .sfban { display: none; }
-@media print { .sfban { display: none !important; } }
+.hostedon { display: block; width: fit-content; max-width: 100%; margin: 12px auto 0; min-height: 90px; border-radius: 8px; overflow: hidden; line-height: 0; }
+.hostedon img { display: block; width: 728px; max-width: 100%; height: auto; }
+.hostedon:hover { opacity: .95; text-decoration: none; }
+@media (max-width: 760px) { .hostedon { min-height: 100px; } .hostedon img { width: 320px; } }
+.wrap:has(.cpage) .hostedon { display: none; }
+@media print { .hostedon { display: none !important; } }
 /* country flag on the map's model trees */
 .mtflag { margin-left: auto; font-size: 15px; line-height: 1; }
 /* banner above the top menu */
-.sfban { margin: 4px auto 12px; }
+.hostedon { margin: 4px auto 12px; }
 
 /* glossary buzzwords */
 .buzz { margin: 2px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(100deg, color-mix(in srgb, #ffb86b 10%, var(--panel)), var(--panel)); }

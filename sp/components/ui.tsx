@@ -129,10 +129,10 @@ export function NewBadge({ on }: { on: number }) {
 export function Shell({ tab, q, children }: { tab: string; q: string; children: JSX.Element }) {
   return (
     <div class="wrap">
-      <a class="sfban" href="https://spacefast.com/" rel="noopener" aria-label="Spacefast: Home for what your AI makes. Make it with Spacefast.">
+      <a class="hostedon" href="https://spacefast.com/" rel="noopener" aria-label="Spacefast: Home for what your AI makes. Make it with Spacefast.">
         <picture>
-          <source media="(max-width: 760px)" srcset="/img/spacefast-320x100.png" width="320" height="100" />
-          <img src="/img/spacefast-728x90.png" alt="Spacefast: Home for what your AI makes. Make it with Spacefast." width="728" height="90" fetchpriority="high" />
+          <source media="(max-width: 760px)" srcset="/img/hosted-on-spacefast.png" width="320" height="100" />
+          <img src="/img/hosted-on-spacefast-wide.png" alt="Spacefast: Home for what your AI makes. Make it with Spacefast." width="728" height="90" fetchpriority="high" />
         </picture>
       </a>
       <header class="top">
