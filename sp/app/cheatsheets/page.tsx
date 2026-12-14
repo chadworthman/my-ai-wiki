@@ -2,6 +2,7 @@ import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
 import { Linked, Shell } from "../../components/ui";
+import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
 
@@ -31,7 +32,12 @@ export default async function Agents({ search: params }: PageProps<typeof search
 
   return (
     <Shell tab="cheatsheets" q="">
-      <main>
+      <main class="cheatsheet">
+        <header class="cshead">
+          <h1 class="csh">{v} cheat sheet</h1>
+          <PrintButton label="print / save as PDF" />
+          <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces and features as of the latest daily check</p>
+        </header>
         <nav class="chips vendors" aria-label="Vendor">
           {vendors.map((name) => (
             <a href={"/cheatsheets?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"}>{name}</a>

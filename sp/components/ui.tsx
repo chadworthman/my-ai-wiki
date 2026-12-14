@@ -139,7 +139,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         <ThemeToggle />
       </header>
       {children}
-      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">all content is AI-generated and not necessarily verified</span></footer>
+      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">all content is AI-generated (Claude Code) and not necessarily verified</span></footer>
     </div>
   );
 }
