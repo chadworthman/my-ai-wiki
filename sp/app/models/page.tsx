@@ -22,7 +22,7 @@ export default async function Models({ search: params }: PageProps<typeof search
   const quad = all
     .filter((m) => m.status !== "legacy" && m.qx !== null && m.qx !== undefined && m.qy !== null && m.qy !== undefined)
     .map((m) => ({ name: m.name, x: m.qx || 0, y: m.qy || 0, kind: m.kind, note: m.bestFor, icon: m.icon || "", frontier: m.frontier }));
-  const asOf = lastCheck ? lastCheck.checkedOn : "";
+  const quadAsOf = lastCheck ? lastCheck.checkedOn : "";
 
   const current = all.filter((m) => m.status !== "legacy");
   const nOpen = current.filter((m) => m.kind === "open").length;
@@ -35,7 +35,7 @@ export default async function Models({ search: params }: PageProps<typeof search
   return (
     <Shell tab="models" q="">
       <main>
-        {quad.length > 0 && <Quadrant rows={quad} asOf={asOf} />}
+        {quad.length > 0 && <Quadrant rows={quad} asOf={quadAsOf} />}
         <div class="bar" id="mtable">
           <div class="seg" role="group" aria-label="Kind">
             <a href="/models#mtable" class={kind === "" ? "on" : ""}>all <b>{nOpen + nClosed}</b></a>

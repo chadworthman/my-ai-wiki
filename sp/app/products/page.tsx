@@ -77,7 +77,8 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const matrix = params.view === "matrix";
   const equiv = matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : [];
   const checks = await db.checks.list({ orderBy: { id: "desc" }, limit: 1 });
-  const lastRun = checks[0] ? checks[0].checkedOn : "";
+  const lastCheck = checks[0];
+  const lastRun = lastCheck ? lastCheck.checkedOn : "";
   const priceDates: string[] = [];
   for (const p of rows) if (p.priceCheckedOn) priceDates.push(p.priceCheckedOn);
   const pricesAsOf = asOf(priceDates);
