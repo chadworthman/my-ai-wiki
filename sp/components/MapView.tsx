@@ -90,7 +90,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
   return (
       <main>
         <h1 class="maph">The AI landscape on one page</h1>
-        <p class="hint">Top to bottom: what you use → what you build with → who makes the models → how you run them yourself. Every tile links to its page. Updated daily.</p>
+        <p class="hint">Top to bottom: what you use → what you build with → who makes the models → how you run them yourself. Every tile links to its page. Updated daily. <a href="/products?view=matrix">Compare by company →</a></p>
         <div class="map">
           {layers.map((L) => (
             <section class={"layer ly-" + L.key}>
