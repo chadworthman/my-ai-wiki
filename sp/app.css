@@ -861,3 +861,15 @@ body { padding: 0 !important; }
 @media print { .sfban { display: none !important; } }
 /* country flag on the map's model trees */
 .mtflag { margin-left: auto; font-size: 15px; line-height: 1; }
+/* banner above the top menu */
+.sfban { margin: 4px auto 12px; }
+
+/* glossary buzzwords */
+.buzz { margin: 2px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(100deg, color-mix(in srgb, #ffb86b 10%, var(--panel)), var(--panel)); }
+.buzz h2 { margin: 0 0 8px; font-family: "Iowan Old Style", Charter, Georgia, serif; font-weight: 400; font-size: 20px; color: var(--text); }
+.buzz h2 span { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 12px; color: var(--dim); margin-left: 8px; }
+.buzz ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.buzz a { display: inline-flex; align-items: baseline; gap: 6px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--bg); color: var(--text); font-weight: 600; font-size: 13.5px; }
+.buzz a:hover { border-color: #ffb86b; color: #ffb86b; text-decoration: none; }
+.buzz a b { font-size: 11px; font-weight: 700; color: #ffb86b; }
+:root[data-theme="light"] .buzz a b, :root[data-theme="light"] .buzz a:hover { color: #a35a00; }

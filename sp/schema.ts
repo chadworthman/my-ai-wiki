@@ -13,6 +13,8 @@ export const terms = table(
     seeAlso: f.text().max(500).optional(),
     // What gets used instead. One "slug-or-name | when you'd pick it" per line.
     alternatives: f.text().optional(),
+    // buzzword rank over the last ~2 months (1 = most used; 0 = not a current buzzword), refreshed by the daily job
+    buzz: f.integer().default(0),
     diagram: f.text().max(200).optional(),
     verifiedOn: f.text().max(10).optional(),
     changedOn: f.text().max(10).optional(),
