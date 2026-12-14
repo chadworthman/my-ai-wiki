@@ -608,3 +608,21 @@ p.hint .frontb { margin: 0 4px 0 0; }
 .fhow { text-align: left; overflow-wrap: break-word; word-break: normal; }
 @media (min-width: 901px) { .featlist li { grid-template-columns: 220px minmax(0, 1fr) minmax(160px, 320px); } }
 @media (min-width: 481px) { .tiles { grid-template-columns: repeat(auto-fill, minmax(70px, 1fr)); } }
+/* the WordPress shell pads <body> by 20px on every side; the .wrap already pads */
+body { padding: 0 !important; }
+
+/* glossary: category sections, no level column */
+.terms li { grid-template-columns: 230px 90px 1fr; }
+.terms li.notag { grid-template-columns: 230px 1fr; }
+@media (max-width: 900px) { .terms li, .terms li.notag { grid-template-columns: 1fr auto; } }
+.gsecs { display: grid; gap: 12px; }
+.gsec { scroll-margin-top: 12px; }
+.box.gsec h2 { text-align: left; font-family: "Iowan Old Style", Charter, Georgia, serif; font-size: 18px; font-weight: 400; text-transform: none; padding: 5px 12px; }
+.box.gsec h2.c-models { color: var(--blue) !important; } .box.gsec h2.c-training { color: var(--purple) !important; }
+.box.gsec h2.c-prompting { color: var(--yellow) !important; } .box.gsec h2.c-agents { color: #ffb86b !important; }
+.box.gsec h2.c-retrieval { color: var(--green) !important; } .box.gsec h2.c-eval { color: var(--red) !important; }
+.box.gsec h2.c-infra { color: var(--teal) !important; }
+:root[data-theme="light"] .box.gsec h2.c-agents { color: #a14a00 !important; }
+.box.gsec h2 .dim { font-family: var(--mono); font-size: 13px; margin-left: 4px; }
+.chip b.dim { font-weight: 400; margin-left: 3px; }
+.vstog { border-style: dashed; }

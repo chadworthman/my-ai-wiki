@@ -21,7 +21,7 @@ export default async function Compare({ params }: { params: { slug: string } }) 
   return (
     <Shell tab="glossary" q="">
       <main class="page wide">
-        <p class="crumb"><a href="/">glossary</a> / compare</p>
+        <p class="crumb"><a href="/glossary">glossary</a> / compare</p>
         <h1 class="vsh">
           {c.aSlug ? <a href={"/t/" + c.aSlug}>{c.a}</a> : <span>{c.a}</span>}
           <span class="vs">vs</span>

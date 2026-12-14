@@ -1,67 +1,62 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell } from "../components/ui";
-import { NewBadge } from "../components/ui";
-import { FavStar } from "../components/FavStar";
-import type { Ref } from "../components/ui";
+import { NewBadge, Shell } from "../../components/ui";
+import { GlossRow } from "../../components/GlossRow";
+import type { GTerm } from "../../components/GlossRow";
+import type { Ref } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · glossary" };
 
 export const search = {
   q: f.text().optional(),
-  level: f.text().optional(),
+  view: f.text().optional(),
   cat: f.text().optional(),
 };
 
-const CATS = ["models", "training", "prompting", "agents", "retrieval", "eval", "infra"];
+const CATS = ["agents", "eval", "infra", "models", "prompting", "retrieval", "training"];
 
-function href(level: string, cat: string, q: string): string {
+function href(vs: boolean, cat: string, q: string): string {
   const parts: string[] = [];
   if (q !== "") parts.push("q=" + encodeURIComponent(q));
-  if (level !== "") parts.push("level=" + level);
+  if (vs) parts.push("view=vs");
   if (cat !== "") parts.push("cat=" + cat);
-  return parts.length > 0 ? "/?" + parts.join("&") : "/";
+  return parts.length > 0 ? "/glossary?" + parts.join("&") : "/glossary";
 }
 
 export default async function Glossary({ search: params }: PageProps<typeof search>) {
   const q = (params.q || "").trim();
-  const level = params.level === "high" || params.level === "low" || params.level === "vs" ? params.level : "";
+  const isVs = params.view === "vs";
   const cat = params.cat && CATS.indexOf(params.cat) >= 0 ? params.cat : "";
-  const all = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
+  const raw = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
   const refs: Ref[] = [];
-  for (const t of all) refs.push({ term: t.term, slug: t.slug });
+  for (const t of raw) refs.push({ term: t.term, slug: t.slug });
+  const all: GTerm[] = raw.map((t) => ({ slug: t.slug, term: t.term, category: t.category, short: t.short, fresh: t.fresh }));
 
   const ql = q.toLowerCase();
   const allVs = await db.compares.list({ orderBy: { sort: "asc" }, limit: 300 });
   const vs = allVs.filter((c) => ql === "" || (c.a + " vs " + c.b + " " + c.summary).toLowerCase().indexOf(ql) >= 0);
-  const base = all.filter(
+  const rows = all.filter(
     (t) =>
       (ql === "" || t.term.toLowerCase().indexOf(ql) >= 0 || t.short.toLowerCase().indexOf(ql) >= 0) &&
       (cat === "" || t.category === cat),
   );
-  const nHigh = base.filter((t) => t.level === "high").length;
-  const nLow = base.filter((t) => t.level === "low").length;
-  const rows = base.filter((t) => level === "" || t.level === level);
+  const sections = CATS.filter((c) => (cat === "" || c === cat) && rows.filter((t) => t.category === c).length > 0);
+  const jump = q === "" && cat === "";
 
   return (
     <Shell tab="glossary" q={q}>
       <main>
         <div class="bar">
-          <div class="seg" role="group" aria-label="Level">
-            <a href={href("", cat, q)} class={level === "" ? "on" : ""}>all <b>{nHigh + nLow}</b></a>
-            <a href={href("high", cat, q)} class={level === "high" ? "on" : ""}>high level <b>{nHigh}</b></a>
-            <a href={href("low", cat, q)} class={level === "low" ? "on" : ""}>low level <b>{nLow}</b></a>
-            <a href={href("vs", "", q)} class={level === "vs" ? "on" : ""}>vs <b>{vs.length}</b></a>
-          </div>
           <div class="chips" role="group" aria-label="Category">
-            <a href={href(level, "", q)} class={cat === "" ? "chip on" : "chip"}>any</a>
+            <a href={href(false, "", q)} class={cat === "" && !isVs ? "chip on" : "chip"}>all <b class="dim">{all.length}</b></a>
             {CATS.map((c) => (
-              <a href={href(level, c, q)} class={cat === c ? "chip on c-" + c : "chip c-" + c}>{c}</a>
+              <a href={jump && !isVs ? "#cat-" + c : href(false, c, q)} class={cat === c ? "chip on c-" + c : "chip c-" + c}>{c}</a>
             ))}
           </div>
+          <a href={isVs ? href(false, cat, q) : href(true, "", q)} class={isVs ? "chip vstog on" : "chip vstog"}>vs <b class="dim">{vs.length}</b></a>
         </div>
-        {level !== "vs" && q !== "" && vs.length > 0 && (
+        {!isVs && q !== "" && vs.length > 0 && (
           <nav class="vschips" aria-label="Comparisons">
             <span class="lbl">compare:</span>
             {vs.map((c) => (
@@ -69,8 +64,8 @@ export default async function Glossary({ search: params }: PageProps<typeof sear
             ))}
           </nav>
         )}
-        {q !== "" && <p class="hint">{rows.length} match{rows.length === 1 ? "" : "es"} for “{q}” · <a href={href(level, cat, "")}>clear</a></p>}
-        {level === "vs" && (
+        {q !== "" && <p class="hint">{rows.length} match{rows.length === 1 ? "" : "es"} for “{q}” · <a href={href(isVs, cat, "")}>clear</a></p>}
+        {isVs && (
           <section class="box" aria-label="Comparisons">
             <ul class="vslist">
               {vs.map((c) => (
@@ -82,20 +77,25 @@ export default async function Glossary({ search: params }: PageProps<typeof sear
             </ul>
           </section>
         )}
-        {level !== "vs" && (
-        <section class="box" aria-label="Terms">
-          <ul class="terms">
-            {rows.map((t) => (
-              <li>
-                <span class="tcell"><FavStar id={"term:" + t.slug} kind="term" title={t.term} href={"/t/" + t.slug} /><a class="term" href={"/t/" + t.slug}>{t.term}</a><NewBadge on={t.fresh} /></span>
-                <span class={"tag c-" + t.category}>{t.category}</span>
-                <span class="lvl">{t.level}</span>
-                <span class="def"><Linked text={t.short} refs={refs} self={t.slug} /></span>
-              </li>
+        {!isVs && q !== "" && (
+          <section class="box" aria-label="Terms">
+            <ul class="terms">
+              {rows.map((t) => <GlossRow t={t} refs={refs} tag={true} />)}
+            </ul>
+            {rows.length === 0 && <p class="empty">nothing here.</p>}
+          </section>
+        )}
+        {!isVs && q === "" && (
+          <div class="gsecs">
+            {sections.map((c) => (
+              <section class="box gsec" id={"cat-" + c} aria-label={c}>
+                <h2 class={"c-" + c}>{c} <span class="dim">{rows.filter((t) => t.category === c).length}</span></h2>
+                <ul class="terms">
+                  {rows.filter((t) => t.category === c).map((t) => <GlossRow t={t} refs={refs} tag={false} />)}
+                </ul>
+              </section>
             ))}
-          </ul>
-          {rows.length === 0 && <p class="empty">nothing here.</p>}
-        </section>
+          </div>
         )}
       </main>
     </Shell>

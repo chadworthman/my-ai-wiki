@@ -39,7 +39,7 @@ export default async function Term({ params }: { params: { slug: string } }) {
   return (
     <Shell tab="glossary" q="">
       <main class="page">
-        <p class="crumb"><a href="/">glossary</a> / <a href={"/?cat=" + t.category}>{t.category}</a> / <a href={"/?level=" + t.level}>{t.level} level</a></p>
+        <p class="crumb"><a href="/glossary">glossary</a> / <a href={"/glossary?cat=" + t.category}>{t.category}</a></p>
         <h1>{t.term} <FavStar id={"term:" + t.slug} kind="term" title={t.term} href={"/t/" + t.slug} /> <NewBadge on={t.fresh} /></h1>
         <div class="cols">
         <div>

@@ -8,6 +8,7 @@ const KINDS = [
   { key: "always-on agent", label: "always-on agents" },
   { key: "assistant", label: "assistants" },
   { key: "coding agent", label: "coding agents" },
+  { key: "app builder", label: "app builders" },
   { key: "automation", label: "automation" },
   { key: "agent framework", label: "agent frameworks" },
   { key: "local models", label: "local models" },
@@ -22,15 +23,16 @@ const KINDS = [
 export default async function Products() {
   const rows = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
   const known = KINDS.map((k) => k.key);
+  const match = (kind: string, key: string): boolean => kind === key || (key === "research" && kind === "search") || (key === "assistant" && known.indexOf(kind) < 0);
   return (
     <Shell tab="products" q="">
       <main>
-        {KINDS.filter((k) => k.label !== "").map((k) => (
+        {KINDS.filter((k) => k.label !== "" && rows.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
           <section class="pgroup">
             <h2 class="sec">{k.label}</h2>
             <ul class="pcards">
               {rows
-                .filter((p) => p.kind === k.key || (k.key === "research" && p.kind === "search") || (k.key === "assistant" && known.indexOf(p.kind) < 0))
+                .filter((p) => match(p.kind, k.key))
                 .map((p) => (
                   <li>
                     <a class="pcard" href={"/p/" + p.slug}>

@@ -8,7 +8,6 @@ export const terms = table(
     term: f.text().max(120),
     slug: f.text().max(120).unique(),
     category: f.text().max(40),
-    level: f.text().max(10),
     short: f.text().max(400),
     body: f.text().optional(),
     seeAlso: f.text().max(500).optional(),
