@@ -238,7 +238,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
         ))}
         {api && apiShown.length === 0 && <p class="empty">No normalized API prices for this filter yet.</p>}
         {costs && shown.filter((p) => p.priceModel).length === 0 && <p class="empty">No pricing for this filter yet.</p>}
-        {!costs && !api && (
+        {!costs && !api && !matrix && (
         <div class="pgroups">
         {KINDS.filter((k) => k.label !== "" && shown.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
           <section class={shown.filter((p) => match(p.kind, k.key)).length > 2 ? "pgroup big" : "pgroup small"}>
