@@ -21,13 +21,16 @@ function layout(rows: Placement[]): Laid[] {
   const DH = 3.0; // dot half-height (% of plot height)
   const dotPos: { dx: number; dy: number }[] = [];
   const dotBoxes: Box[] = [];
-  const nudges = [[0, 0], [0, -6.2], [0, 6.2], [2.6, 0], [-2.6, 0], [2.6, -6.2], [-2.6, -6.2], [2.6, 6.2], [-2.6, 6.2], [0, -12.4], [0, 12.4]];
+  const nudges: { x: number; y: number }[] = [
+    { x: 0, y: 0 }, { x: 0, y: -6.2 }, { x: 0, y: 6.2 }, { x: 2.6, y: 0 }, { x: -2.6, y: 0 },
+    { x: 2.6, y: -6.2 }, { x: -2.6, y: -6.2 }, { x: 2.6, y: 6.2 }, { x: -2.6, y: 6.2 }, { x: 0, y: -12.4 }, { x: 0, y: 12.4 },
+  ];
   for (const p of order) {
     let dx = p.x;
     let dy = p.y;
     for (const n of nudges) {
-      const cx = p.x + n[0];
-      const cy = p.y + n[1];
+      const cx = p.x + n.x;
+      const cy = p.y + n.y;
       const box: Box = { x1: cx - DW, x2: cx + DW, y1: cy - DH, y2: cy + DH };
       if (cx < 1 || cx > 99 || cy < 2 || cy > 98) continue;
       if (dotBoxes.some((b) => hits(b, box))) continue;
