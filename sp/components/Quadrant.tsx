@@ -83,7 +83,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
   const laid = layout(rows);
   return (
     <section class="box quad">
-      <form class="qform" onsubmit="return false">
+      <form class="qform">
       <input type="checkbox" id="qf-closed" class="qf" />
       <input type="checkbox" id="qf-open" class="qf" />
       <input type="checkbox" id="qf-front" class="qf" />
