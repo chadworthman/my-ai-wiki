@@ -1,6 +1,6 @@
 import { db } from "spacepress/server";
 
-export type TreeModel = { name: string; released: string; kind: string; frontier: number };
+export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
 export type Tree = { maker: string; icon: string; best: number; models: TreeModel[] };
 export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[] };
 export type Tile = { name: string; href: string; icon: string };
@@ -41,18 +41,15 @@ export async function loadLayers(): Promise<Layer[]> {
   const makerOf = (maker: string): string => (maker.indexOf("xAI") === 0 ? "xAI" : maker);
   const makers: string[] = [];
   for (const m of current) if (makers.indexOf(makerOf(m.maker)) < 0) makers.push(makerOf(m.maker));
-  const rank = (a: TreeModel, b: TreeModel): number => {
-    if (a.frontier !== b.frontier) return b.frontier - a.frontier;
-    if (a.kind !== b.kind) return a.kind === "closed" ? -1 : 1;
-    return a.released < b.released ? 1 : a.released > b.released ? -1 : 0;
-  };
+  // tier order: highest capability first, then most expensive
+  const rank = (a: TreeModel, b: TreeModel): number => (a.tier !== b.tier ? b.tier - a.tier : b.cost - a.cost);
   const trees: Tree[] = makers
     .map((mk) => {
       const ms = current.filter((m) => makerOf(m.maker) === mk);
       const withIcon = ms.filter((m) => m.icon);
       const first = withIcon[0];
       const best = ms.reduce((acc, m) => ((m.qx || 0) > acc ? m.qx || 0 : acc), 0);
-      const models: TreeModel[] = ms.map((m) => ({ name: m.name, released: m.released, kind: m.kind, frontier: m.frontier })).sort(rank);
+      const models: TreeModel[] = ms.map((m) => ({ name: m.name, released: m.released, kind: m.kind, frontier: m.frontier, tier: m.qx || 0, cost: Number(m.apiOut || "0"), price: m.apiIn && m.apiOut ? "$" + m.apiIn + " / $" + m.apiOut : "" })).sort(rank);
       return { maker: mk, icon: first ? first.icon || "" : "", best: best, models: models };
     })
     .sort((a, b) => b.best - a.best);
@@ -90,7 +87,7 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "models", label: "the models", note: "who makes them, and their current models", trees: trees,
+      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees,
       cells: [
         { label: "closed / API labs", tiles: labTiles(false) },
         { label: "open-weights labs", tiles: labTiles(true) },
@@ -129,7 +126,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
                             <a href="/models">{m.name}</a>
-                            <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}</span>
+                            <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}{m.price !== "" ? " · " + m.price : ""}</span>
                           </li>
                         ))}
                       </ul>
