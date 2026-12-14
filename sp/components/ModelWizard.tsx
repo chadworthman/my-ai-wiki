@@ -18,7 +18,7 @@ export type WizModel = {
   ollama: string;
 };
 
-export type WizProduct = { slug: string; name: string; what: string; icon: string; price: string };
+export type WizProduct = { slug: string; name: string; what: string; icon: string; price: string; roles: string };
 
 // "Which model should I use?": pick what the project needs (or a preset), get ranked models plus the
 // voice / image / video products to pair them with.
@@ -39,11 +39,11 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     { g: "Language & content", k: "tutor", label: "Tutor or chat in an app", hint: "conversational, steerable", tag: "chat", alt: "", pair: "" },
     { g: "Language & content", k: "multilingual", label: "Multilingual & translation", hint: "many languages, not just English", tag: "multilingual", alt: "", pair: "" },
     { g: "Language & content", k: "writing", label: "Writing & content", hint: "lessons, exercises, copy", tag: "writing", alt: "chat", pair: "" },
-    { g: "Voice & media", k: "voice", label: "Realtime voice conversation", hint: "talk back and forth", tag: "voice", alt: "multimodal", pair: "openai-voice,google-audio,elevenlabs,cartesia,deepgram" },
-    { g: "Voice & media", k: "speech", label: "Speech: TTS & transcription", hint: "read aloud, hear the learner", tag: "", alt: "", pair: "elevenlabs,deepgram,openai-voice,cartesia,whisper,google-audio" },
+    { g: "Voice & media", k: "voice", label: "Realtime voice conversation", hint: "talk back and forth", tag: "voice", alt: "multimodal", pair: "realtime" },
+    { g: "Voice & media", k: "speech", label: "Speech: TTS & transcription", hint: "read aloud, hear the learner", tag: "", alt: "", pair: "tts,stt" },
     { g: "Voice & media", k: "multimodal", label: "Understand images, audio, video", hint: "multimodal input", tag: "multimodal", alt: "", pair: "" },
-    { g: "Voice & media", k: "imagegen", label: "Generate images", hint: "illustrations, flashcards", tag: "", alt: "", pair: "nano-banana,openai-images,flux,ideogram,recraft" },
-    { g: "Voice & media", k: "videogen", label: "Generate video", hint: "clips, avatars, dubbing", tag: "", alt: "", pair: "gemini-omni,kling,runway,heygen,wan" },
+    { g: "Voice & media", k: "imagegen", label: "Generate images", hint: "illustrations, flashcards", tag: "", alt: "", pair: "imagegen" },
+    { g: "Voice & media", k: "videogen", label: "Generate video", hint: "clips, avatars, dubbing", tag: "", alt: "", pair: "videogen" },
     { g: "Data", k: "volume", label: "High volume, low cost", hint: "classify, batch, subagents", tag: "volume", alt: "", pair: "" },
     { g: "Data", k: "research", label: "Research & long docs", hint: "analysis over big inputs", tag: "research", alt: "", pair: "" },
     { g: "Data", k: "rag", label: "Q&A over my documents", hint: "RAG, grounded answers", tag: "rag", alt: "research", pair: "" },
@@ -112,14 +112,14 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
   const pickNames = picks.map((x) => x.m.name);
   const runners = scored.filter((x) => pickNames.indexOf(x.m.name) < 0).slice(0, 4);
 
-  const noSlugs: string[] = [];
-  const pairSlugs = chosen
-    .map((o) => o.pair)
-    .join(",")
-    .split(",")
-    .filter((x) => x !== "")
-    .reduce((acc, x) => (acc.indexOf(x) >= 0 ? acc : acc.concat([x])), noSlugs);
-  const pairs = products.filter((p) => pairSlugs.indexOf(p.slug) >= 0).sort((a, b) => pairSlugs.indexOf(a.slug) - pairSlugs.indexOf(b.slug)).slice(0, 6);
+  // products whose roles cover what was picked (e.g. realtime, tts, stt), most roles matched first
+  const wantRoles = chosen.map((o) => o.pair).join(",").split(",").filter((x) => x !== "");
+  const pairs = products
+    .map((p) => ({ p: p, n: wantRoles.filter((r) => ("," + p.roles + ",").indexOf("," + r + ",") >= 0).length }))
+    .filter((x) => x.n > 0)
+    .sort((a, b) => b.n - a.n)
+    .map((x) => x.p)
+    .slice(0, 6);
 
   const toggleTask = (k: string) => {
     setPreset("");

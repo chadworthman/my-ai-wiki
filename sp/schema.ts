@@ -161,6 +161,8 @@ export const products = table(
     ttsPrice: f.text().max(12).optional(),
     pricingUrl: f.text().max(191).optional(),
     priceCheckedOn: f.text().max(10).optional(),
+    // wizard pairing roles: realtime, tts, stt, imagegen, videogen (comma-separated)
+    roles: f.text().max(80).optional(),
     why: f.text().optional(),
     skip: f.text().optional(),
     workflows: f.text(),

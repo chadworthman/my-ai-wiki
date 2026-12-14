@@ -18,9 +18,9 @@ export default async function WhichModel() {
   }
   const prods: WizProduct[] = [];
   for (const p of await db.products.list({ orderBy: { sort: "asc" }, limit: 500 })) {
-    if (p.kind !== "audio & voice" && p.kind !== "image" && p.kind !== "video") continue;
+    if (!p.roles) continue;
     const price = p.priceUsage || "";
-    prods.push({ slug: p.slug, name: p.name, what: p.what.length > 90 ? p.what.slice(0, 88) + "…" : p.what, icon: p.icon || "", price: price.length > 90 ? price.slice(0, 88) + "…" : price });
+    prods.push({ slug: p.slug, name: p.name, what: p.what.length > 90 ? p.what.slice(0, 88) + "…" : p.what, icon: p.icon || "", price: price.length > 90 ? price.slice(0, 88) + "…" : price, roles: p.roles || "" });
   }
   return (
     <Shell tab="models" q="">
