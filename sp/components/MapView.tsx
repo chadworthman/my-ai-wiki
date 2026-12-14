@@ -1,6 +1,8 @@
 import { db } from "spacepress/server";
 
-export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[] };
+export type TreeModel = { name: string; released: string; kind: string; frontier: number };
+export type Tree = { maker: string; icon: string; best: number; models: TreeModel[] };
+export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[] };
 export type Tile = { name: string; href: string; icon: string };
 
 function uniq(tiles: Tile[]): Tile[] {
@@ -34,6 +36,26 @@ function cols(cs: { label: string; tiles: Tile[] }[]): string {
 export async function loadLayers(): Promise<Layer[]> {
   const products = await db.products.list({ orderBy: { sort: "asc" }, limit: 1000 });
   const labs = await db.quadrant.list({ orderBy: { x: "desc" }, limit: 50 });
+  const allModels = await db.models.list({ orderBy: { released: "desc" }, limit: 500 });
+  const current = allModels.filter((m) => m.status !== "legacy");
+  const makerOf = (maker: string): string => (maker.indexOf("xAI") === 0 ? "xAI" : maker);
+  const makers: string[] = [];
+  for (const m of current) if (makers.indexOf(makerOf(m.maker)) < 0) makers.push(makerOf(m.maker));
+  const rank = (a: TreeModel, b: TreeModel): number => {
+    if (a.frontier !== b.frontier) return b.frontier - a.frontier;
+    if (a.kind !== b.kind) return a.kind === "closed" ? -1 : 1;
+    return a.released < b.released ? 1 : a.released > b.released ? -1 : 0;
+  };
+  const trees: Tree[] = makers
+    .map((mk) => {
+      const ms = current.filter((m) => makerOf(m.maker) === mk);
+      const withIcon = ms.filter((m) => m.icon);
+      const first = withIcon[0];
+      const best = ms.reduce((acc, m) => ((m.qx || 0) > acc ? m.qx || 0 : acc), 0);
+      const models: TreeModel[] = ms.map((m) => ({ name: m.name, released: m.released, kind: m.kind, frontier: m.frontier })).sort(rank);
+      return { maker: mk, icon: first ? first.icon || "" : "", best: best, models: models };
+    })
+    .sort((a, b) => b.best - a.best);
   const links = await db.links.list({ orderBy: { sort: "asc" }, limit: 2000 });
 
   const byKind = (k: string): Tile[] =>
@@ -45,7 +67,7 @@ export async function loadLayers(): Promise<Layer[]> {
 
   const layers: Layer[] = [
     {
-      key: "use", label: "use it", note: "apps and agents people use directly",
+      key: "use", label: "use it", note: "apps and agents people use directly", trees: [],
       cells: [
         { label: "assistants", tiles: byKind("assistant") },
         { label: "always-on agents", tiles: byKind("always-on agent") },
@@ -58,7 +80,7 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents",
+      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [],
       cells: [
         { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "" }, { name: "Agent Skills", href: "/t/skill", icon: "" }, { name: "Tool use", href: "/t/tool-use", icon: "" }] },
         { label: "automation", tiles: byKind("automation") },
@@ -68,14 +90,14 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "models", label: "the models", note: "who makes them (placement on the models tab)",
+      key: "models", label: "the models", note: "who makes them, and their current models", trees: trees,
       cells: [
         { label: "closed / API labs", tiles: labTiles(false) },
         { label: "open-weights labs", tiles: labTiles(true) },
       ],
     },
     {
-      key: "run", label: "run it", note: "local and self-hosted inference",
+      key: "run", label: "run it", note: "local and self-hosted inference", trees: [],
       cells: [
         { label: "local apps", tiles: byKind("local models") },
         { label: "engines & servers", tiles: uniq(repos("repo-local", 10)).filter((t) => t.name !== "Ollama" && t.name !== "LM Studio") },
@@ -98,6 +120,24 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <span class="lylabel">{L.label}</span>
                 <span class="lynote">{L.note}</span>
               </header>
+              {L.trees.length > 0 && (
+                <div class="mtrees">
+                  {L.trees.map((t) => (
+                    <div class="mtree">
+                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span></a>
+                      <ul>
+                        {t.models.map((m) => (
+                          <li class={"mk-" + m.kind}>
+                            <a href="/models">{m.name}</a>
+                            <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {L.trees.length === 0 && (
               <div class="cells" style={{ gridTemplateColumns: cols(L.cells) }}>
                 {L.cells.filter((c) => c.tiles.length > 0).map((c) => (
                   <div class="cell">
@@ -113,6 +153,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                   </div>
                 ))}
               </div>
+              )}
             </section>
           ))}
         </div>

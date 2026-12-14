@@ -814,3 +814,20 @@ body { padding: 0 !important; }
 .asof-h { display: block; font-weight: 400; font-size: 11px; color: var(--dim); }
 .csasof { margin: 0; font-size: 13px; color: var(--dim); }
 @media print { .csasof { display: none; } }
+
+/* map: model trees per company */
+.mtrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1px; background: var(--line); }
+.mtree { background: var(--panel); padding: 10px 12px 12px; }
+.mthead { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 4px; }
+.mthead:hover { color: var(--blue); text-decoration: none; }
+.mthead img { width: 22px; height: 22px; border-radius: 5px; background: #fff; object-fit: contain; }
+.mtree ul { list-style: none; margin: 0; padding: 0 0 0 10px; }
+.mtree li { position: relative; padding: 3px 0 3px 16px; font-size: 13px; line-height: 1.25; }
+.mtree li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 1px solid var(--dim); opacity: .6; }
+.mtree li::after { content: ""; position: absolute; left: 0; top: 11px; width: 11px; border-top: 1px solid var(--dim); opacity: .6; }
+.mtree li:last-child::before { bottom: auto; height: 11px; }
+.mtree li a { color: var(--text); font-weight: 600; }
+.mtree li a:hover { color: var(--blue); }
+.mtmeta { display: block; font-size: 11px; color: var(--dim); }
+.mtree li.mk-open a { color: var(--green); }
+@media (max-width: 600px) { .mtrees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
