@@ -30,6 +30,9 @@ If any story you added today is genuinely major (score 7+: a frontier model, a d
 - Known stale cheat-sheet rows to fix first (2026-12-14 product research): `surfaces`/`features` for Manus (independent again, no longer Meta-owned), Mistral Le Chat (renamed Mistral Vibe, May 28 2026), GitHub Copilot cloud agent naming, OpenCode Zen (now OpenCode Console); recheck the Grok Build vs "Cursor" naming in xAI's own pages.
 - Known gaps to close first (from the 2026-12-14 fact-check): add Gemini 4 Carbon (Google's strongest model since Nov 10; reconsider Argon's frontier flag) and Meta's current open models (Muse Glimmer, Muse Spark Open), with quadrant placements, once you can source their key specs.
 
+## 3a. Keep the across-companies matrix in sync (table `equivalents`)
+After any change to `models` (new model, new generation, legacy), `list equivalents` and fix the model rows ("frontier model", "small fast model", "open-weights model"): each cell must name that company's CURRENT model of that kind (never a `legacy` one; prefer the newest generation, e.g. Qwen4 over Qwen3.8). Also fix product cells when a product is renamed, launched or shut down. Edit with `update equivalents`.
+
 ## 3b. Quadrant (fields `qx`, `qy` on `models`)
 Every current model has a magic-quadrant placement, 0–100 each, 50 splits the quadrants: `qx` = capability relative to the other current models (independent leaderboards: Artificial Analysis, LMArena, SWE-bench, ARC), `qy` = value (price-performance, speed, availability; open weights and cheap fast models score higher). Leaders = top-right, Visionaries = bottom-right, Challengers = top-left, Niche = bottom-left. Give new models a placement; nudge existing ones only when evidence moves (≤10 points/day unless something big happened); use `update` with --quiet for pure re-scoring. Mention notable moves in the log.
 
