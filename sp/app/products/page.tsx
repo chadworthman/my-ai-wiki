@@ -27,8 +27,9 @@ export default async function Products() {
   return (
     <Shell tab="products" q="">
       <main>
+        <div class="pgroups">
         {KINDS.filter((k) => k.label !== "" && rows.filter((p) => match(p.kind, k.key)).length > 0).map((k) => (
-          <section class="pgroup">
+          <section class={rows.filter((p) => match(p.kind, k.key)).length > 2 ? "pgroup big" : "pgroup small"}>
             <h2 class="sec">{k.label}</h2>
             <ul class="pcards">
               {rows
@@ -46,6 +47,7 @@ export default async function Products() {
             </ul>
           </section>
         ))}
+        </div>
       </main>
     </Shell>
   );

@@ -43,8 +43,8 @@ export default async function News() {
             </div>
           </section>
         )}
-        <div class="news">
-          {BUCKETS.map((b) => (
+        <div class="news" style={{ gridTemplateColumns: "repeat(" + BUCKETS.filter((b) => all.some((s) => s.bucket === b.key)).length + ", minmax(0, 1fr))" }}>
+          {BUCKETS.filter((b) => all.some((s) => s.bucket === b.key)).map((b) => (
             <section class="box">
               <h2>{b.label}</h2>
               <ol class="stories">
@@ -57,7 +57,6 @@ export default async function News() {
                   </li>
                 ))}
               </ol>
-              {all.filter((s) => s.bucket === b.key).length === 0 && <p class="empty">quiet.</p>}
             </section>
           ))}
         </div>

@@ -626,3 +626,35 @@ body { padding: 0 !important; }
 .box.gsec h2 .dim { font-family: var(--mono); font-size: 13px; margin-left: 4px; }
 .chip b.dim { font-weight: 400; margin-left: 3px; }
 .vstog { border-style: dashed; }
+
+/* ── follow-up layout pass ── */
+/* 1. products: small groups side by side, big groups full width */
+.pgroups { display: grid; grid-template-columns: repeat(auto-fill, minmax(400px, 1fr)); gap: 4px 18px; align-items: start; }
+.pgroup.big { grid-column: 1 / -1; }
+.pgroup.small .pcards { grid-template-columns: 1fr; }
+@media (max-width: 700px) { .pgroups { grid-template-columns: 1fr; } }
+
+/* 2. news: columns set inline to the number of non-empty buckets */
+@media (max-width: 1000px) { .news { grid-template-columns: 1fr !important; } }
+
+/* 3. timeline filters: toggle on phones, always open on desktop */
+.tlf-toggle { position: absolute; opacity: 0; pointer-events: none; }
+.tlf-label { display: none; }
+.tlf-body { display: contents; }
+@media (max-width: 700px) {
+  .tlf-label { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid var(--line); border-radius: 5px; color: var(--text); cursor: pointer; font-size: 14px; }
+  .tlf-label::before { content: "▸"; color: var(--dim); }
+  .tlf-toggle:checked + .tlf-label::before { content: "▾"; }
+  .tlf-toggle:focus-visible + .tlf-label { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .tlf-body { display: none; width: 100%; }
+  .tlf-toggle:checked ~ .tlf-body { display: flex; flex-direction: column; gap: 8px; }
+}
+
+/* 4. glossary: denser rows */
+.terms li { grid-template-columns: 200px 86px 1fr; padding: 5px 12px; gap: 10px; }
+.terms li.notag { grid-template-columns: 200px 1fr; }
+@media (max-width: 900px) { .terms li, .terms li.notag { grid-template-columns: 1fr auto; padding: 7px 12px; } }
+
+/* 5. "closed" in amber so it doesn't match the purple visionaries tint */
+.qk-closed, .k-closed { color: #f0a64b; }
+:root[data-theme="light"] .qk-closed, :root[data-theme="light"] .k-closed { color: #a35a00; }

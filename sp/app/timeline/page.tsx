@@ -70,6 +70,9 @@ export default async function Timeline({ search: params }: PageProps<typeof sear
     <Shell tab="timeline" q="">
       <main>
         <div class="bar" id="tltop">
+          <input type="checkbox" id="tlf" class="tlf-toggle" />
+          <label for="tlf" class="tlf-label">filters{k !== "" || lab !== "" ? " · " + [k, lab].filter((x) => x !== "").join(", ") : ""}</label>
+          <div class="tlf-body">
           <div class="chips" role="group" aria-label="Type">
             <a href={qs("", major, asc, lab)} class={k === "" ? "chip on" : "chip"}>all</a>
             {KINDS.map((x) => (
@@ -81,6 +84,7 @@ export default async function Timeline({ search: params }: PageProps<typeof sear
             {LABS.map((x) => (
               <a href={qs(k, major, asc, x.lab)} class={lab === x.lab ? "chip on" : "chip"} title={x.lab}><img class="ico sm" src={x.logo} alt="" width="14" height="14" />{x.name}</a>
             ))}
+          </div>
           </div>
           <div class="seg" role="group" aria-label="Importance">
             <a href={qs(k, false, asc, lab)} class={!major ? "on" : ""}>everything <b>{all.length}</b></a>
