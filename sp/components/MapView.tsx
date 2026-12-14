@@ -1,7 +1,7 @@
 import { db } from "spacepress/server";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
-export type Tree = { maker: string; icon: string; best: number; models: TreeModel[] };
+export type Tree = { maker: string; icon: string; best: number; flag: string; models: TreeModel[] };
 export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[] };
 export type Tile = { name: string; href: string; icon: string };
 
@@ -50,7 +50,10 @@ export async function loadLayers(): Promise<Layer[]> {
       const first = withIcon[0];
       const best = ms.reduce((acc, m) => ((m.qx || 0) > acc ? m.qx || 0 : acc), 0);
       const models: TreeModel[] = ms.map((m) => ({ name: m.name, released: m.released, kind: m.kind, frontier: m.frontier, tier: m.qx || 0, cost: Number(m.apiOut || "0"), price: m.apiIn && m.apiOut ? "$" + m.apiIn + " / $" + m.apiOut : "" })).sort(rank);
-      return { maker: mk, icon: first ? first.icon || "" : "", best: best, models: models };
+      const withCountry = ms.filter((m) => m.country);
+      const c0 = withCountry[0];
+      const flag = c0 ? (c0.country || "").split(" ")[0] : "";
+      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, models: models };
     })
     .sort((a, b) => b.best - a.best);
   const links = await db.links.list({ orderBy: { sort: "asc" }, limit: 2000 });
@@ -122,7 +125,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <div class="mtrees">
                   {L.trees.map((t) => (
                     <div class="mtree">
-                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span></a>
+                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.flag}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
