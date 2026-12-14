@@ -117,8 +117,13 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
   const picks = scored.slice(0, 3);
   const runners = scored.slice(3, 7);
 
-  const pairSlugs: string[] = [];
-  for (const o of chosen) for (const s of o.pair.split(",")) if (s !== "" && pairSlugs.indexOf(s) < 0) pairSlugs.push(s);
+  const noSlugs: string[] = [];
+  const pairSlugs = chosen
+    .map((o) => o.pair)
+    .join(",")
+    .split(",")
+    .filter((x) => x !== "")
+    .reduce((acc, x) => (acc.indexOf(x) >= 0 ? acc : acc.concat([x])), noSlugs);
   const pairs = pairSlugs.map((s) => products.filter((p) => p.slug === s)[0]).filter((p) => !!p).slice(0, 6);
 
   const toggleTask = (k: string) => {
