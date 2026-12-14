@@ -123,6 +123,36 @@ export default async function Products({ search: params }: PageProps<typeof sear
         </nav>
         {costs && <p class="hint pricenote">Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
         {api && <p class="hint pricenote">One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
+        {costs && (
+          <section class="box">
+            <table class="costs">
+              <thead>
+                <tr><th>product</th><th>kind</th><th>pricing model</th><th>free tier</th><th class="num">entry /mo</th><th class="num">top /mo</th><th>usage pricing</th><th>checked</th></tr>
+              </thead>
+              <tbody>
+                {shown
+                  .filter((p) => p.priceModel)
+                  .sort((a, b) =>
+                    sortBy === "model"
+                      ? MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || "") || (a.priceEntry || 0) - (b.priceEntry || 0)
+                      : (a.priceEntry || 0) - (b.priceEntry || 0) || MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || ""),
+                  )
+                  .map((p) => (
+                    <tr>
+                      <td data-k="product"><a href={"/p/" + p.slug}>{p.icon && <img class="ico" src={p.icon} alt="" width="18" height="18" loading="lazy" />}{p.name}</a></td>
+                      <td data-k="kind" class="dim">{p.kind}</td>
+                      <td data-k="model"><span class={"pm pm-" + (p.priceModel || "").split(" ").join("")}>{p.priceModel}</span></td>
+                      <td data-k="free tier">{p.freeTier || ""}</td>
+                      <td data-k="entry" class="num">{usd(p.priceEntry)}<span class="pname2">{p.priceEntryName || ""}</span></td>
+                      <td data-k="top" class="num">{usd(p.priceTop)}<span class="pname2">{p.priceTopName || ""}</span></td>
+                      <td data-k="usage">{p.priceUsage || ""}</td>
+                      <td data-k="checked" class="dim">{p.pricingUrl ? <a href={p.pricingUrl} rel="noopener" target="_blank">{p.priceCheckedOn || "pricing"}</a> : p.priceCheckedOn || ""}</td>
+                    </tr>
+                  ))}
+              </tbody>
+            </table>
+          </section>
+        )}
         {api && UNITS.filter((u) => apiShown.some((r) => r.unit === u.unit)).map((u) => (
           <section class="box apibox">
             <h2>{u.label}</h2>
