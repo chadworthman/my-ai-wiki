@@ -152,7 +152,7 @@ export function NewBadge({ on }: { on: number }) {
   return on ? <span class="newb" title="changed in the last 7 days">new</span> : <span></span>;
 }
 
-// Second-level views inside a tab (products · cheat sheets, terms · concepts, news · history).
+// Second-level views inside a tab (products · cheat sheets, terms · concepts, news · timeline).
 export function SubNav({ items, on }: { items: { href: string; label: string }[]; on: string }) {
   return (
     <nav class="subnav" aria-label="View">
@@ -165,7 +165,7 @@ export function SubNav({ items, on }: { items: { href: string; label: string }[]
 
 export const SUB_PRODUCTS = [{ href: "/products", label: "products" }, { href: "/cheatsheets", label: "cheat sheets" }];
 export const SUB_GLOSSARY = [{ href: "/glossary", label: "terms" }, { href: "/concepts", label: "concepts" }];
-export const SUB_NEWS = [{ href: "/news", label: "news" }, { href: "/timeline", label: "history" }];
+export const SUB_NEWS = [{ href: "/news", label: "news" }, { href: "/timeline", label: "timeline" }];
 
 export function Shell({ tab, q, children }: { tab: string; q: string; children: JSX.Element }) {
   return (

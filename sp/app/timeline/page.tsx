@@ -69,7 +69,7 @@ export default async function Timeline({ search: params }: PageProps<typeof sear
   return (
     <Shell tab="news" q="">
       <main>
-        <SubNav items={SUB_NEWS} on="history" />
+        <SubNav items={SUB_NEWS} on="timeline" />
         <div class="bar" id="tltop">
           <input type="checkbox" id="tlf" class="tlf-toggle" />
           <label for="tlf" class="tlf-label">filters{k !== "" || lab !== "" ? " · " + [k, lab].filter((x) => x !== "").join(", ") : ""}</label>
