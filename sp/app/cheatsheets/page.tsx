@@ -36,6 +36,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
         <header class="cshead">
           <h1 class="csh">{v} cheat sheet</h1>
           <PrintButton label="print / save as PDF" />
+          <a class="cscompare" href="/products?view=matrix">compare across companies →</a>
           <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces and features as of the latest daily check</p>
         </header>
         <nav class="chips vendors" aria-label="Vendor">

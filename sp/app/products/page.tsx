@@ -31,6 +31,16 @@ function usd(n: number | null | undefined): string {
   return n === 0 ? "$0" : "$" + String(n);
 }
 
+const VENDORS = [
+  { name: "Anthropic", logo: "/logos/anthropic.com.png" },
+  { name: "OpenAI", logo: "/logos/openai.com.png" },
+  { name: "Google", logo: "/logos/deepmind.google.png" },
+  { name: "xAI", logo: "/logos/x.ai.png" },
+  { name: "Meta", logo: "/logos/meta.com.png" },
+  { name: "Microsoft", logo: "" },
+  { name: "Others", logo: "" },
+];
+
 type ApiRow = { name: string; href: string; icon: string; what: string; inP: string; outP: string; unit: string; note: string; kind: string; lic: string };
 
 const UNITS = [
@@ -64,7 +74,11 @@ function money(v: string | null | undefined): string {
 export default async function Products({ search: params }: PageProps<typeof search>) {
   const costs = params.view === "costs";
   const api = params.view === "api";
-  const view = costs ? "costs" : api ? "api" : "";
+  const matrix = params.view === "matrix";
+  const equiv = matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : [];
+  const cats: string[] = [];
+  for (const e of equiv) if (cats.indexOf(e.category) < 0) cats.push(e.category);
+  const view = costs ? "costs" : api ? "api" : matrix ? "matrix" : "";
   const kindF = params.kind || "";
   const licF = "";
   const qs = (v: string, kk: string, ll: string, so: string): string => {
@@ -98,13 +112,15 @@ export default async function Products({ search: params }: PageProps<typeof sear
             <a href={qs("", kindF, "", "")} class={view === "" ? "on" : ""}>browse</a>
             <a href={qs("costs", kindF, "", "")} class={costs ? "on" : ""}>plans</a>
             <a href={qs("api", kindF, "", "")} class={api ? "on" : ""}>API prices</a>
+            <a href="/products?view=matrix" class={matrix ? "on" : ""}>across companies</a>
           </div>
           <span class="where">
-            showing: {costs ? "subscription plans" : api ? "API prices" : "all products"}
+            showing: {matrix ? "the same kind of product, company by company" : costs ? "subscription plans" : api ? "API prices" : "all products"}
             {kindF !== "" ? " · " + (kindF === "model" ? "models" : kindF) : ""}
             {kindF !== "" && <a href={qs(view, "", "", "")}> · clear</a>}
           </span>
         </div>
+        {!matrix && (
         <nav class="quick" aria-label="Quick comparisons">
           <span class="dim">compare:</span>
           <a href="/products?view=api&kind=audio%20%26%20voice">audio engines</a>
@@ -121,6 +137,40 @@ export default async function Products({ search: params }: PageProps<typeof sear
             <a href={qs(view, k.key, "", "")} class={kindF === k.key ? "chip on" : "chip"}>{k.label}</a>
           ))}
         </nav>
+        )}
+        {matrix && equiv.length === 0 && <p class="empty">Comparison table loading soon.</p>}
+        {matrix && equiv.length > 0 && (
+          <section class="box eqbox">
+            <table class="eq">
+              <thead>
+                <tr>
+                  <th></th>
+                  {VENDORS.map((v) => (
+                    <th>{v.logo !== "" && <img class="ico" src={v.logo} alt="" width="16" height="16" />}{v.name}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {cats.map((c) => (
+                  <tr>
+                    <th scope="row">{c}</th>
+                    {VENDORS.map((v) => (
+                      <td data-k={v.name}>
+                        {equiv.filter((e) => e.category === c && e.vendor === v.name).map((e) => (
+                          <span class="eqi">
+                            {e.href ? <a href={e.href}>{e.name}</a> : <span>{e.name}</span>}
+                            {e.note && <span class="eqn">{e.note}</span>}
+                          </span>
+                        ))}
+                        {!equiv.some((e) => e.category === c && e.vendor === v.name) && <span class="eqnone">·</span>}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
         {costs && <p class="hint pricenote">Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
         {api && <p class="hint pricenote">One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
         {costs && (
