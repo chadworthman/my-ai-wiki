@@ -171,7 +171,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         <ThemeToggle />
       </header>
       {children}
-      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">all content is AI-generated (Claude Code) and not necessarily verified</span> · hosted on <a href="https://spacefast.com/" rel="noopener">space.fast</a> · <a href="/feed.xml">rss</a></footer>
+      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">all content is AI-generated (Claude Code) and not necessarily verified</span> · the AI landscape is scanned daily, so pages can change any day · hosted on <a href="https://spacefast.com/" rel="noopener">space.fast</a> · <a href="/feed.xml">rss</a></footer>
     </div>
   );
 }
