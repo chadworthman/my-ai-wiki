@@ -73,6 +73,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
                   <p>{e.what}</p>
                   <p class="mustwhy">{e.why}</p>
                   {e.how && <div class="musthowrap"><code class="musthow">{e.how}</code><CopyButton text={e.how} /></div>}
+                  {e.note && <p class="mustnote">{e.note}</p>}
                 </li>
               ))}
             </ul>

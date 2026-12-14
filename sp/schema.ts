@@ -274,6 +274,7 @@ export const essentials = table(
     what: f.text().max(300),
     why: f.text().max(300),
     how: f.text().max(300).optional(),
+    note: f.text().max(200).optional(),
     url: f.text().max(191).optional(),
     stars: f.integer().optional(),
     icon: f.text().max(200).optional(),
