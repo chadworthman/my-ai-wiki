@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell } from "../../components/ui";
+import { Linked, Shell, asOf } from "../../components/ui";
 import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
@@ -27,6 +27,10 @@ export default async function Agents({ search: params }: PageProps<typeof search
 
   const surf = surfaces.filter((s) => s.vendor === v);
   const feats = features.filter((x) => x.vendor === v);
+  const sheetDates: string[] = [];
+  for (const s of surf) sheetDates.push(s.verifiedOn || s.changedOn || "");
+  for (const x of feats) sheetDates.push(x.verifiedOn || x.changedOn || "");
+  const sheetAsOf = asOf(sheetDates) || "Dec 14, 2026";
   const products: string[] = [];
   for (const x of feats) if (products.indexOf(x.product) < 0) products.push(x.product);
 
@@ -37,7 +41,8 @@ export default async function Agents({ search: params }: PageProps<typeof search
           <h1 class="csh">{v} cheat sheet</h1>
           <PrintButton label="print / save as PDF" />
           <a class="cscompare" href="/products?view=matrix">compare across companies →</a>
-          <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces and features as of the latest daily check</p>
+          <p class="csasof">as of {sheetAsOf}</p>
+          <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces, features and plan requirements as of {sheetAsOf}</p>
         </header>
         <nav class="chips vendors" aria-label="Vendor">
           {vendors.map((name) => (

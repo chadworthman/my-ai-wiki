@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Shell } from "../../components/ui";
+import { Shell, asOf } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · products" };
@@ -76,6 +76,11 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const api = params.view === "api";
   const matrix = params.view === "matrix";
   const equiv = matrix ? await db.equivalents.list({ orderBy: { catSort: "asc" }, limit: 1000 }) : [];
+  const checks = await db.checks.list({ orderBy: { id: "desc" }, limit: 1 });
+  const lastRun = checks[0] ? checks[0].checkedOn : "";
+  const priceDates: string[] = [];
+  for (const p of rows) if (p.priceCheckedOn) priceDates.push(p.priceCheckedOn);
+  const pricesAsOf = asOf(priceDates);
   const cats: string[] = [];
   for (const e of equiv) if (cats.indexOf(e.category) < 0) cats.push(e.category);
   const view = costs ? "costs" : api ? "api" : matrix ? "matrix" : "";
@@ -121,6 +126,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
           </span>
         </div>
         {!matrix && (
+        <div class="pfilters">
         <nav class="quick" aria-label="Quick comparisons">
           <span class="dim">compare:</span>
           <a href="/products?view=api&kind=audio%20%26%20voice">audio engines</a>
@@ -137,8 +143,10 @@ export default async function Products({ search: params }: PageProps<typeof sear
             <a href={qs(view, k.key, "", "")} class={kindF === k.key ? "chip on" : "chip"}>{k.label}</a>
           ))}
         </nav>
+        </div>
         )}
         {matrix && equiv.length === 0 && <p class="empty">Comparison table loading soon.</p>}
+        {matrix && equiv.length > 0 && <p class="hint pricenote"><b class="asof">As of {asOf([lastRun])}.</b> Plan qualifiers in a cell (e.g. "Pro+ plans") can change: check the vendor before buying.</p>}
         {matrix && equiv.length > 0 && (
           <section class="box eqbox">
             <table class="eq">
@@ -171,8 +179,8 @@ export default async function Products({ search: params }: PageProps<typeof sear
             </table>
           </section>
         )}
-        {costs && <p class="hint pricenote">Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
-        {api && <p class="hint pricenote">One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
+        {costs && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
+        {api && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
         {costs && (
           <section class="box">
             <table class="costs">
@@ -205,7 +213,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
         )}
         {api && UNITS.filter((u) => apiShown.some((r) => r.unit === u.unit)).map((u) => (
           <section class="box apibox">
-            <h2>{u.label}</h2>
+            <h2>{u.label} · as of {pricesAsOf}</h2>
             <table class="costs">
               <thead>
                 <tr><th>name</th><th>what</th><th class="num">{u.two ? "input" : "price"}</th>{u.two && <th class="num">output</th>}<th>vendor's wording</th></tr>

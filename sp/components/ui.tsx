@@ -112,6 +112,16 @@ export function csv(value: string): string[] {
   return out;
 }
 
+const MON = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+// Latest YYYY-MM-DD among the given dates, formatted "Dec 14, 2026" ("" if none).
+export function asOf(dates: string[]): string {
+  let best = "";
+  for (const d of dates) if (d && d.length >= 10 && d > best) best = d;
+  if (best === "") return "";
+  return MON[Number(best.slice(5, 7)) - 1] + " " + String(Number(best.slice(8, 10))) + ", " + best.slice(0, 4);
+}
+
 export function NewBadge({ on }: { on: number }) {
   return on ? <span class="newb" title="changed in the last 7 days">new</span> : <span></span>;
 }

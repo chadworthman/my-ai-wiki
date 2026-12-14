@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell } from "../../components/ui";
+import { Linked, Shell, asOf } from "../../components/ui";
 import { Quadrant } from "../../components/Quadrant";
 import { NewBadge } from "../../components/ui";
 import { FavStar } from "../../components/FavStar";
@@ -51,7 +51,7 @@ export default async function Models({ search: params }: PageProps<typeof search
         <section class="box">
           <table class="models">
             <thead>
-              <tr><th>model</th><th>company</th><th>country</th><th>kind</th><th>ctx</th><th class="num">API $/1M in · out</th><th>strengths</th><th>weaknesses</th><th>best for</th></tr>
+              <tr><th>model</th><th>company</th><th>country</th><th>kind</th><th>ctx</th><th class="num">API $/1M in · out<span class="asof-h">as of {asOf(all.map((m) => m.updatedOn || "").concat([lastCheck ? lastCheck.checkedOn : ""]))}</span></th><th>strengths</th><th>weaknesses</th><th>best for</th></tr>
             </thead>
             <tbody>
               {rows.map((m) => (

@@ -809,3 +809,8 @@ body { padding: 0 !important; }
   .eqn { display: inline; margin-left: 4px; }
 }
 @media print { .cscompare { display: none; } }
+/* "as of" dates on prices and plan-gated features */
+.asof { color: var(--text); font-weight: 600; }
+.asof-h { display: block; font-weight: 400; font-size: 11px; color: var(--dim); }
+.csasof { margin: 0; font-size: 13px; color: var(--dim); }
+@media print { .csasof { display: none; } }

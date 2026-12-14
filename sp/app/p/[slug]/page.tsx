@@ -1,6 +1,7 @@
 import { db } from "spacepress/server";
 import { notFound } from "spacepress/app";
 import { Linked, Shell, lines, paragraphs } from "../../../components/ui";
+import { asOf } from "../../../components/ui";
 import { NewBadge } from "../../../components/ui";
 import { FavStar } from "../../../components/FavStar";
 import type { Ref } from "../../../components/ui";
@@ -60,14 +61,14 @@ export default async function Product({ params }: { params: { slug: string } }) 
           <div class="side">
             {p.priceModel && (
               <section class="box pricebox">
-                <h2>pricing</h2>
+                <h2>pricing{p.priceCheckedOn ? " · as of " + asOf([p.priceCheckedOn]) : ""}</h2>
                 <ul class="links">
                   <li><span class={"pm pm-" + (p.priceModel || "").split(" ").join("")}>{p.priceModel}</span></li>
                   {p.freeTier && <li>free tier: {p.freeTier}</li>}
                   {p.priceEntry !== null && p.priceEntry !== undefined && p.priceEntry > 0 && <li>from ${p.priceEntry}/mo{p.priceEntryName ? " (" + p.priceEntryName + ")" : ""}</li>}
                   {p.priceTop !== null && p.priceTop !== undefined && p.priceTop > 0 && <li>up to ${p.priceTop}/mo{p.priceTopName ? " (" + p.priceTopName + ")" : ""}</li>}
                   {p.priceUsage && <li>{p.priceUsage}</li>}
-                  {p.pricingUrl && <li><a href={p.pricingUrl} rel="noopener" target="_blank">official pricing</a>{p.priceCheckedOn ? " · checked " + p.priceCheckedOn : ""}</li>}
+                  {p.pricingUrl && <li><a href={p.pricingUrl} rel="noopener" target="_blank">official pricing</a></li>}
                 </ul>
               </section>
             )}
