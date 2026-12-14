@@ -16,8 +16,8 @@ Spacefast Space `spc_48f38dda5fbb4cbc8a96c8c89b274c91`, team chad-team. SpacePre
 - Seed data in `tools/seed/` (load.mjs is idempotent).
 
 ## Publish
-Source of truth is GitHub: https://github.com/chadworthman/my-ai-wiki (public; commit as chadworthman <chadworthman@gmail.com>). Spacefast builds and deploys on push to `main` once the repo is linked to the Space. Workflow: commit → `git push`. Never commit secrets; `tools/.sync-hosts` and job scratch are git-ignored.
-Fallback before the repo is linked (or for emergencies): `tools/publish.sh` uploads the working tree as an archive and Spacefast CI builds it.
+Source of truth is GitHub: https://github.com/chadworthman/my-ai-wiki (public; commit as chadworthman <chadworthman@gmail.com>). The repo is linked to the Space (GitHub App, production branch `main`, auto-deploy on): every push to `main` builds and goes live in about a minute. Check with `sf builds list --space spc_48f38dda5fbb4cbc8a96c8c89b274c91 --limit 3`. Workflow: commit → `git push`. Never commit secrets; `tools/.sync-hosts` and job scratch are git-ignored.
+Emergency only: `tools/publish.sh` uploads the working tree as an archive, bypassing git (the live site would then differ from GitHub until the next push).
 Compiler rules learned: shared JSX only in `sp/components/`; no `any`, no `typeof` types, guard possibly-undefined values, `children: JSX.Element`; `/sitemap.xml` is reserved; meta asset paths as `./public/...`. Client components (`"use client"`): no generic `useState<T>`, no module-level helpers/constants referenced in render or handlers, `key` on mapped items.
 Brand: logo A (serif italic "ai" + blue underline) = `public/favicon.svg`; icons in `public/icons/`, share card `public/og.png`.
 
