@@ -36,12 +36,12 @@ export default async function Models({ search: params }: PageProps<typeof search
     <Shell tab="models" q="">
       <main>
         {quad.length > 0 && <Quadrant rows={quad} asOf={asOf} />}
-        <div class="bar">
+        <div class="bar" id="mtable">
           <div class="seg" role="group" aria-label="Kind">
-            <a href="/models" class={kind === "" ? "on" : ""}>all <b>{nOpen + nClosed}</b></a>
-            <a href="/models?kind=closed" class={kind === "closed" ? "on" : ""}>closed <b>{nClosed}</b></a>
-            <a href="/models?kind=open" class={kind === "open" ? "on" : ""}>open weights <b>{nOpen}</b></a>
-            <a href="/models?kind=frontier" class={kind === "frontier" ? "on" : ""}>frontier <b>{nFrontier}</b></a>
+            <a href="/models#mtable" class={kind === "" ? "on" : ""}>all <b>{nOpen + nClosed}</b></a>
+            <a href="/models?kind=closed#mtable" class={kind === "closed" ? "on" : ""}>closed <b>{nClosed}</b></a>
+            <a href="/models?kind=open#mtable" class={kind === "open" ? "on" : ""}>open weights <b>{nOpen}</b></a>
+            <a href="/models?kind=frontier#mtable" class={kind === "frontier" ? "on" : ""}>frontier <b>{nFrontier}</b></a>
           </div>
           {lastCheck && (
             <p class="checked" title={lastCheck.summary}>checked <b>{lastCheck.checkedOn}</b> · {lastCheck.summary}</p>
