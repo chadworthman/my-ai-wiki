@@ -32,29 +32,22 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
   const [preset, setPreset] = useState("");
 
   // k: option id; tag: model fit tag it needs ("" = product-only); alt: weaker tag that half-counts; pair: product slugs
-  const GROUPS = [
-    { g: "Build", opts: [
-      { k: "coding", label: "Coding", hint: "write, refactor, debug", tag: "coding", alt: "", pair: "" },
-      { k: "agents", label: "Agents", hint: "long-running, tool-using", tag: "agents", alt: "", pair: "" },
-    ] },
-    { g: "Language & content", opts: [
-      { k: "tutor", label: "Tutor or chat in an app", hint: "conversational, steerable", tag: "chat", alt: "", pair: "" },
-      { k: "multilingual", label: "Multilingual & translation", hint: "many languages, not just English", tag: "multilingual", alt: "", pair: "" },
-      { k: "writing", label: "Writing & content", hint: "lessons, exercises, copy", tag: "writing", alt: "chat", pair: "" },
-    ] },
-    { g: "Voice & media", opts: [
-      { k: "voice", label: "Realtime voice conversation", hint: "talk back and forth", tag: "voice", alt: "multimodal", pair: "openai-voice,google-audio,elevenlabs,cartesia,deepgram" },
-      { k: "speech", label: "Speech: TTS & transcription", hint: "read aloud, hear the learner", tag: "", alt: "", pair: "elevenlabs,deepgram,openai-voice,cartesia,whisper,google-audio" },
-      { k: "multimodal", label: "Understand images, audio, video", hint: "multimodal input", tag: "multimodal", alt: "", pair: "" },
-      { k: "imagegen", label: "Generate images", hint: "illustrations, flashcards", tag: "", alt: "", pair: "nano-banana,openai-images,flux,ideogram,recraft" },
-      { k: "videogen", label: "Generate video", hint: "clips, avatars, dubbing", tag: "", alt: "", pair: "gemini-omni,kling,runway,heygen,wan" },
-    ] },
-    { g: "Data", opts: [
-      { k: "volume", label: "High volume, low cost", hint: "classify, batch, subagents", tag: "volume", alt: "", pair: "" },
-      { k: "research", label: "Research & long docs", hint: "analysis over big inputs", tag: "research", alt: "", pair: "" },
-      { k: "rag", label: "Q&A over my documents", hint: "RAG, grounded answers", tag: "rag", alt: "research", pair: "" },
-      { k: "extraction", label: "Structured extraction", hint: "JSON out, function calls", tag: "extraction", alt: "volume", pair: "" },
-    ] },
+  const GNAMES = ["Build", "Language & content", "Voice & media", "Data"];
+  const OPTS = [
+    { g: "Build", k: "coding", label: "Coding", hint: "write, refactor, debug", tag: "coding", alt: "", pair: "" },
+    { g: "Build", k: "agents", label: "Agents", hint: "long-running, tool-using", tag: "agents", alt: "", pair: "" },
+    { g: "Language & content", k: "tutor", label: "Tutor or chat in an app", hint: "conversational, steerable", tag: "chat", alt: "", pair: "" },
+    { g: "Language & content", k: "multilingual", label: "Multilingual & translation", hint: "many languages, not just English", tag: "multilingual", alt: "", pair: "" },
+    { g: "Language & content", k: "writing", label: "Writing & content", hint: "lessons, exercises, copy", tag: "writing", alt: "chat", pair: "" },
+    { g: "Voice & media", k: "voice", label: "Realtime voice conversation", hint: "talk back and forth", tag: "voice", alt: "multimodal", pair: "openai-voice,google-audio,elevenlabs,cartesia,deepgram" },
+    { g: "Voice & media", k: "speech", label: "Speech: TTS & transcription", hint: "read aloud, hear the learner", tag: "", alt: "", pair: "elevenlabs,deepgram,openai-voice,cartesia,whisper,google-audio" },
+    { g: "Voice & media", k: "multimodal", label: "Understand images, audio, video", hint: "multimodal input", tag: "multimodal", alt: "", pair: "" },
+    { g: "Voice & media", k: "imagegen", label: "Generate images", hint: "illustrations, flashcards", tag: "", alt: "", pair: "nano-banana,openai-images,flux,ideogram,recraft" },
+    { g: "Voice & media", k: "videogen", label: "Generate video", hint: "clips, avatars, dubbing", tag: "", alt: "", pair: "gemini-omni,kling,runway,heygen,wan" },
+    { g: "Data", k: "volume", label: "High volume, low cost", hint: "classify, batch, subagents", tag: "volume", alt: "", pair: "" },
+    { g: "Data", k: "research", label: "Research & long docs", hint: "analysis over big inputs", tag: "research", alt: "", pair: "" },
+    { g: "Data", k: "rag", label: "Q&A over my documents", hint: "RAG, grounded answers", tag: "rag", alt: "research", pair: "" },
+    { g: "Data", k: "extraction", label: "Structured extraction", hint: "JSON out, function calls", tag: "extraction", alt: "volume", pair: "" },
   ];
   const PRESETS = [
     { k: "lang", label: "Language-learning app", tasks: ["tutor", "multilingual", "voice", "speech", "writing"], prio: "balanced" },
@@ -69,10 +62,10 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     { k: "cheap", label: "Cheapest and fastest" },
   ];
   const REQS = [
-    { k: "open", label: "Open weights" },
-    { k: "local", label: "Runs on my own hardware" },
-    { k: "nochina", label: "No China-origin models" },
-    { k: "eu", label: "EU-based provider" },
+    { k: "open", label: "Free: open weights", hint: "no per-token cost; you pay for hardware or a host" },
+    { k: "local", label: "Runs on my own hardware", hint: "" },
+    { k: "nochina", label: "No China-origin models", hint: "" },
+    { k: "eu", label: "EU-based provider", hint: "" },
   ];
   const CTXS = [
     { k: "any", label: "Any" },
@@ -80,8 +73,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
     { k: "1m", label: "1M tokens" },
   ];
 
-  const allOpts = GROUPS.map((g) => g.opts).reduce((a, b) => a.concat(b), []);
-  const chosen = allOpts.filter((o) => tasks.indexOf(o.k) >= 0);
+  const chosen = OPTS.filter((o) => tasks.indexOf(o.k) >= 0);
   const needs = chosen.filter((o) => o.tag !== "");
   const openOnly = reqs.indexOf("open") >= 0;
   const local = reqs.indexOf("local") >= 0;
@@ -154,11 +146,11 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
         </div>
         <section>
           <h2><span>1</span> What does the project need? <em>pick all that apply</em></h2>
-          {GROUPS.map((g) => (
-            <div class="wizgrp" key={g.g}>
-              <h3>{g.g}</h3>
+          {GNAMES.map((g) => (
+            <div class="wizgrp" key={g}>
+              <h3>{g}</h3>
               <div class="wizopts">
-                {g.opts.map((o) => (
+                {OPTS.filter((o) => o.g === g).map((o) => (
                   <button type="button" key={o.k} class={tasks.indexOf(o.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={tasks.indexOf(o.k) >= 0 ? "true" : "false"} onClick={() => toggleTask(o.k)}>
                     <b>{o.label}</b>
                     <small>{o.hint}</small>
@@ -180,7 +172,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
           <h2><span>3</span> Any hard requirements?</h2>
           <div class="wizopts row">
             {REQS.map((r) => (
-              <button type="button" key={r.k} class={reqs.indexOf(r.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={reqs.indexOf(r.k) >= 0 ? "true" : "false"} onClick={() => toggleReq(r.k)}><b>{r.label}</b></button>
+              <button type="button" key={r.k} class={reqs.indexOf(r.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={reqs.indexOf(r.k) >= 0 ? "true" : "false"} onClick={() => toggleReq(r.k)}><b>{r.label}</b>{r.hint !== "" && <small>{r.hint}</small>}</button>
             ))}
           </div>
         </section>
