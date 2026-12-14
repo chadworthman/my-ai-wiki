@@ -83,6 +83,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
     if (m.status !== "legacy" && m.apiIn && m.apiOut) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "", kind: "model", lic: "api" });
   }
   for (const p of rows) {
+    if (p.ttsPrice && p.usageUnit !== "1M characters") apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind + " · TTS", inP: p.ttsPrice, outP: "", unit: "1M characters", note: "", kind: p.kind, lic: licOf(p.priceModel || "", true) });
     if (p.usageIn && p.usageUnit) apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind, inP: p.usageIn, outP: p.usageOut || "", unit: p.usageUnit, note: p.priceUsage || "", kind: p.kind, lic: licOf(p.priceModel || "", true) });
   }
   const known = KINDS.map((k) => k.key);

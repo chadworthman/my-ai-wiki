@@ -153,6 +153,8 @@ export const products = table(
     usageIn: f.text().max(12).optional(),
     usageOut: f.text().max(12).optional(),
     usageUnit: f.text().max(20).optional(),
+    // second normalized price for voice products that also sell TTS: USD per 1M characters
+    ttsPrice: f.text().max(12).optional(),
     pricingUrl: f.text().max(191).optional(),
     priceCheckedOn: f.text().max(10).optional(),
     why: f.text().optional(),
