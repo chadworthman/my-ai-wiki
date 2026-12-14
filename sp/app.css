@@ -1096,3 +1096,7 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
   .ltrow > span { width: auto; min-width: auto; white-space: nowrap; font-size: 12px; padding: 0 6px 0 0; }
   .ltable td[data-k="name"] { min-width: 0; }
 }
+
+/* map: bolder dividers between category columns */
+.cells { gap: 2px; background: color-mix(in srgb, var(--dim) 55%, var(--line)); }
+:root[data-theme="light"] .cells { background: color-mix(in srgb, var(--dim) 70%, var(--line)); }
