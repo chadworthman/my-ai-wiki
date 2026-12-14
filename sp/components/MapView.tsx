@@ -94,8 +94,9 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "run", label: "run it", note: "local and self-hosted inference", trees: [],
+      key: "run", label: "run it", note: "host what you build; run models yourself", trees: [],
       cells: [
+        { label: "host & deploy", tiles: byKind("hosting") },
         { label: "local apps", tiles: byKind("local models") },
         { label: "engines & servers", tiles: uniq(repos("repo-local", 10)).filter((t) => t.name !== "Ollama" && t.name !== "LM Studio") },
       ],

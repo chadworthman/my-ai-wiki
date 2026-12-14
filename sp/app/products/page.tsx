@@ -19,6 +19,7 @@ const KINDS = [
   { key: "audio & voice", label: "audio & voice" },
   { key: "image", label: "image" },
   { key: "video", label: "video" },
+  { key: "hosting", label: "hosting & deploy" },
   { key: "search", label: "" },
 ];
 
