@@ -39,6 +39,8 @@ export default async function Agents({ search: params }: PageProps<typeof search
   for (const s of surf) sheetDates.push(s.verifiedOn || s.changedOn || "");
   for (const x of feats) sheetDates.push(x.verifiedOn || x.changedOn || "");
   const sheetAsOf = asOf(sheetDates) || "Dec 14, 2026";
+  // the "must check out" list opens as its own panel; inline only when it is the whole sheet (e.g. Ollama)
+  const inline = surf.length === 0 && feats.length === 0;
   const products: string[] = [];
   for (const x of feats) if (products.indexOf(x.product) < 0) products.push(x.product);
 
@@ -48,6 +50,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
         <SubNav items={SUB_PRODUCTS} on="cheat sheets" />
         <header class="cshead">
           <h1 class="csh">{short(v)} cheat sheet</h1>
+          {ess.length > 0 && !inline && <button type="button" class="mustbtn" popovertarget="mustpop">must check out <b>{ess.length}</b></button>}
           <PrintButton label="print / save as PDF" />
           <p class="csasof">as of {sheetAsOf}</p>
           <p class="csmeta">my-ai-wiki.space.fast/cheatsheets?v={v} · surfaces, features and plan requirements as of {sheetAsOf}</p>
@@ -57,7 +60,38 @@ export default async function Agents({ search: params }: PageProps<typeof search
             <a href={"/cheatsheets?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"} title={name}>{short(name)}</a>
           ))}
         </nav>
-        {ess.length > 0 && (
+        {ess.length > 0 && !inline && (
+          <div id="mustpop" class="qpop mustpop" popover="auto">
+            <button type="button" class="qpopx" popovertarget="mustpop" popovertargetaction="hide" aria-label="Close">×</button>
+            <h3>{short(v)}: must check out</h3>
+            <p class="mustsub">The setup most {short(v)} users should at least try.</p>
+            <table class="surf musttab">
+              <thead>
+                <tr><th>item</th><th>what it does · why try it</th><th>command</th></tr>
+              </thead>
+              <tbody>
+                {ess.map((e) => (
+                  <tr>
+                    <td data-k="item">
+                      <div class="musthd">
+                        {e.icon && <img class="ico" src={e.icon} alt="" width="18" height="18" loading="lazy" />}
+                        {e.url ? <a class="mname" href={e.url} rel="noopener" target="_blank">{e.name}</a> : <span class="mname">{e.name}</span>}
+                        <NewBadge on={e.fresh} />
+                      </div>
+                      <div class="mustmeta"><span class={"mustk mk-" + e.kind}>{e.kind}</span> {e.product}{e.stars ? " · " + (e.stars >= 1000 ? Math.round(e.stars / 1000) + "k" : String(e.stars)) + " ★" : ""}</div>
+                    </td>
+                    <td data-k="what">{e.what}<span class="mustwhy">{e.why}</span></td>
+                    <td data-k="command">
+                      {e.how && <div class="musthowrap"><code class="musthow">{e.how}</code><CopyButton text={e.how} /></div>}
+                      {e.note && <p class="mustnote">{e.note}</p>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {ess.length > 0 && inline && (
           <section class="box must" id="must">
             <h2>must check out <span>the setup most {short(v)} users should at least try</span></h2>
             <table class="surf musttab">
@@ -122,7 +156,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
             </ul>
           </section>
         ))}
-        {surf.length === 0 && feats.length === 0 && <p class="empty">no cheat sheet yet.</p>}
+        {inline && ess.length === 0 && <p class="empty">no cheat sheet yet.</p>}
       </main>
     </Shell>
   );

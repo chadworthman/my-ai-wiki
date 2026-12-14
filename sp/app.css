@@ -1115,3 +1115,14 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .cpage > .subnav { flex: none; }
 @media (max-width: 800px) { .cpage { height: calc(100vh - 310px); } }
 .wizbox .wiz { padding: 12px 14px 14px; }
+
+/* "must check out" as its own pop-open panel */
+.mustbtn { font: inherit; font-size: 14px; font-weight: 600; color: var(--acc); background: color-mix(in srgb, var(--acc) 12%, var(--panel)); border: 1px solid color-mix(in srgb, var(--acc) 55%, var(--line)); border-radius: 999px; padding: 4px 14px; cursor: pointer; align-self: center; }
+.mustbtn b { margin-left: 4px; font-weight: 400; opacity: .8; }
+.mustbtn:hover { background: color-mix(in srgb, var(--acc) 20%, var(--panel)); }
+.mustbtn:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+.qpop.mustpop { width: min(1100px, calc(100vw - 32px)); max-height: calc(100vh - 48px); overflow-y: auto; padding: 18px 20px 16px; }
+.mustpop .mustsub { color: var(--dim); margin: -4px 0 12px; }
+.mustpop .musttab { margin: 0; }
+@media (max-width: 760px) { .qpop.mustpop { padding: 14px 12px; max-height: calc(100vh - 24px); } }
+@media print { .mustbtn { display: none !important; } .mustpop { display: block !important; position: static !important; inset: auto !important; width: auto !important; max-height: none !important; overflow: visible !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; margin: 0 0 12px !important; } .mustpop .qpopx { display: none !important; } }
