@@ -1114,3 +1114,4 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .cpage { height: calc(100vh - 286px); margin-top: 0; }
 .cpage > .subnav { flex: none; }
 @media (max-width: 800px) { .cpage { height: calc(100vh - 310px); } }
+.wizbox .wiz { padding: 12px 14px 14px; }
