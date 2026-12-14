@@ -1,17 +1,18 @@
 :root {
-  --bg: #2a2f37;
-  --panel: #323842;
-  --line: #4a5361;
-  --text: #dfe4ec;
-  --dim: #9aa5b5;
-  --acc: #ff9f43;
-  --blue: #5fb3ff;
-  --green: #7ee08a;
-  --red: #ff7b7b;
-  --purple: #c792ea;
-  --yellow: #f2d06b;
-  --teal: #4fd6c8;
-  --pink: #ff8fc7;
+  /* "graphite" dark theme */
+  --bg: #25282d;
+  --panel: #2e3238;
+  --line: #454b54;
+  --text: #e8e8e6;
+  --dim: #a2a7ae;
+  --acc: #f2a65a;
+  --blue: #58c4c6;
+  --green: #8fd694;
+  --red: #f07a6a;
+  --purple: #b9a3f0;
+  --yellow: #e9cf6d;
+  --teal: #58c4c6;
+  --pink: #f19bc0;
   --mono: "JetBrains Mono", ui-monospace, "SF Mono", "Cascadia Mono", Menlo, monospace;
   color-scheme: dark;
 }
@@ -476,6 +477,8 @@ p.hint .frontb { margin: 0 4px 0 0; }
 .lylabel { font-family: "Iowan Old Style", Charter, Georgia, serif; font-size: 22px; line-height: 1.1; }
 .lynote { font-size: 12px; opacity: .8; }
 .ly-use .lyhead { background: #8ab4f8; } .ly-build .lyhead { background: #c58af9; } .ly-models .lyhead { background: #ffb86b; } .ly-run .lyhead { background: #7fc79a; }
+:root:not([data-theme="light"]) .ly-use .lyhead { background: #58c4c6; } :root:not([data-theme="light"]) .ly-models .lyhead { background: #f2a65a; }
+:root:not([data-theme="light"]) .ly-build .lyhead { background: #b9a3f0; } :root:not([data-theme="light"]) .ly-run .lyhead { background: #8fd694; }
 .cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 1px; background: var(--line); }
 .cell { background: var(--panel); padding: 8px 10px 10px; }
 .cell h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--dim); text-transform: uppercase; letter-spacing: .05em; }
