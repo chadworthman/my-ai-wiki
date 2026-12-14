@@ -206,7 +206,7 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
               </div>
             )}
             <div class="pickmeta">
-              <span>{p.m.apiOut ? "$" + p.m.apiIn + " in / $" + p.m.apiOut + " out per 1M" : p.m.kind === "open" ? "open weights, self-host or via providers" : "pricing not published"}</span>
+              <span>{p.m.kind === "open" ? (p.m.apiOut ? "free weights · hosted API $" + p.m.apiIn + " / $" + p.m.apiOut + " per 1M" : "free weights · self-host or via providers") : p.m.apiOut ? "$" + p.m.apiIn + " in / $" + p.m.apiOut + " out per 1M" : "pricing not published"}</span>
               {p.m.context !== "" && <span>{p.m.context} context</span>}
               <span>{p.m.country}</span>
             </div>
