@@ -688,3 +688,5 @@ body { padding: 0 !important; }
 .where { color: var(--dim); font-size: 13px; }
 .quick { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 13px; }
 .quick a { color: var(--blue); }
+.apibox h2, .box h2.keepcase { text-transform: none; }
+.quad + .bar { margin-top: 18px; }

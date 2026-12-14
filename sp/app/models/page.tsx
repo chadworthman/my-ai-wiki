@@ -35,6 +35,7 @@ export default async function Models({ search: params }: PageProps<typeof search
   return (
     <Shell tab="models" q="">
       <main>
+        {quad.length > 0 && <Quadrant rows={quad} asOf={asOf} />}
         <div class="bar">
           <div class="seg" role="group" aria-label="Kind">
             <a href="/models" class={kind === "" ? "on" : ""}>all <b>{nOpen + nClosed}</b></a>
@@ -47,7 +48,6 @@ export default async function Models({ search: params }: PageProps<typeof search
           )}
         </div>
         <p class="hint"><span class="frontb">frontier</span> = the most capable models available right now, from the labs setting the pace. See <a href="/t/frontier-model">frontier model</a>.</p>
-        {quad.length > 0 && <Quadrant rows={quad} asOf={asOf} />}
         <section class="box">
           <table class="models">
             <thead>
