@@ -1,7 +1,7 @@
 export type Placement = { name: string; x: number; y: number; kind: string; note: string; icon: string; frontier: number };
 
 type Box = { x1: number; x2: number; y1: number; y2: number };
-type Laid = { p: Placement; dx: number; dy: number; lx: number; ly: number; yc: number; lead: boolean };
+type Laid = { p: Placement; dx: number; dy: number; lx: number; ly: number; yc: number; right: boolean; ax: number };
 
 // Plot is laid out in percent. Label sizes are estimated for a ~1400×480 px plot.
 const LH = 4.8; // label height, % of plot height
@@ -29,29 +29,32 @@ function layout(rows: Placement[]): Laid[] {
     }
     const dot: Box = { x1: dx - DOTX, x2: dx + DOTX, y1: dy - DOTY, y2: dy + DOTY };
     const w = (p.name.length * 6.6 + 16) / 14;
-    const prefRight = dx + 1.6 + w < 99.5;
+    const prefRight = dx + 1.4 + w < 99.5;
     const offsets = [0, 5, -5, 10, -10, 15, -15, 20, -20];
-    let best: Box = { x1: dx + 1.6, x2: dx + 1.6 + w, y1: dy - LH / 2, y2: dy + LH / 2 };
+    let best: Box = { x1: dx + 1.4, x2: dx + 1.4 + w, y1: dy - LH / 2, y2: dy + LH / 2 };
     let bestYc = dy;
+    let bestRight = prefRight;
     let found = false;
     for (const oy of offsets) {
       if (found) break;
       for (let s = 0; s < 2; s++) {
         const right = s === 0 ? prefRight : !prefRight;
-        const x1 = right ? dx + 1.6 : dx - 1.6 - w;
+        const x1 = right ? dx + 1.4 : dx - 1.4 - w;
         const yc = dy + oy;
         const box: Box = { x1: x1, x2: x1 + w, y1: yc - LH / 2, y2: yc + LH / 2 };
         if (box.x1 < 0.3 || box.x2 > 99.7 || box.y1 < 0.5 || box.y2 > 99.5) continue;
         if (labels.some((b) => hits(b, box)) || dots.some((b) => hits(b, box))) continue;
         best = box;
         bestYc = yc;
+        bestRight = right;
         found = true;
         break;
       }
     }
     dots.push(dot);
     labels.push(best);
-    out.push({ p: p, dx: dx, dy: dy, lx: best.x1, ly: best.y1, yc: bestYc, lead: Math.abs(bestYc - dy) > 0.1 });
+    // anchor = the label edge nearest its dot; left labels are positioned by their right edge
+    out.push({ p: p, dx: dx, dy: dy, lx: bestRight ? best.x1 : best.x2, ly: best.y1, yc: bestYc, right: bestRight, ax: bestRight ? best.x1 : best.x2 });
   }
   return out;
 }
@@ -69,16 +72,18 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
           <div class="qq q-le"><span>leaders</span></div>
           <div class="qq q-ni"><span>niche</span></div>
           <div class="qq q-vi"><span>visionaries</span></div>
-          {laid.filter((l) => l.lead).map((l) => (
-            <div class="qlead" style={{ left: l.dx + "%", bottom: (l.yc < l.dy ? l.yc : l.dy) + "%", height: Math.abs(l.yc - l.dy) + "%" }}></div>
-          ))}
+          <svg class="qlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            {laid.map((l) => (
+              <line x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
+            ))}
+          </svg>
           {laid.map((l) => (
             <div class={"qdot2 qk-" + l.p.kind + (l.p.frontier === 1 ? " qfront" : "")} style={{ left: l.dx + "%", bottom: l.dy + "%" }} title={l.p.name + ": " + l.p.note} tabindex="0">
               {l.p.icon !== "" ? <img src={l.p.icon} alt="" width="20" height="20" /> : <span class="qpip"></span>}
             </div>
           ))}
           {laid.map((l) => (
-            <span class={"qlbl qk-" + l.p.kind} style={{ left: l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
+            <span class={"qlbl qk-" + l.p.kind} style={l.right ? { left: l.lx + "%", bottom: l.ly + "%" } : { right: 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
           ))}
         </div>
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
