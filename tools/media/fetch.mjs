@@ -19,7 +19,7 @@ let newFiles = 0;
 const wiki = (...a) => JSON.parse(execFileSync("node", [WIKI, ...a], { encoding: "utf8", maxBuffer: 64 << 20 }));
 const host = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return ""; } };
 const slugify = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
-const MAKER = { Anthropic: "anthropic.com", OpenAI: "openai.com", Google: "deepmind.google", xAI: "x.ai", Meta: "meta.com", DeepSeek: "deepseek.com", Alibaba: "qwen.ai", "Moonshot AI": "moonshot.ai", Mistral: "mistral.ai", GitHub: "github.com", Cognition: "cognition.ai", AWS: "kiro.dev", Replit: "replit.com", Lovable: "lovable.dev", StackBlitz: "bolt.new", Vercel: "v0.app", Perplexity: "perplexity.ai", Manus: "manus.im", "Zed Industries": "zed.dev", Anomaly: "opencode.ai" };
+const MAKER = { Anthropic: "anthropic.com", OpenAI: "openai.com", Google: "deepmind.google", xAI: "x.ai", Meta: "meta.com", DeepSeek: "deepseek.com", Alibaba: "qwen.ai", "Moonshot AI": "moonshot.ai", Mistral: "mistral.ai", GitHub: "github.com", Cognition: "cognition.ai", AWS: "kiro.dev", Replit: "replit.com", Lovable: "lovable.dev", StackBlitz: "bolt.new", Vercel: "v0.app", Perplexity: "perplexity.ai", Manus: "manus.im", "Zed Industries": "zed.dev", Anomaly: "opencode.ai", MiniMax: "minimax.io", "Z.ai": "z.ai", NVIDIA: "nvidia.com", Cohere: "cohere.com", Amazon: "aboutamazon.com", Moonshot: "moonshot.ai" };
 
 async function get(url, ms = 15000) {
   const res = await fetch(url, { headers: UA, redirect: "follow", signal: AbortSignal.timeout(ms) });

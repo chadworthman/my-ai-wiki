@@ -837,3 +837,14 @@ body { padding: 0 !important; }
 .eq thead th .ico { vertical-align: -3px; }
 .eq thead th:last-child::before { content: "◇"; color: var(--dim); margin-right: 6px; }
 :root[data-theme="light"] .eq thead th { background: #eef1f5; }
+
+/* quadrant v4: dots and labels placed separately, collision-free */
+.qdot2 { position: absolute; transform: translate(-50%, 50%); z-index: 3; line-height: 0; }
+.qdot2 img { width: 20px; height: 20px; border-radius: 5px; background: #fff; box-shadow: 0 0 0 2px currentColor; object-fit: contain; }
+.qdot2 .qpip { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: currentColor; }
+.qdot2.qfront img, .qdot2.qfront .qpip { box-shadow: 0 0 0 2px currentColor, 0 0 0 5px rgba(155, 85, 236, .5); }
+.qlbl { position: absolute; z-index: 4; height: 4.8%; display: flex; align-items: center; font-size: 12px; white-space: nowrap; color: var(--text); background: color-mix(in srgb, var(--bg) 78%, transparent); padding: 0 5px; border-radius: 3px; }
+.qlbl.qk-closed, .qlbl.qk-open { color: var(--text); }
+.qlead { position: absolute; width: 0; border-left: 1px dashed var(--dim); opacity: .7; z-index: 2; }
+:root[data-theme="light"] .qlbl { background: rgba(255, 255, 255, .9); border: 1px solid #d6dbe2; }
+@media (max-width: 800px) { .qlbl, .qlead { display: none; } .qdot2 img { width: 16px; height: 16px; } }

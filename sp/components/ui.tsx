@@ -134,11 +134,11 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         <nav class="tabs" aria-label="Sections">
           <a href="/" class={tab === "map" ? "on" : ""}>map</a>
           <a href="/glossary" class={tab === "glossary" ? "on" : ""}>glossary</a>
-          <a href="/concepts" class={tab === "concepts" ? "on" : ""}>concepts</a>
           <a href="/models" class={tab === "models" ? "on" : ""}>models</a>
           <a href="/products" class={tab === "products" ? "on" : ""}>products</a>
           <a href="/cheatsheets" class={tab === "cheatsheets" ? "on" : ""}>cheat sheets</a>
           <a href="/news" class={tab === "news" ? "on" : ""}>news</a>
+          <a href="/concepts" class={tab === "concepts" ? "on" : ""}>concepts</a>
           <a href="/timeline" class={tab === "timeline" ? "on" : ""}>timeline</a>
           <a href="/links" class={tab === "links" ? "on" : ""}>links</a>
           <a href="/favs" class={tab === "favs" ? "on" : ""}>★ favs</a>
