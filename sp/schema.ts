@@ -244,3 +244,16 @@ export const quadrant = table(
   },
   { access: READ_ONLY },
 );
+
+// Cross-company equivalents: which product each company offers per category.
+export const equivalents = table(
+  {
+    category: f.text().max(80),
+    catSort: f.integer().default(100),
+    vendor: f.text().max(40),
+    name: f.text().max(120),
+    href: f.text().max(191).optional(),
+    note: f.text().max(120).optional(),
+  },
+  { access: READ_ONLY },
+);

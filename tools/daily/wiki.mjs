@@ -25,7 +25,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 
 const SPACE = "spc_48f38dda5fbb4cbc8a96c8c89b274c91";
-const TABLES = ["terms", "concepts", "models", "checks", "links", "stories", "compares", "products", "surfaces", "features", "events", "quadrant"];
+const TABLES = ["terms", "concepts", "models", "checks", "links", "stories", "compares", "products", "surfaces", "features", "events", "quadrant", "equivalents"];
 const META = new Set(["author", "createdAt", "updatedAt", "deletedAt", "deletedBy", "deletedGroup", "_live"]);
 const CAPS = { day: 8, week: 12, month: 15 };
 // Tables that carry verifiedOn/changedOn/fresh, with re-check intervals in days.
