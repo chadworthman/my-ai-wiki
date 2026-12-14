@@ -12,26 +12,43 @@ function hits(a: Box, b: Box): boolean {
   return a.x1 < b.x2 && a.x2 > b.x1 && a.y1 < b.y2 && a.y2 > b.y1;
 }
 
-// Greedy label placement: important models first; each label tries beside its dot,
-// then the other side, then nudged up/down, and takes the first spot with no collision.
+// Two-pass layout. Pass 1 places every dot so no two overlap (smallest nudge to the
+// nearest free spot). Pass 2 places every label so it avoids ALL dots and labels,
+// trying the closest positions first; a leader line joins each label to its dot.
 function layout(rows: Placement[]): Laid[] {
   const order = rows.slice().sort((a, b) => b.frontier - a.frontier || b.x - a.x);
-  const dots: Box[] = [];
-  const labels: Box[] = [];
-  const out: Laid[] = [];
+  const DW = 1.2; // dot half-width (% of plot width)
+  const DH = 3.0; // dot half-height (% of plot height)
+  const dotPos: { dx: number; dy: number }[] = [];
+  const dotBoxes: Box[] = [];
+  const nudges = [[0, 0], [0, -6.2], [0, 6.2], [2.6, 0], [-2.6, 0], [2.6, -6.2], [-2.6, -6.2], [2.6, 6.2], [-2.6, 6.2], [0, -12.4], [0, 12.4]];
   for (const p of order) {
     let dx = p.x;
     let dy = p.y;
-    for (let t = 0; t < 6; t++) {
-      const clash = dots.some((d) => Math.abs((d.x1 + d.x2) / 2 - dx) < 1.8 && Math.abs((d.y1 + d.y2) / 2 - dy) < 4.4);
-      if (!clash) break;
-      dy = dy > 8 ? dy - 4.4 : dy + 4.4;
+    for (const n of nudges) {
+      const cx = p.x + n[0];
+      const cy = p.y + n[1];
+      const box: Box = { x1: cx - DW, x2: cx + DW, y1: cy - DH, y2: cy + DH };
+      if (cx < 1 || cx > 99 || cy < 2 || cy > 98) continue;
+      if (dotBoxes.some((b) => hits(b, box))) continue;
+      dx = cx;
+      dy = cy;
+      break;
     }
-    const dot: Box = { x1: dx - DOTX, x2: dx + DOTX, y1: dy - DOTY, y2: dy + DOTY };
+    dotPos.push({ dx: dx, dy: dy });
+    dotBoxes.push({ x1: dx - DW, x2: dx + DW, y1: dy - DH, y2: dy + DH });
+  }
+  const labels: Box[] = [];
+  const out: Laid[] = [];
+  const offsets = [0, 5.5, -5.5, 11, -11, 16.5, -16.5, 22, -22];
+  for (let k = 0; k < order.length; k++) {
+    const p = order[k];
+    const pos = dotPos[k];
+    const dx = pos ? pos.dx : p.x;
+    const dy = pos ? pos.dy : p.y;
     const w = (p.name.length * 6.6 + 16) / 14;
-    const prefRight = dx + 1.4 + w < 99.5;
-    const offsets = [0, 5, -5, 10, -10, 15, -15, 20, -20];
-    let best: Box = { x1: dx + 1.4, x2: dx + 1.4 + w, y1: dy - LH / 2, y2: dy + LH / 2 };
+    const prefRight = dx + 1.6 + w < 99.5;
+    let best: Box = { x1: dx + 1.6, x2: dx + 1.6 + w, y1: dy - LH / 2, y2: dy + LH / 2 };
     let bestYc = dy;
     let bestRight = prefRight;
     let found = false;
@@ -39,11 +56,11 @@ function layout(rows: Placement[]): Laid[] {
       if (found) break;
       for (let s = 0; s < 2; s++) {
         const right = s === 0 ? prefRight : !prefRight;
-        const x1 = right ? dx + 1.4 : dx - 1.4 - w;
+        const x1 = right ? dx + 1.6 : dx - 1.6 - w;
         const yc = dy + oy;
         const box: Box = { x1: x1, x2: x1 + w, y1: yc - LH / 2, y2: yc + LH / 2 };
         if (box.x1 < 0.3 || box.x2 > 99.7 || box.y1 < 0.5 || box.y2 > 99.5) continue;
-        if (labels.some((b) => hits(b, box)) || dots.some((b) => hits(b, box))) continue;
+        if (labels.some((b) => hits(b, box)) || dotBoxes.some((b) => hits(b, box))) continue;
         best = box;
         bestYc = yc;
         bestRight = right;
@@ -51,9 +68,7 @@ function layout(rows: Placement[]): Laid[] {
         break;
       }
     }
-    dots.push(dot);
     labels.push(best);
-    // anchor = the label edge nearest its dot; left labels are positioned by their right edge
     out.push({ p: p, dx: dx, dy: dy, lx: bestRight ? best.x1 : best.x2, ly: best.y1, yc: bestYc, right: bestRight, ax: bestRight ? best.x1 : best.x2 });
   }
   return out;
