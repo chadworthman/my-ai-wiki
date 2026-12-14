@@ -923,3 +923,5 @@ body { padding: 0 !important; }
 :is(.models, .surf, .costs, .eq) td a { font-weight: 600; }
 .costs td[data-k="checked"] { white-space: nowrap; }
 .qhowbtn { color: var(--blue, #6ea8ff); }
+.chips.vendors { gap: 5px; }
+.chips.vendors .chip { padding-left: 9px; padding-right: 9px; }
