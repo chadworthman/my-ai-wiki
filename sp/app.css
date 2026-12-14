@@ -692,7 +692,7 @@ body { padding: 0 !important; }
 .quad + .bar { margin-top: 18px; }
 
 /* concepts: fixed viewer + scrolling card panel */
-.cpage { display: flex; flex-direction: column; height: calc(100vh - 222px); min-height: 520px; margin-top: 10px; }
+.cpage { display: flex; flex-direction: column; height: calc(100vh - 236px); min-height: 520px; margin-top: 10px; }
 .cviewers { flex: none; }
 .cview { display: none; grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr); gap: 18px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .cview:target, .cviewers:not(:has(.cview:target)) .cview:first-child { display: grid; }
