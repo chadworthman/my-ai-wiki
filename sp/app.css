@@ -1001,3 +1001,34 @@ body { padding: 0 !important; }
 .mthead { font-weight: 600; }
 /* header: active tab in the accent colour */
 .tabs a.on, .tabs a[aria-current="page"] { border-bottom-color: var(--acc) !important; }
+
+/* ── depth + motion ─────────────────────────────────────────────── */
+/* panels: lit top edge, layered soft shadow */
+.layer, .box {
+  background-image: linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,0) 120px);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05), 0 1px 2px rgba(0,0,0,.25), 0 10px 28px -14px rgba(0,0,0,.6);
+}
+:root[data-theme="light"] .layer, :root[data-theme="light"] .box { background-image: none; box-shadow: 0 1px 2px rgba(20,30,50,.07), 0 10px 26px -16px rgba(20,30,50,.3); }
+/* section header band: a soft gradient so it reads as a raised strip */
+:root .ly-use .lyhead, :root .ly-models .lyhead, :root .ly-build .lyhead, :root .ly-run .lyhead,
+:root:not([data-theme="light"]) .ly-use .lyhead, :root:not([data-theme="light"]) .ly-models .lyhead,
+:root:not([data-theme="light"]) .ly-build .lyhead, :root:not([data-theme="light"]) .ly-run .lyhead {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--ly) 20%, var(--panel)), color-mix(in srgb, var(--ly) 9%, var(--panel)));
+}
+/* tiles: raised cards with a highlight edge; lift on hover, press on click */
+.tile {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--text) 7%, var(--panel)), color-mix(in srgb, var(--text) 3%, var(--panel)));
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 1px 2px rgba(0,0,0,.3);
+}
+.tile:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px -8px rgba(0,0,0,.65), 0 0 0 1px var(--ly, var(--blue)); }
+.tile:active { box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
+.tile:focus-visible { outline: 2px solid var(--ly, var(--blue)); outline-offset: 2px; }
+:root[data-theme="light"] .tile { background: linear-gradient(180deg, #fff, #f5f7fa); box-shadow: 0 1px 2px rgba(20,30,50,.08); }
+:root[data-theme="light"] .tile:hover { box-shadow: 0 8px 18px -8px rgba(20,30,50,.3), 0 0 0 1px var(--ly, var(--blue)); }
+@media (prefers-reduced-motion: no-preference) {
+  .tile { transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
+  .tile img { transition: transform .28s cubic-bezier(.2,.7,.2,1); }
+  .tile:hover { transform: translateY(-3px); }
+  .tile:hover img { transform: scale(1.12); }
+  .tile:active { transform: translateY(0) scale(.96); transition-duration: .08s; }
+}
