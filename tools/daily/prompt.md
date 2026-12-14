@@ -21,6 +21,9 @@ Run `node {{WIKI}} age` first.
 - If an existing story got bigger (follow-ups, wide adoption), raise its `score` via `update`.
 - Run `age` again after adding.
 
+## 2a. News-triggered sweeps (do this before the regular model/product steps)
+For every story added or still in the 48-hour/week buckets that mentions a model or product being launched, updated, renamed, repriced, deprecated or shut down: immediately run a targeted sweep for that lab/product. Verify the change on the vendor's own page, apply UPDATE-CHECKLIST.md for that event (models, equivalents, products, cheat sheets, timeline, pricing), and run `node {{WIKI}} refs "<name>"` for the old and new names. Note each triggered sweep in the log. The regular lab-by-lab sweep below still runs to catch what the news didn't mention.
+
 ## 2b. Timeline (table `events`)
 If any story you added today is genuinely major (score 7+: a frontier model, a defining product launch or shutdown, a big policy or company event), also add it to `events`: date (YYYY-MM-DD), title (≤80 chars), summary (one sentence: what happened and why it matters), kind (model|product|research|open-source|company|policy), lab (Anthropic|OpenAI|Google|xAI|Meta|DeepSeek|Alibaba|Mistral|other), importance (1 notable, 2 major, 3 era-defining; be stingy with 3), url. `list events` first to avoid duplicates.
 
