@@ -75,7 +75,7 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
       const fits = ("," + m.fit + ",").indexOf("," + task + ",") >= 0;
       const price = Number(m.apiOut || "0");
       const cheapness = m.apiOut ? Math.max(0, 100 - price * 2.2) : m.kind === "open" ? 85 : 50;
-      const base = prio === "quality" ? m.qx * 0.85 + m.qy * 0.15 : prio === "cheap" ? m.qy * 0.55 + cheapness * 0.3 + m.qx * 0.15 : m.qx * 0.5 + m.qy * 0.5;
+      const base = prio === "quality" ? m.qx * 0.95 + m.qy * 0.05 : prio === "cheap" ? m.qy * 0.55 + cheapness * 0.3 + m.qx * 0.15 : m.qx * 0.5 + m.qy * 0.5;
       return { m: m, fits: fits, score: base + (fits ? 40 : 0) };
     })
     .sort((a, b) => b.score - a.score);
