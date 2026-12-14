@@ -148,6 +148,11 @@ export const products = table(
     priceTop: f.integer().optional(),
     priceTopName: f.text().max(60).optional(),
     priceUsage: f.text().max(200).optional(),
+    // normalized usage/API price for apples-to-apples comparison
+    // usageUnit: "1M tokens" | "1M characters" | "minute" | "image" | "second"
+    usageIn: f.text().max(12).optional(),
+    usageOut: f.text().max(12).optional(),
+    usageUnit: f.text().max(20).optional(),
     pricingUrl: f.text().max(191).optional(),
     priceCheckedOn: f.text().max(10).optional(),
     why: f.text().optional(),
