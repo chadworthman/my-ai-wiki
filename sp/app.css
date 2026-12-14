@@ -171,7 +171,7 @@ h1 { font-size: 28px; line-height: 1.2; margin: 0 0 10px; color: var(--acc); let
 .linklist a { font-weight: 700; }
 .linklist .host { color: var(--dim); font-size: 12px; align-self: baseline; }
 .linklist .note { grid-column: 1 / -1; color: var(--dim); font-size: 13px; }
-.linklist li.star .tcell::after { content: "pick"; font-size: 11px; color: var(--green); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; margin-left: 8px; align-self: center; }
+.linklist li.star .tcell::after { content: "start here"; white-space: nowrap; font-size: 11px; color: var(--green); border: 1px solid currentColor; border-radius: 3px; padding: 0 5px; margin-left: 8px; align-self: center; }
 @media (max-width: 600px) { .linkgrid { grid-template-columns: 1fr; } .linklist li { padding: 9px 12px; } }
 
 /* news */
@@ -692,7 +692,7 @@ body { padding: 0 !important; }
 .quad + .bar { margin-top: 18px; }
 
 /* concepts: fixed viewer + scrolling card panel */
-.cpage { display: flex; flex-direction: column; height: calc(100vh - 92px); min-height: 520px; margin-top: 10px; }
+.cpage { display: flex; flex-direction: column; height: calc(100vh - 198px); min-height: 520px; margin-top: 10px; }
 .cviewers { flex: none; }
 .cview { display: none; grid-template-columns: minmax(0, 1.9fr) minmax(260px, 1fr); gap: 18px; align-items: center; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
 .cview:target, .cviewers:not(:has(.cview:target)) .cview:first-child { display: grid; }
@@ -709,7 +709,7 @@ body { padding: 0 !important; }
 .cpage .ccard:focus-visible, .ccard:hover { opacity: 1 !important; }
 .cpage + .foot { display: none; }
 @media (max-width: 800px) {
-  .cpage { height: calc(100vh - 150px); }
+  .cpage { height: calc(100vh - 266px); }
   .cview { grid-template-columns: 1fr; gap: 8px; padding: 8px; }
   .cvdiagram img { max-height: 26vh; }
   .cvtext h1 { font-size: 20px !important; }
@@ -857,7 +857,6 @@ body { padding: 0 !important; }
 .hostedon img { display: block; width: 728px; max-width: 100%; height: auto; }
 .hostedon:hover { opacity: .95; text-decoration: none; }
 @media (max-width: 760px) { .hostedon { min-height: 100px; } .hostedon img { width: 320px; } }
-.wrap:has(.cpage) .hostedon { display: none; }
 @media print { .hostedon { display: none !important; } }
 /* country flag on the map's model trees */
 .mtflag { margin-left: auto; font-size: 15px; line-height: 1; }
