@@ -83,8 +83,8 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
   const laid = layout(rows);
   return (
     <section class="box quad">
-      <input type="checkbox" id="qf-closed" class="qf" checked />
-      <input type="checkbox" id="qf-open" class="qf" checked />
+      <input type="checkbox" id="qf-closed" class="qf" />
+      <input type="checkbox" id="qf-open" class="qf" />
       <input type="checkbox" id="qf-front" class="qf" />
       <h2>models, magic-quadrant style · opinionated · as of {asOf}</h2>
       <div class="qwrap">
@@ -110,7 +110,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
         </div>
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
       </div>
-      <p class="qlegend"><label for="qf-closed" class="qfl qk-closed" title="show or hide closed models">● closed</label> <label for="qf-open" class="qfl qk-open" title="show or hide open-weights models">● open weights</label> <label for="qf-front" class="qfl qfl-front" title="show only frontier models">◎ frontier only</label> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
+      <p class="qlegend"><label for="qf-closed" class="qfl qk-closed" title="show only closed models">● closed only</label> <label for="qf-open" class="qfl qk-open" title="show only open-weights models">● open weights only</label> <label for="qf-front" class="qfl qfl-front" title="show only frontier models">◎ frontier only</label> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
       <p class="qhowp"><button type="button" class="qhowbtn" popovertarget="qhowpop">ⓘ how it's scored</button></p>
       <div id="qhowpop" class="qpop" popover="auto">
         <button type="button" class="qpopx" popovertarget="qhowpop" popovertargetaction="hide" aria-label="Close">×</button>
