@@ -66,7 +66,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const api = params.view === "api";
   const view = costs ? "costs" : api ? "api" : "";
   const kindF = params.kind || "";
-  const licF = params.lic === "sub" || params.lic === "api" || params.lic === "free" ? params.lic : "";
+  const licF = "";
   const qs = (v: string, kk: string, ll: string, so: string): string => {
     const parts: string[] = [];
     if (v !== "") parts.push("view=" + v);
@@ -75,7 +75,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
     if (ll !== "") parts.push("lic=" + ll);
     return parts.length > 0 ? "/products?" + parts.join("&") : "/products";
   };
-  const sortBy = params.sort === "model" ? "model" : "price";
+  const sortBy = "price";
   const rows = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
   const models = await db.models.list({ orderBy: { name: "asc" }, limit: 500 });
   const apiRows: ApiRow[] = [];
@@ -93,64 +93,36 @@ export default async function Products({ search: params }: PageProps<typeof sear
   return (
     <Shell tab="products" q="">
       <main>
-        <div class="bar">
-          <div class="seg" role="group" aria-label="View">
-            <a href={qs("", kindF, licF, "")} class={view === "" ? "on" : ""}>cards</a>
-            <a href={qs("costs", kindF, licF, "")} class={costs ? "on" : ""}>costs</a>
-            <a href={qs("api", kindF, licF, "")} class={api ? "on" : ""}>API pricing</a>
+        <div class="bar pbar">
+          <div class="seg" role="group" aria-label="Compare">
+            <a href={qs("", kindF, "", "")} class={view === "" ? "on" : ""}>browse</a>
+            <a href={qs("costs", kindF, "", "")} class={costs ? "on" : ""}>plans</a>
+            <a href={qs("api", kindF, "", "")} class={api ? "on" : ""}>API prices</a>
           </div>
-          <div class="seg" role="group" aria-label="Licensing">
-            <a href={qs(view, kindF, "", "")} class={licF === "" ? "on" : ""}>any licensing</a>
-            <a href={qs(view, kindF, "sub", "")} class={licF === "sub" ? "on" : ""}>subscription</a>
-            <a href={qs(view, kindF, "api", "")} class={licF === "api" ? "on" : ""}>API / usage</a>
-            <a href={qs(view, kindF, "free", "")} class={licF === "free" ? "on" : ""}>free / open source</a>
-          </div>
-          {costs && (
-            <div class="seg" role="group" aria-label="Sort">
-              <a href={qs("costs", kindF, licF, "")} class={sortBy === "price" ? "on" : ""}>by entry price</a>
-              <a href={qs("costs", kindF, licF, "model")} class={sortBy === "model" ? "on" : ""}>by pricing model</a>
-            </div>
-          )}
-          {api && <p class="hint pricenote">Normalized to one unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens is shown as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
-          {costs && <p class="hint pricenote">Individual plans, USD per month on monthly billing. Pricing changes often: check the official page before buying.</p>}
+          <span class="where">
+            showing: {costs ? "subscription plans" : api ? "API prices" : "all products"}
+            {kindF !== "" ? " · " + (kindF === "model" ? "models" : kindF) : ""}
+            {kindF !== "" && <a href={qs(view, "", "", "")}> · clear</a>}
+          </span>
         </div>
-        {costs && (
-          <section class="box">
-            <table class="costs">
-              <thead>
-                <tr><th>product</th><th>kind</th><th>pricing model</th><th>free tier</th><th class="num">entry /mo</th><th class="num">top /mo</th><th>usage pricing</th><th>checked</th></tr>
-              </thead>
-              <tbody>
-                {shown
-                  .filter((p) => p.priceModel)
-                  .sort((a, b) =>
-                    sortBy === "model"
-                      ? MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || "") || (a.priceEntry || 0) - (b.priceEntry || 0)
-                      : (a.priceEntry || 0) - (b.priceEntry || 0) || MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || ""),
-                  )
-                  .map((p) => (
-                    <tr>
-                      <td data-k="product"><a href={"/p/" + p.slug}>{p.icon && <img class="ico" src={p.icon} alt="" width="18" height="18" loading="lazy" />}{p.name}</a></td>
-                      <td data-k="kind" class="dim">{p.kind}</td>
-                      <td data-k="model"><span class={"pm pm-" + (p.priceModel || "").split(" ").join("")}>{p.priceModel}</span></td>
-                      <td data-k="free tier">{p.freeTier || ""}</td>
-                      <td data-k="entry" class="num">{usd(p.priceEntry)}<span class="pname2">{p.priceEntryName || ""}</span></td>
-                      <td data-k="top" class="num">{usd(p.priceTop)}<span class="pname2">{p.priceTopName || ""}</span></td>
-                      <td data-k="usage">{p.priceUsage || ""}</td>
-                      <td data-k="checked" class="dim">{p.pricingUrl ? <a href={p.pricingUrl} rel="noopener" target="_blank">{p.priceCheckedOn || "pricing"}</a> : p.priceCheckedOn || ""}</td>
-                    </tr>
-                  ))}
-              </tbody>
-            </table>
-          </section>
-        )}
+        <nav class="quick" aria-label="Quick comparisons">
+          <span class="dim">compare:</span>
+          <a href="/products?view=api&kind=audio%20%26%20voice">audio engines</a>
+          <a href="/products?view=api&kind=model">LLM APIs</a>
+          <a href="/products?view=api&kind=image">image APIs</a>
+          <a href="/products?view=api&kind=video">video APIs</a>
+          <a href="/products?view=costs&kind=coding%20agent">coding agent plans</a>
+          <a href="/products?view=costs&kind=assistant">assistant plans</a>
+        </nav>
         <nav class="chips kindchips" aria-label="Product type">
-          <a href={qs(view, "", licF, "")} class={kindF === "" ? "chip on" : "chip"}>all types</a>
-          {api && <a href={qs(view, "model", licF, "")} class={kindF === "model" ? "chip on" : "chip"}>models</a>}
-          {KINDS.filter((k) => k.label !== "").map((k) => (
-            <a href={qs(view, k.key, licF, "")} class={kindF === k.key ? "chip on" : "chip"}>{k.label}</a>
+          <a href={qs(view, "", "", "")} class={kindF === "" ? "chip on" : "chip"}>all types</a>
+          {api && apiRows.some((r) => r.kind === "model") && <a href={qs(view, "model", "", "")} class={kindF === "model" ? "chip on" : "chip"}>models</a>}
+          {KINDS.filter((k) => k.label !== "" && (api ? apiRows.some((r) => r.kind === k.key) : costs ? rows.some((p) => p.kind === k.key && p.priceModel) : rows.some((p) => p.kind === k.key))).map((k) => (
+            <a href={qs(view, k.key, "", "")} class={kindF === k.key ? "chip on" : "chip"}>{k.label}</a>
           ))}
         </nav>
+        {costs && <p class="hint pricenote">Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
+        {api && <p class="hint pricenote">One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
         {api && UNITS.filter((u) => apiShown.some((r) => r.unit === u.unit)).map((u) => (
           <section class="box apibox">
             <h2>{u.label}</h2>

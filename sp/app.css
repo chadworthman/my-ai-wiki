@@ -684,3 +684,7 @@ body { padding: 0 !important; }
 }
 .apibox { margin-bottom: 14px; }
 .kindchips { margin: -4px 0 12px; }
+.pbar { align-items: center; }
+.where { color: var(--dim); font-size: 13px; }
+.quick { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 13px; }
+.quick a { color: var(--blue); }
