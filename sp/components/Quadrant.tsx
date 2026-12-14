@@ -44,9 +44,10 @@ function layout(rows: Placement[]): Laid[] {
   const labels: Box[] = [];
   const out: Laid[] = [];
   const offsets = [0, 5.5, -5.5, 11, -11, 16.5, -16.5, 22, -22];
-  for (let k = 0; k < order.length; k++) {
-    const p = order[k];
+  let k = 0;
+  for (const p of order) {
     const pos = dotPos[k];
+    k = k + 1;
     const dx = pos ? pos.dx : p.x;
     const dy = pos ? pos.dy : p.y;
     const w = (p.name.length * 6.6 + 16) / 14;
