@@ -952,3 +952,4 @@ body { padding: 0 !important; }
 .freshline i { font-style: normal; color: var(--dim); margin-right: 4px; }
 .freshline a { margin-right: 8px; white-space: nowrap; }
 .freshline em { font-style: normal; color: var(--dim); font-size: 11.5px; }
+.freshline .nowrap { white-space: nowrap; }

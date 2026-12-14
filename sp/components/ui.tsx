@@ -112,6 +112,16 @@ export function csv(value: string): string[] {
   return out;
 }
 
+// Short chip labels: the product people know, not the company's legal name.
+export function short(vendor: string): string {
+  if (vendor === "Amp Frontier Corporation") return "Amp";
+  if (vendor === "Cline Bot Inc") return "Cline";
+  if (vendor === "Aider-AI (open source)") return "Aider";
+  if (vendor === "Zed Industries") return "Zed";
+  if (vendor === "Anomaly") return "OpenCode";
+  return vendor;
+}
+
 // Shelf life: volatile rows unverified for longer than this many days are hidden.
 export const SHELF = { models: 3, products: 15, cheatsheets: 15, equivalents: 15 };
 

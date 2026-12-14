@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell, asOf, live, SHELF } from "../../components/ui";
+import { Linked, Shell, asOf, live, SHELF, short } from "../../components/ui";
 import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
@@ -12,15 +12,6 @@ export const search = { v: f.text().optional() };
 
 const ORDER = ["Anthropic", "OpenAI", "Google", "xAI"];
 
-// Short chip labels: the product people know, not the company's legal name.
-function short(vendor: string): string {
-  if (vendor === "Amp Frontier Corporation") return "Amp";
-  if (vendor === "Cline Bot Inc") return "Cline";
-  if (vendor === "Aider-AI (open source)") return "Aider";
-  if (vendor === "Zed Industries") return "Zed";
-  if (vendor === "Anomaly") return "OpenCode";
-  return vendor;
-}
 
 export default async function Agents({ search: params }: PageProps<typeof search>) {
   const surfaces = await db.surfaces.list({ orderBy: { sort: "asc" }, limit: 500 });

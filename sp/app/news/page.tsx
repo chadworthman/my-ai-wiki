@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { Linked, Shell } from "../../components/ui";
+import { Linked, Shell, short } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
 
@@ -47,10 +47,10 @@ export default async function News() {
               <span><i>products</i> {freshProducts.map((p) => <a href={"/p/" + p.slug}>{p.name}</a>)}</span>
             )}
             {sheetVendors.length > 0 && (
-              <span><i>cheat sheets</i> {sheetVendors.map((v) => <a href={"/cheatsheets?v=" + encodeURIComponent(v.name)}>{v.name} <em>{v.n}</em></a>)}</span>
+              <span><i>cheat sheets</i> {sheetVendors.map((v) => <a href={"/cheatsheets?v=" + encodeURIComponent(v.name)}>{short(v.name)} <em>{v.n}</em></a>)}</span>
             )}
             {freshLinks.length > 0 && (
-              <span><i>links</i> <a href="/links">{freshLinks.length} new</a></span>
+              <span class="nowrap"><i>links</i> <a href="/links">{freshLinks.length} new</a></span>
             )}
           </p>
         )}
