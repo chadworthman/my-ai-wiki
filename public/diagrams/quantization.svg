@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 260" role="img" aria-label="Quantization: fewer bits per weight"><title>Quantization: fewer bits per weight</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<text class="t" x="80" y="70" text-anchor="end">FP16</text><rect class="b" x="100" y="40" width="320" height="44" rx="4"/><text class="s" x="430" y="68" text-anchor="start">16 bits · 7B model ≈ 14 GB</text><text class="t" x="80" y="135" text-anchor="end">INT8</text><rect class="p" x="100" y="105" width="160" height="44" rx="4"/><text class="s" x="270" y="133" text-anchor="start">8 bits · 7B model ≈ 7 GB</text><text class="t" x="80" y="200" text-anchor="end">4-bit</text><rect class="hl" x="100" y="170" width="80" height="44" rx="4"/><text class="s" x="190" y="198" text-anchor="start">4 bits · 7B model ≈ ~4 GB</text><text class="lbl acc" x="800" y="70" text-anchor="middle">smaller, faster, cheaper</text><text class="lbl" x="800" y="92" text-anchor="middle">slight quality loss at 8-bit</text><text class="lbl" x="800" y="112" text-anchor="middle">more at 4-bit and below</text><text class="lbl" x="800" y="150" text-anchor="middle">formats: GGUF, AWQ, GPTQ, MLX</text></svg>

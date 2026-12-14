@@ -1,0 +1,80 @@
+import { f } from "spacepress";
+import { db } from "spacepress/server";
+import type { PageProps } from "./$types";
+import { Linked, Shell } from "../../components/ui";
+import { NewBadge } from "../../components/ui";
+import type { Ref } from "../../components/ui";
+
+export const metadata = { title: "my-ai-wiki · agent cheat sheets" };
+
+export const search = { v: f.text().optional() };
+
+const ORDER = ["Anthropic", "OpenAI", "Google", "xAI"];
+
+export default async function Agents({ search: params }: PageProps<typeof search>) {
+  const surfaces = await db.surfaces.list({ orderBy: { sort: "asc" }, limit: 500 });
+  const features = await db.features.list({ orderBy: { sort: "asc" }, limit: 2000 });
+  const terms = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
+  const refs: Ref[] = [];
+  for (const t of terms) refs.push({ term: t.term, slug: t.slug });
+
+  const vendors: string[] = [];
+  for (const o of ORDER) vendors.push(o);
+  for (const s of surfaces) if (vendors.indexOf(s.vendor) < 0) vendors.push(s.vendor);
+  for (const x of features) if (vendors.indexOf(x.vendor) < 0) vendors.push(x.vendor);
+  const v = params.v && vendors.indexOf(params.v) >= 0 ? params.v : "Anthropic";
+
+  const surf = surfaces.filter((s) => s.vendor === v);
+  const feats = features.filter((x) => x.vendor === v);
+  const products: string[] = [];
+  for (const x of feats) if (products.indexOf(x.product) < 0) products.push(x.product);
+
+  return (
+    <Shell tab="agents" q="">
+      <main>
+        <nav class="chips vendors" aria-label="Vendor">
+          {vendors.map((name) => (
+            <a href={"/agents?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"}>{name}</a>
+          ))}
+        </nav>
+        {surf.length > 0 && (
+          <section class="box">
+            <h2>{v} surfaces compared</h2>
+            <table class="surf">
+              <thead>
+                <tr><th>surface</th><th>runs where</th><th>can touch</th><th>keeps going?</th><th>best for</th><th>hand-off</th></tr>
+              </thead>
+              <tbody>
+                {surf.map((s) => (
+                  <tr>
+                    <td data-k="surface">{s.icon && <img class="ico" src={s.icon} alt="" width="18" height="18" loading="lazy" />}{s.url ? <a class="mname" href={s.url} rel="noopener" target="_blank">{s.name}</a> : <span class="mname">{s.name}</span>} <NewBadge on={s.fresh} /></td>
+                    <td data-k="runs">{s.runs}</td>
+                    <td data-k="can touch">{s.access}</td>
+                    <td data-k="keeps going?">{s.persists}</td>
+                    <td data-k="best for"><Linked text={s.bestFor} refs={refs} self="" /></td>
+                    <td data-k="hand-off" class="how">{s.handoff || ""}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
+        {products.map((p) => (
+          <section class="box feats">
+            <h2>{p}</h2>
+            <ul class="featlist">
+              {feats.filter((x) => x.product === p).map((x) => (
+                <li>
+                  <span class="fname">{x.url ? <a href={x.url} rel="noopener" target="_blank">{x.name}</a> : x.name} <NewBadge on={x.fresh} /></span>
+                  <span class="fwhat"><Linked text={x.what} refs={refs} self="" />{x.when && <span class="fwhen"> · {x.when}</span>}</span>
+                  <code class="fhow">{x.how || ""}</code>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+        {surf.length === 0 && feats.length === 0 && <p class="empty">no cheat sheet yet.</p>}
+      </main>
+    </Shell>
+  );
+}

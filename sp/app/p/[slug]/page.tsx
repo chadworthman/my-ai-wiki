@@ -1,0 +1,83 @@
+import { db } from "spacepress/server";
+import { notFound } from "spacepress/app";
+import { Linked, Shell, lines, paragraphs } from "../../../components/ui";
+import { NewBadge } from "../../../components/ui";
+import { FavStar } from "../../../components/FavStar";
+import type { Ref } from "../../../components/ui";
+
+export async function metadata({ params }: { params: { slug: string } }) {
+  const p = await db.products.get({ slug: params.slug });
+  return { title: p ? p.name + " · my-ai-wiki" : "my-ai-wiki", description: p ? p.what : "" };
+}
+
+export default async function Product({ params }: { params: { slug: string } }) {
+  const p = await db.products.get({ slug: params.slug });
+  if (!p) return notFound();
+  const all = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
+  const refs: Ref[] = [];
+  for (const r of all) refs.push({ term: r.term, slug: r.slug });
+  const others = await db.products.list({ orderBy: { sort: "asc" }, limit: 500 });
+
+  return (
+    <Shell tab="products" q="">
+      <main class="page wide">
+        <p class="crumb"><a href="/products">products</a> / {p.maker}</p>
+        <h1>{p.icon && <img class="ico big" src={p.icon} alt="" width="32" height="32" />}{p.name} <FavStar id={"product:" + p.slug} kind="product" title={p.name} href={"/p/" + p.slug} /> <NewBadge on={p.fresh} /></h1>
+        <p class="lede"><Linked text={p.what} refs={refs} self="" /></p>
+        {p.image && (
+          <figure class="hero">
+            <img src={p.image} alt={p.name + " preview"} width="960" height="504" />
+          </figure>
+        )}
+        <div class="cols">
+          <div class="prose">
+            {p.why && (
+              <div class="whyskip">
+                <section class="box why">
+                  <h2>why consider it</h2>
+                  <ul>{lines(p.why).map((w) => <li><Linked text={w} refs={refs} self="" /></li>)}</ul>
+                </section>
+                {p.skip && (
+                  <section class="box skip">
+                    <h2>skip it if</h2>
+                    <ul>{lines(p.skip).map((w) => <li><Linked text={w} refs={refs} self="" /></li>)}</ul>
+                  </section>
+                )}
+              </div>
+            )}
+            <h2 class="sec">best workflows</h2>
+            <ol class="flows">
+              {lines(p.workflows).map((w) => (
+                <li><Linked text={w} refs={refs} self="" /></li>
+              ))}
+            </ol>
+            {p.tips && <h2 class="sec">tips</h2>}
+            {paragraphs(p.tips || "").map((t) => (
+              <p><Linked text={t} refs={refs} self="" /></p>
+            ))}
+            <p class="hint">checked {p.updatedOn}</p>
+          </div>
+          <div class="side">
+            <section class="box">
+              <h2>facts</h2>
+              <ul class="links">
+                <li>{p.maker}</li>
+                <li>{p.kind}</li>
+                {p.access && <li>{p.access}</li>}
+                {p.url && <li><a href={p.url} rel="noopener" target="_blank">official page</a></li>}
+              </ul>
+            </section>
+            <section class="box">
+              <h2>other products</h2>
+              <ul class="links">
+                {others.map((o) => (
+                  <li class={o.slug === p.slug ? "here" : ""}><a href={"/p/" + o.slug}>{o.name}</a></li>
+                ))}
+              </ul>
+            </section>
+          </div>
+        </div>
+      </main>
+    </Shell>
+  );
+}

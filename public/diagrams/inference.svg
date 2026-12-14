@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 320" role="img" aria-label="Inside an inference request"><title>Inside an inference request</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="box" x="20" y="120" width="120" height="56" rx="6"/><text class="t" x="80.0" y="145.0" text-anchor="middle">requests</text><text class="s" x="80.0" y="162.0" text-anchor="middle">many users</text><rect class="b" x="170" y="120" width="120" height="56" rx="6"/><text class="t" x="230.0" y="145.0" text-anchor="middle">batcher</text><text class="s" x="230.0" y="162.0" text-anchor="middle">continuous</text><rect class="hl" x="340" y="50" width="180" height="66" rx="6"/><text class="t" x="430.0" y="80.0" text-anchor="middle">prefill</text><text class="s" x="430.0" y="97.0" text-anchor="middle">whole prompt at once</text><rect class="hl" x="340" y="200" width="180" height="66" rx="6"/><text class="t" x="430.0" y="230.0" text-anchor="middle">decode</text><text class="s" x="430.0" y="247.0" text-anchor="middle">one token / step</text><rect class="p" x="590" y="115" width="150" height="66" rx="6"/><text class="t" x="665.0" y="145.0" text-anchor="middle">KV cache</text><text class="s" x="665.0" y="162.0" text-anchor="middle">reused prefix</text><rect class="g" x="790" y="200" width="130" height="66" rx="6"/><text class="t" x="855.0" y="230.0" text-anchor="middle">stream</text><text class="s" x="855.0" y="247.0" text-anchor="middle">tokens out</text><path class="ln" d="M140,148.0 L170,148.0" marker-end="url(#a)"/><path class="ln" d="M290,148.0 L315,148 L315,83 L340,83.0" marker-end="url(#a)"/><path class="ln" d="M430.0,116 L430.0,200" marker-end="url(#a)"/><path class="ln" d="M520,83.0 L665,83 L665.0,115" marker-end="url(#a)"/><text class="lbl" x="600" y="76" text-anchor="middle">write</text><path class="ln" d="M665.0,181 L665,218 L520,218" marker-end="url(#a)"/><text class="lbl" x="600" y="211" text-anchor="middle">read</text><path class="ln" d="M520,248 L790,233.0" marker-end="url(#a)"/><path class="lo" d="M430,266 C430,312 300,312 300,266 C300,240 318,233 338,233" marker-end="url(#o)"/><text class="lbl acc" x="272" y="300" text-anchor="middle">loop</text><text class="lbl acc" x="430" y="36" text-anchor="middle">prefill time = TTFT</text><text class="lbl acc" x="855" y="190" text-anchor="middle">tokens/sec</text></svg>

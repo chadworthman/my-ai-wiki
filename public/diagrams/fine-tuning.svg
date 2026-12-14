@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="How fine-tuning works"><title>How fine-tuning works</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="b" x="20" y="110" width="150" height="66" rx="6"/><text class="t" x="95.0" y="140.0" text-anchor="middle">base model</text><text class="s" x="95.0" y="157.0" text-anchor="middle">pretrained weights</text><rect class="box" x="20" y="210" width="150" height="56" rx="6"/><text class="t" x="95.0" y="235.0" text-anchor="middle">your examples</text><text class="s" x="95.0" y="252.0" text-anchor="middle">100s–1000s</text><rect class="hl" x="240" y="110" width="200" height="66" rx="6"/><text class="t" x="340.0" y="140.0" text-anchor="middle">training loop</text><text class="s" x="340.0" y="157.0" text-anchor="middle">predict, compare, nudge</text><rect class="g" x="500" y="110" width="190" height="66" rx="6"/><text class="t" x="595.0" y="140.0" text-anchor="middle">tuned model</text><text class="s" x="595.0" y="157.0" text-anchor="middle">same shape, new habits</text><path class="ln" d="M170,143.0 L240,143.0" marker-end="url(#a)"/><path class="ln" d="M170,238.0 L210,238 L210,160 L250,160" marker-end="url(#a)"/><path class="ln" d="M440,143.0 L500,143.0" marker-end="url(#a)"/><path class="lo" d="M355,110 C355,50 320,50 320,108" marker-end="url(#o)"/><text class="lbl acc" x="338" y="42" text-anchor="middle">repeat for N epochs</text><rect class="p" x="760" y="110" width="160" height="66" rx="6"/><text class="t" x="840.0" y="140.0" text-anchor="middle">evaluate</text><text class="s" x="840.0" y="157.0" text-anchor="middle">held-out set</text><path class="ln" d="M690,143.0 L760,143.0" marker-end="url(#a)"/><text class="lbl acc" x="585" y="210" text-anchor="middle">changes: style, format, narrow skills</text><text class="lbl" x="585" y="230" text-anchor="middle">doesn't reliably add facts → use RAG</text></svg>

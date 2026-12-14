@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="The eval loop"><title>The eval loop</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="b" x="20" y="115" width="160" height="66" rx="6"/><text class="t" x="100.0" y="145.0" text-anchor="middle">test set</text><text class="s" x="100.0" y="162.0" text-anchor="middle">inputs + expected</text><rect class="hl" x="225" y="115" width="180" height="66" rx="6"/><text class="t" x="315.0" y="145.0" text-anchor="middle">your app</text><text class="s" x="315.0" y="162.0" text-anchor="middle">prompt, model, tools</text><rect class="p" x="450" y="115" width="190" height="66" rx="6"/><text class="t" x="545.0" y="145.0" text-anchor="middle">graders</text><text class="s" x="545.0" y="162.0" text-anchor="middle">code + LLM judge</text><rect class="g" x="685" y="115" width="150" height="66" rx="6"/><text class="t" x="760.0" y="145.0" text-anchor="middle">scores</text><text class="s" x="760.0" y="162.0" text-anchor="middle">per case + total</text><path class="ln" d="M180,148.0 L225,148.0" marker-end="url(#a)"/><path class="ln" d="M405,148.0 L450,148.0" marker-end="url(#a)"/><path class="ln" d="M640,148.0 L685,148.0" marker-end="url(#a)"/><path class="lo" d="M760,181 C760,270 315,270 315,183" marker-end="url(#o)"/><text class="lbl acc" x="538" y="268" text-anchor="middle">change one thing → rerun → compare</text><text class="lbl acc" x="85" y="220" text-anchor="middle">add every bug</text><text class="lbl" x="85" y="238" text-anchor="middle">as a new case</text><text class="lbl acc" x="760" y="92" text-anchor="middle">ship only if no regressions</text></svg>

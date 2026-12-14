@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" role="img" aria-label="Model Context Protocol architecture"><title>Model Context Protocol architecture</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="grp" x="20" y="20" width="290" height="290" rx="10"/><text class="lbl" x="32" y="38">host app (Claude, IDE, CLI)</text><rect class="hl" x="40" y="50" width="90" height="250" rx="6"/><text class="t" x="85.0" y="180.0" text-anchor="middle">LLM</text><rect class="b" x="170" y="50" width="120" height="60" rx="6"/><text class="t" x="230.0" y="85.0" text-anchor="middle">client</text><rect class="b" x="170" y="145" width="120" height="60" rx="6"/><text class="t" x="230.0" y="180.0" text-anchor="middle">client</text><rect class="b" x="170" y="240" width="120" height="60" rx="6"/><text class="t" x="230.0" y="275.0" text-anchor="middle">client</text><path class="ln" d="M130,80 L170,80.0" marker-end="url(#a)"/><rect class="g" x="400" y="50" width="190" height="60" rx="6"/><text class="t" x="495.0" y="77.0" text-anchor="middle">MCP server</text><text class="s" x="495.0" y="94.0" text-anchor="middle">GitHub</text><path class="ln" d="M290,80.0 L400,80.0" marker-end="url(#a)"/><rect class="box" x="720" y="50" width="190" height="60" rx="6"/><text class="t" x="815.0" y="85.0" text-anchor="middle">GitHub API</text><path class="ln" d="M590,80.0 L720,80.0" marker-end="url(#a)"/><path class="ln" d="M130,175 L170,175.0" marker-end="url(#a)"/><rect class="g" x="400" y="145" width="190" height="60" rx="6"/><text class="t" x="495.0" y="172.0" text-anchor="middle">MCP server</text><text class="s" x="495.0" y="189.0" text-anchor="middle">Postgres</text><path class="ln" d="M290,175.0 L400,175.0" marker-end="url(#a)"/><rect class="box" x="720" y="145" width="190" height="60" rx="6"/><text class="t" x="815.0" y="180.0" text-anchor="middle">database</text><path class="ln" d="M590,175.0 L720,175.0" marker-end="url(#a)"/><path class="ln" d="M130,270 L170,270.0" marker-end="url(#a)"/><rect class="g" x="400" y="240" width="190" height="60" rx="6"/><text class="t" x="495.0" y="267.0" text-anchor="middle">MCP server</text><text class="s" x="495.0" y="284.0" text-anchor="middle">local files</text><path class="ln" d="M290,270.0 L400,270.0" marker-end="url(#a)"/><rect class="box" x="720" y="240" width="190" height="60" rx="6"/><text class="t" x="815.0" y="275.0" text-anchor="middle">~/Documents</text><path class="ln" d="M590,270.0 L720,270.0" marker-end="url(#a)"/><text class="lbl" x="345" y="72" text-anchor="middle">JSON-RPC</text><text class="lbl" x="345" y="262" text-anchor="middle">stdio / HTTP</text><text class="lbl acc" x="655" y="72" text-anchor="middle">tools</text><text class="lbl acc" x="655" y="167" text-anchor="middle">resources</text><text class="lbl acc" x="655" y="262" text-anchor="middle">prompts</text><text class="lbl acc" x="815" y="318" text-anchor="middle">one server, any client</text></svg>

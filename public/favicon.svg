@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#1f2125"/>
+  <text x="32" y="42" text-anchor="middle" font-family="Iowan Old Style, Charter, Georgia, serif" font-style="italic" font-size="34" fill="#e8e6e3">ai</text>
+  <rect x="16" y="48" width="32" height="3.5" rx="1.75" fill="#8ab4f8"/>
+</svg>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://my-ai-wiki.space.fast/sitemap-wiki.xml

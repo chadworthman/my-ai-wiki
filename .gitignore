@@ -1,0 +1,10 @@
+# local machine config
+tools/.sync-hosts
+.spacefast/
+.DS_Store
+
+# job scratch + logs
+tools/daily/tmp/
+
+
+node_modules/

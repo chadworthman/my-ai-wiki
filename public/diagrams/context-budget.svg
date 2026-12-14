@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 280" role="img" aria-label="What fills the context window in an agent session"><title>What fills the context window in an agent session</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="p" x="20" y="70" width="86" height="70" rx="4"/><text class="s" x="63.0" y="110" text-anchor="middle">system</text><rect class="p" x="110" y="70" width="106" height="70" rx="4"/><text class="s" x="163.0" y="110" text-anchor="middle">tools/MCP</text><rect class="b" x="220" y="70" width="96" height="70" rx="4"/><text class="s" x="268.0" y="110" text-anchor="middle">CLAUDE.md</text><rect class="box" x="320" y="70" width="216" height="70" rx="4"/><text class="s" x="428.0" y="110" text-anchor="middle">conversation history</text><rect class="hl" x="540" y="70" width="256" height="70" rx="4"/><text class="s" x="668.0" y="110" text-anchor="middle">files read + tool results</text><rect class="g" x="800" y="70" width="96" height="70" rx="4"/><text class="s" x="848.0" y="110" text-anchor="middle">free</text><text class="lbl" x="20" y="55" text-anchor="start">0</text><text class="lbl" x="900" y="55" text-anchor="end">limit (e.g. 200K or 1M tokens)</text><path class="lo" d="M370,150 L370,175 L860,175 L860,150" marker-end="url(#o)"/><text class="lbl acc" x="615" y="198" text-anchor="middle">grows every turn → compaction summarizes it when it gets near the limit</text><path class="ln" d="M20,150 L20,175 L310,175 L310,150"/><text class="lbl" x="165" y="198" text-anchor="middle">stable prefix → prompt cache hits</text><text class="lbl" x="470" y="250" text-anchor="middle">rule of thumb: quality drops as context fills; keep tool outputs compact, use subagents for noisy work</text></svg>

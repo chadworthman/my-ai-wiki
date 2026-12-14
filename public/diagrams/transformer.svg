@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 330" role="img" aria-label="How a transformer LLM generates text"><title>How a transformer LLM generates text</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="box" x="20" y="130" width="130" height="56" rx="6"/><text class="t" x="85.0" y="155.0" text-anchor="middle">text in</text><text class="s" x="85.0" y="172.0" text-anchor="middle">"The cat sat"</text><rect class="b" x="190" y="130" width="120" height="56" rx="6"/><text class="t" x="250.0" y="155.0" text-anchor="middle">tokenizer</text><text class="s" x="250.0" y="172.0" text-anchor="middle">→ token ids</text><rect class="b" x="350" y="130" width="120" height="56" rx="6"/><text class="t" x="410.0" y="155.0" text-anchor="middle">embeddings</text><text class="s" x="410.0" y="172.0" text-anchor="middle">+ positions</text><rect class="grp" x="505" y="40" width="200" height="240" rx="10"/><text class="lbl" x="517" y="58">× N layers</text><rect class="hl" x="525" y="75" width="160" height="60" rx="6"/><text class="t" x="605.0" y="102.0" text-anchor="middle">attention</text><text class="s" x="605.0" y="119.0" text-anchor="middle">tokens look at tokens</text><rect class="box" x="525" y="185" width="160" height="60" rx="6"/><text class="t" x="605.0" y="212.0" text-anchor="middle">feed-forward</text><text class="s" x="605.0" y="229.0" text-anchor="middle">per-token MLP</text><rect class="p" x="745" y="130" width="80" height="56" rx="6"/><text class="t" x="785.0" y="163.0" text-anchor="middle">logits</text><rect class="g" x="850" y="130" width="75" height="56" rx="6"/><text class="t" x="887.5" y="163.0" text-anchor="middle">sample</text><path class="ln" d="M150,158.0 L190,158.0" marker-end="url(#a)"/><path class="ln" d="M310,158.0 L350,158.0" marker-end="url(#a)"/><path class="ln" d="M470,158.0 L505,158" marker-end="url(#a)"/><path class="ln" d="M605.0,135 L605.0,185" marker-end="url(#a)"/><path class="ln" d="M705,158 L745,158.0" marker-end="url(#a)"/><path class="ln" d="M825,158.0 L850,158.0" marker-end="url(#a)"/><path class="lo" d="M887,186 C887,310 300,310 85,190" marker-end="url(#o)"/><text class="lbl acc" x="480" y="300" text-anchor="middle">next token appended → repeat</text><text class="lbl" x="605" y="160" text-anchor="middle">residual stream</text></svg>

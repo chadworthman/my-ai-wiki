@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="RLHF in three steps"><title>RLHF in three steps</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="b" x="20" y="40" width="200" height="66" rx="6"/><text class="t" x="120.0" y="70.0" text-anchor="middle">1. SFT</text><text class="s" x="120.0" y="87.0" text-anchor="middle">learn from demos</text><rect class="box" x="20" y="170" width="200" height="66" rx="6"/><text class="t" x="120.0" y="200.0" text-anchor="middle">2. sample answers</text><text class="s" x="120.0" y="217.0" text-anchor="middle">humans rank A > B</text><rect class="p" x="300" y="170" width="200" height="66" rx="6"/><text class="t" x="400.0" y="200.0" text-anchor="middle">reward model</text><text class="s" x="400.0" y="217.0" text-anchor="middle">learns the ranking</text><rect class="hl" x="300" y="40" width="200" height="66" rx="6"/><text class="t" x="400.0" y="70.0" text-anchor="middle">3. RL (PPO)</text><text class="s" x="400.0" y="87.0" text-anchor="middle">maximize reward</text><path class="ln" d="M120.0,106 L120.0,170" marker-end="url(#a)"/><path class="ln" d="M220,203.0 L300,203.0" marker-end="url(#a)"/><path class="ln" d="M400.0,170 L400.0,106" marker-end="url(#a)"/><text class="lbl" x="430" y="145" text-anchor="middle">scores</text><path class="lo" d="M300,73.0 L220,73.0" marker-end="url(#o)"/><rect class="g" x="600" y="40" width="180" height="66" rx="6"/><text class="t" x="690.0" y="78.0" text-anchor="middle">aligned model</text><path class="ln" d="M500,73.0 L600,73.0" marker-end="url(#a)"/><text class="lbl acc" x="700" y="180" text-anchor="middle">DPO: skip the reward model,</text><text class="lbl" x="700" y="200" text-anchor="middle">train on pairs directly</text></svg>

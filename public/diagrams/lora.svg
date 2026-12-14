@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="LoRA: train a small add-on, freeze the rest"><title>LoRA: train a small add-on, freeze the rest</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="box" x="20" y="120" width="100" height="56" rx="6"/><text class="t" x="70.0" y="153.0" text-anchor="middle">input x</text><rect class="box" x="200" y="40" width="220" height="90" rx="6"/><text class="t" x="310.0" y="82.0" text-anchor="middle">W (frozen)</text><text class="s" x="310.0" y="99.0" text-anchor="middle">d × d, billions of params</text><rect class="hl" x="200" y="170" width="100" height="70" rx="6"/><text class="t" x="250.0" y="202.0" text-anchor="middle">A</text><text class="s" x="250.0" y="219.0" text-anchor="middle">d × r</text><rect class="hl" x="320" y="170" width="100" height="70" rx="6"/><text class="t" x="370.0" y="202.0" text-anchor="middle">B</text><text class="s" x="370.0" y="219.0" text-anchor="middle">r × d</text><rect class="p" x="500" y="120" width="60" height="56" rx="6"/><text class="t" x="530.0" y="153.0" text-anchor="middle">+</text><rect class="g" x="640" y="120" width="110" height="56" rx="6"/><text class="t" x="695.0" y="153.0" text-anchor="middle">output</text><path class="ln" d="M120,148.0 L160,148 L160,85 L200,85.0" marker-end="url(#a)"/><path class="ln" d="M160,148 L160,205 L200,205.0" marker-end="url(#a)"/><path class="ln" d="M300,205.0 L320,205.0" marker-end="url(#a)"/><path class="ln" d="M420,85.0 L460,85 L460,140 L500,140" marker-end="url(#a)"/><path class="ln" d="M420,205.0 L460,205 L460,160 L500,160" marker-end="url(#a)"/><path class="ln" d="M560,148.0 L640,148.0" marker-end="url(#a)"/><text class="lbl acc" x="310" y="268" text-anchor="middle">only A and B train (rank r ≈ 8–64): ~0.1–1% of params</text><text class="lbl acc" x="845" y="140" text-anchor="middle">W + BA</text><text class="lbl" x="845" y="160" text-anchor="middle">adapter = small file</text></svg>

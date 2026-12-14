@@ -1,0 +1,954 @@
+[
+ {
+  "date": "2022-11-30",
+  "title": "OpenAI launches ChatGPT",
+  "summary": "A free chat interface on GPT-3.5 reached a million users in five days and started the generative AI boom.",
+  "kind": "product",
+  "importance": 3,
+  "url": "https://openai.com/index/chatgpt/"
+ },
+ {
+  "date": "2023-01-23",
+  "title": "Microsoft commits multibillion-dollar investment in OpenAI",
+  "summary": "Microsoft extended its OpenAI partnership with a reported $10B, making Azure the compute backbone for OpenAI models.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://blogs.microsoft.com/blog/2023/01/23/microsoftandopenaiextendpartnership/"
+ },
+ {
+  "date": "2023-02-06",
+  "title": "Google announces Bard",
+  "summary": "Google answered ChatGPT with its own LaMDA-based chatbot, and an error in its launch demo wiped about $100B off Alphabet's value.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://blog.google/technology/ai/bard-google-ai-search-updates/"
+ },
+ {
+  "date": "2023-02-07",
+  "title": "Microsoft launches the new Bing with GPT-4-based chat",
+  "summary": "The first mass-market search engine with an LLM chat mode, and early 'Sydney' transcripts made alignment a mainstream topic.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://blogs.microsoft.com/blog/2023/02/07/reinventing-search-with-a-new-ai-powered-microsoft-bing-and-edge-your-copilot-for-the-web/"
+ },
+ {
+  "date": "2023-02-24",
+  "title": "Meta releases LLaMA to researchers",
+  "summary": "Weights for 7B-65B models leaked within a week and kicked off the open-weight fine-tuning ecosystem (Alpaca, Vicuna, llama.cpp).",
+  "kind": "open-source",
+  "importance": 3,
+  "url": "https://ai.meta.com/blog/large-language-model-llama-meta-ai/"
+ },
+ {
+  "date": "2023-03-14",
+  "title": "OpenAI releases GPT-4",
+  "summary": "A large jump in reasoning and exam performance plus image input, and the model that set the frontier bar for over a year.",
+  "kind": "model",
+  "importance": 3,
+  "url": "https://openai.com/index/gpt-4-research/"
+ },
+ {
+  "date": "2023-03-14",
+  "title": "Anthropic launches Claude",
+  "summary": "Anthropic's first public model, offered through an API and partners such as Notion, Quora (Poe) and DuckDuckGo.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/introducing-claude"
+ },
+ {
+  "date": "2023-03-15",
+  "title": "Midjourney V5 released",
+  "summary": "A big step to photorealism, notably better hands, that made AI images hard to tell from photos.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://en.wikipedia.org/wiki/Midjourney"
+ },
+ {
+  "date": "2023-03-22",
+  "title": "'Pause Giant AI Experiments' open letter",
+  "summary": "Future of Life Institute letter, signed by Musk, Wozniak and others, called for a six-month pause on training beyond GPT-4.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://futureoflife.org/open-letter/pause-giant-ai-experiments/"
+ },
+ {
+  "date": "2023-03-23",
+  "title": "ChatGPT plugins announced",
+  "summary": "First attempt to let ChatGPT call third-party APIs, browse and run code, an early precursor of tool use and MCP.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/chatgpt-plugins/"
+ },
+ {
+  "date": "2023-07-11",
+  "title": "Anthropic releases Claude 2",
+  "summary": "First Claude available to the general public on claude.ai, with a 100K-token context window.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-2"
+ },
+ {
+  "date": "2023-07-18",
+  "title": "Meta releases Llama 2 with a commercial license",
+  "summary": "Free commercial use made Llama 2 the default base model for companies building on open weights.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://about.fb.com/news/2023/07/llama-2/"
+ },
+ {
+  "date": "2023-09-25",
+  "title": "ChatGPT gains voice and image input",
+  "summary": "ChatGPT could now see, hear and speak, turning it into a multimodal assistant on phones.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://openai.com/index/chatgpt-can-now-see-hear-and-speak/"
+ },
+ {
+  "date": "2023-09-25",
+  "title": "Amazon to invest up to $4B in Anthropic",
+  "summary": "Made AWS Anthropic's primary cloud and Bedrock a main route to Claude for enterprises.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://www.anthropic.com/news/anthropic-amazon"
+ },
+ {
+  "date": "2023-09-27",
+  "title": "Mistral releases Mistral 7B under Apache 2.0",
+  "summary": "A Paris startup's small model beat larger Llama 2 variants and established Europe as an open-weight player.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://mistral.ai/news/announcing-mistral-7b"
+ },
+ {
+  "date": "2023-10-30",
+  "title": "Biden signs Executive Order 14110 on AI",
+  "summary": "Required frontier labs to report training runs and safety tests to the US government; revoked in January 2025.",
+  "kind": "policy",
+  "importance": 2,
+  "url": "https://en.wikipedia.org/wiki/Executive_Order_14110"
+ },
+ {
+  "date": "2023-11-01",
+  "title": "Bletchley Park AI Safety Summit",
+  "summary": "28 countries signed the Bletchley Declaration on frontier AI risk, and the UK AI Safety Institute was announced.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration"
+ },
+ {
+  "date": "2023-11-04",
+  "title": "xAI unveils Grok",
+  "summary": "First chatbot from Musk's xAI (founded July 2023), built into X with real-time access to posts and a deliberately irreverent tone.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://x.ai/news/grok"
+ },
+ {
+  "date": "2023-11-06",
+  "title": "OpenAI DevDay: GPT-4 Turbo and custom GPTs",
+  "summary": "Launched GPT-4 Turbo with 128K context, the Assistants API and user-built GPTs, replacing plugins.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-gpts/"
+ },
+ {
+  "date": "2023-11-17",
+  "title": "OpenAI board fires Sam Altman, then reinstates him",
+  "summary": "After nearly all staff threatened to quit, Altman returned within five days with a new board, ending OpenAI's safety-board era.",
+  "kind": "company",
+  "importance": 3,
+  "url": "https://en.wikipedia.org/wiki/Removal_of_Sam_Altman_from_OpenAI"
+ },
+ {
+  "date": "2023-12-06",
+  "title": "Google announces Gemini 1.0",
+  "summary": "Google DeepMind's first natively multimodal model family (Ultra, Pro, Nano), its answer to GPT-4.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/technology/ai/google-gemini-ai/"
+ },
+ {
+  "date": "2023-12-08",
+  "title": "EU reaches political deal on the AI Act",
+  "summary": "Parliament and Council agreed the world's first broad AI law, with risk tiers and rules for general-purpose models.",
+  "kind": "policy",
+  "importance": 2,
+  "url": "https://www.europarl.europa.eu/news/en/press-room/20231206IPR15699/artificial-intelligence-act-deal-on-comprehensive-rules-for-trustworthy-ai"
+ },
+ {
+  "date": "2023-12-11",
+  "title": "Mistral releases Mixtral 8x7B",
+  "summary": "An open mixture-of-experts model (first shared as a torrent link) that matched GPT-3.5 and popularized MoE.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://mistral.ai/news/mixtral-of-experts"
+ },
+ {
+  "date": "2023-12-27",
+  "title": "New York Times sues OpenAI and Microsoft",
+  "summary": "The most prominent copyright suit over training data, alleging millions of articles were used without permission.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.nytimes.com/2023/12/27/business/media/new-york-times-open-ai-microsoft-lawsuit.html"
+ },
+ {
+  "date": "2024-02-15",
+  "title": "Google announces Gemini 1.5 with 1M-token context",
+  "summary": "Showed long-context retrieval over hours of video or whole codebases, resetting expectations for context windows.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/"
+ },
+ {
+  "date": "2024-02-15",
+  "title": "OpenAI previews Sora text-to-video",
+  "summary": "Minute-long, coherent video clips showed video generation was far closer than expected; public launch came in December.",
+  "kind": "research",
+  "importance": 2,
+  "url": "https://openai.com/index/sora/"
+ },
+ {
+  "date": "2024-03-04",
+  "title": "Anthropic releases Claude 3 (Haiku, Sonnet, Opus)",
+  "summary": "Claude 3 Opus was the first model widely judged to match or beat GPT-4.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-3-family"
+ },
+ {
+  "date": "2024-03-12",
+  "title": "Cognition unveils Devin, an 'AI software engineer'",
+  "summary": "The first heavily hyped autonomous coding agent, setting the agenda for agentic coding tools.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://cognition.ai/blog/introducing-devin"
+ },
+ {
+  "date": "2024-03-13",
+  "title": "European Parliament passes the AI Act",
+  "summary": "Final parliamentary vote on the EU AI Act, the first comprehensive AI law.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.europarl.europa.eu/news/en/press-room/20240308IPR19015/artificial-intelligence-act-meps-adopt-landmark-law"
+ },
+ {
+  "date": "2024-04-18",
+  "title": "Meta releases Llama 3",
+  "summary": "8B and 70B open models trained on 15T tokens; Meta AI assistant rolled out across its apps.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://ai.meta.com/blog/meta-llama-3/"
+ },
+ {
+  "date": "2024-05-13",
+  "title": "OpenAI launches GPT-4o",
+  "summary": "A natively multimodal 'omni' model with real-time voice, made free to all ChatGPT users.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://openai.com/index/hello-gpt-4o/"
+ },
+ {
+  "date": "2024-06-10",
+  "title": "Apple announces Apple Intelligence",
+  "summary": "On-device and private-cloud models for iPhone and Mac, with ChatGPT integration for harder requests.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://www.apple.com/newsroom/2024/06/introducing-apple-intelligence-for-iphone-ipad-and-mac/"
+ },
+ {
+  "date": "2024-06-20",
+  "title": "Claude 3.5 Sonnet and Artifacts",
+  "summary": "A mid-tier model that beat Claude 3 Opus and became the developer favourite for coding; Artifacts added live previews.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-3-5-sonnet"
+ },
+ {
+  "date": "2024-07-23",
+  "title": "Meta releases Llama 3.1 405B",
+  "summary": "First open-weight model in the GPT-4 class, narrowing the open/closed gap.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://ai.meta.com/blog/meta-llama-3-1/"
+ },
+ {
+  "date": "2024-08-01",
+  "title": "EU AI Act enters into force",
+  "summary": "Obligations phase in over two to three years: prohibitions from Feb 2025, general-purpose model rules from Aug 2025.",
+  "kind": "policy",
+  "importance": 2,
+  "url": "https://commission.europa.eu/news/ai-act-enters-force-2024-08-01_en"
+ },
+ {
+  "date": "2024-08-01",
+  "title": "Black Forest Labs releases FLUX.1",
+  "summary": "Former Stable Diffusion researchers shipped open image models that became the open-weight image standard.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://blackforestlabs.ai/announcing-black-forest-labs/"
+ },
+ {
+  "date": "2024-09-12",
+  "title": "OpenAI releases o1-preview, the first reasoning model",
+  "summary": "Trained with RL to think in a long hidden chain of thought before answering, opening test-time compute as a new scaling axis.",
+  "kind": "research",
+  "importance": 3,
+  "url": "https://openai.com/index/learning-to-reason-with-llms/"
+ },
+ {
+  "date": "2024-09-19",
+  "title": "Alibaba releases Qwen2.5",
+  "summary": "A broad open-weight family (0.5B-72B plus coder and math models) that made Qwen a top open model line.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://qwenlm.github.io/blog/qwen2.5/"
+ },
+ {
+  "date": "2024-10-02",
+  "title": "OpenAI raises $6.6B at a $157B valuation",
+  "summary": "Then the largest venture round ever, tied to OpenAI converting away from its capped-profit structure.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://openai.com/index/scale-the-benefits-of-ai/"
+ },
+ {
+  "date": "2024-10-08",
+  "title": "AI pioneers win Nobel Prizes in physics and chemistry",
+  "summary": "Hopfield and Hinton won physics for neural networks; Hassabis and Jumper shared chemistry the next day for AlphaFold.",
+  "kind": "research",
+  "importance": 2,
+  "url": "https://www.nobelprize.org/prizes/chemistry/2024/summary/"
+ },
+ {
+  "date": "2024-10-22",
+  "title": "Anthropic ships computer use and upgraded Claude 3.5 Sonnet",
+  "summary": "First frontier model able to operate a desktop via screenshots, mouse and keyboard, in public beta.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/3-5-models-and-computer-use"
+ },
+ {
+  "date": "2024-11-25",
+  "title": "Anthropic launches the Model Context Protocol (MCP)",
+  "summary": "An open protocol for connecting models to tools and data sources that became the industry standard for agent integrations.",
+  "kind": "open-source",
+  "importance": 3,
+  "url": "https://www.anthropic.com/news/model-context-protocol"
+ },
+ {
+  "date": "2024-12-09",
+  "title": "Sora launches to ChatGPT subscribers",
+  "summary": "OpenAI's video model became a public product, ten months after the preview.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://openai.com/index/sora-is-here/"
+ },
+ {
+  "date": "2024-12-20",
+  "title": "OpenAI announces o3",
+  "summary": "Reported 87.5% on ARC-AGI-1 at high compute, showing how fast reasoning models were improving.",
+  "kind": "research",
+  "importance": 2,
+  "url": "https://en.wikipedia.org/wiki/OpenAI_o3"
+ },
+ {
+  "date": "2024-12-26",
+  "title": "DeepSeek releases V3",
+  "summary": "A 671B MoE open model reportedly trained for about $5.6M of compute, matching frontier closed models.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://api-docs.deepseek.com/news/news1226"
+ },
+ {
+  "date": "2025-01-20",
+  "title": "DeepSeek R1 shocks markets",
+  "summary": "An MIT-licensed reasoning model matching o1 at a fraction of the cost; on Jan 27 Nvidia lost about $589B in market value.",
+  "kind": "open-source",
+  "importance": 3,
+  "url": "https://api-docs.deepseek.com/news/news250120"
+ },
+ {
+  "date": "2025-01-21",
+  "title": "Stargate: $500B AI infrastructure venture announced",
+  "summary": "OpenAI, SoftBank, Oracle and MGX announced a plan for US data centres, signalling the compute arms race.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://openai.com/index/announcing-the-stargate-project/"
+ },
+ {
+  "date": "2025-02-24",
+  "title": "Claude 3.7 Sonnet and Claude Code research preview",
+  "summary": "First hybrid reasoning model, shipped with Claude Code, an agentic coding tool that runs in the terminal.",
+  "kind": "product",
+  "importance": 3,
+  "url": "https://www.anthropic.com/news/claude-3-7-sonnet"
+ },
+ {
+  "date": "2025-02-27",
+  "title": "OpenAI releases GPT-4.5",
+  "summary": "Its largest non-reasoning model, widely read as a sign that pretraining scale alone was giving diminishing returns.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://openai.com/index/introducing-gpt-4-5/"
+ },
+ {
+  "date": "2025-03-25",
+  "title": "Google releases Gemini 2.5 Pro",
+  "summary": "A thinking model that topped leaderboards and put Google back at the frontier.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/technology/google-deepmind/gemini-model-thinking-updates-march-2025/"
+ },
+ {
+  "date": "2025-03-25",
+  "title": "GPT-4o image generation in ChatGPT",
+  "summary": "Native image generation with reliable text rendering went viral with Studio Ghibli-style images.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-4o-image-generation/"
+ },
+ {
+  "date": "2025-04-03",
+  "title": "Midjourney V7 alpha",
+  "summary": "First new Midjourney model in over a year, with draft mode and personalization on by default.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://updates.midjourney.com/v7-alpha/"
+ },
+ {
+  "date": "2025-04-05",
+  "title": "Meta releases Llama 4 Scout and Maverick",
+  "summary": "MoE open models that disappointed on real use and led Meta to reorganize its AI effort.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://ai.meta.com/blog/llama-4-multimodal-intelligence/"
+ },
+ {
+  "date": "2025-04-16",
+  "title": "OpenAI releases o3, o4-mini and Codex CLI",
+  "summary": "Reasoning models that use tools inside their chain of thought, plus an open-source terminal coding agent.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-o3-and-o4-mini/"
+ },
+ {
+  "date": "2025-04-29",
+  "title": "Alibaba releases Qwen3",
+  "summary": "Apache-licensed dense and MoE models with switchable thinking; Qwen became the most forked open model family.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://qwenlm.github.io/blog/qwen3/"
+ },
+ {
+  "date": "2025-05-16",
+  "title": "OpenAI launches Codex cloud coding agent",
+  "summary": "Parallel coding tasks in cloud sandboxes from ChatGPT, OpenAI's answer to Claude Code.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-codex/"
+ },
+ {
+  "date": "2025-05-20",
+  "title": "Google I/O: Veo 3 with native audio",
+  "summary": "The first major video model to generate synchronized dialogue and sound, a step change for AI video.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/technology/ai/generative-media-models-io-2025/"
+ },
+ {
+  "date": "2025-05-22",
+  "title": "Claude 4 launches; Claude Code becomes generally available",
+  "summary": "Opus 4 and Sonnet 4 targeted long agentic coding runs; Claude Code GA added IDE integrations and an SDK.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-4"
+ },
+ {
+  "date": "2025-06-12",
+  "title": "Meta invests $14.3B in Scale AI and hires Alexandr Wang",
+  "summary": "Followed by Meta Superintelligence Labs and a talent war with nine-figure pay offers.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://en.wikipedia.org/wiki/Scale_AI"
+ },
+ {
+  "date": "2025-07-09",
+  "title": "xAI releases Grok 4",
+  "summary": "xAI claimed top scores on reasoning benchmarks such as Humanity's Last Exam, released days after a Grok antisemitism scandal.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://x.ai/news/grok-4"
+ },
+ {
+  "date": "2025-07-11",
+  "title": "Moonshot AI releases Kimi K2",
+  "summary": "A 1T-parameter open MoE model tuned for agentic tool use, a leading Chinese open model for coding agents.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://moonshotai.github.io/Kimi-K2/"
+ },
+ {
+  "date": "2025-07-14",
+  "title": "Windsurf deal collapses; Google hires leaders, Cognition buys the rest",
+  "summary": "OpenAI's $3B Windsurf acquisition fell through, showing the value and volatility of AI coding tools.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://cognition.ai/blog/windsurf"
+ },
+ {
+  "date": "2025-07-21",
+  "title": "AI models reach gold-medal level at the IMO",
+  "summary": "Google DeepMind and OpenAI reasoning models solved 5 of 6 International Math Olympiad problems in natural language.",
+  "kind": "research",
+  "importance": 2,
+  "url": "https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/"
+ },
+ {
+  "date": "2025-08-02",
+  "title": "EU AI Act rules for general-purpose models take effect",
+  "summary": "Providers of GPAI models must meet transparency and copyright duties, guided by a voluntary code of practice.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai"
+ },
+ {
+  "date": "2025-08-05",
+  "title": "OpenAI releases gpt-oss open-weight models",
+  "summary": "gpt-oss-120b and 20b under Apache 2.0, OpenAI's first open-weight LLMs since GPT-2.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-gpt-oss/"
+ },
+ {
+  "date": "2025-08-07",
+  "title": "OpenAI releases GPT-5",
+  "summary": "A unified system that routes between fast and reasoning modes, made the default for all ChatGPT users.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-gpt-5/"
+ },
+ {
+  "date": "2025-08-26",
+  "title": "Google releases Nano Banana (Gemini 2.5 Flash Image)",
+  "summary": "A precise, consistent image editing model that went viral under its codename and lifted Gemini app growth.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/"
+ },
+ {
+  "date": "2025-09-05",
+  "title": "Anthropic agrees $1.5B authors' copyright settlement",
+  "summary": "The largest copyright settlement to date, over books downloaded from pirate libraries for training (Bartz v. Anthropic).",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://en.wikipedia.org/wiki/Bartz_v._Anthropic"
+ },
+ {
+  "date": "2025-09-29",
+  "title": "Anthropic releases Claude Sonnet 4.5",
+  "summary": "Led coding benchmarks and could work autonomously for 30+ hours; shipped with the Claude Agent SDK.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-sonnet-4-5"
+ },
+ {
+  "date": "2025-09-29",
+  "title": "California signs SB 53 frontier AI transparency law",
+  "summary": "First US state law requiring large frontier developers to publish safety frameworks and report critical incidents.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.gov.ca.gov/2025/09/29/governor-newsom-signs-sb-53-advancing-californias-world-leading-artificial-intelligence-industry/"
+ },
+ {
+  "date": "2025-09-30",
+  "title": "OpenAI launches Sora 2 and the Sora app",
+  "summary": "A TikTok-style feed of AI video with 'cameos' of real people, which topped app charts and raised deepfake concerns.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/sora-2/"
+ },
+ {
+  "date": "2025-10-16",
+  "title": "Anthropic launches Claude Skills",
+  "summary": "Folders of instructions, scripts and resources that Claude loads only when relevant, across apps, API and Claude Code.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/skills"
+ },
+ {
+  "date": "2025-10-28",
+  "title": "OpenAI completes for-profit recapitalization",
+  "summary": "OpenAI became a public benefit corporation under its nonprofit foundation, with Microsoft holding about 27%.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://openai.com/index/built-to-benefit-everyone/"
+ },
+ {
+  "date": "2025-10-29",
+  "title": "Cursor 2.0 ships its own Composer model",
+  "summary": "Cursor moved from wrapping other labs' models to an in-house agentic coding model and multi-agent interface.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://cursor.com/blog/2-0"
+ },
+ {
+  "date": "2025-11",
+  "title": "Peter Steinberger releases Clawdbot",
+  "summary": "A self-hosted personal agent reachable over chat apps; it went viral as Clawdbot, then Moltbot, then OpenClaw.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://github.com/openclaw/openclaw"
+ },
+ {
+  "date": "2025-11-18",
+  "title": "Google releases Gemini 3 and Antigravity",
+  "summary": "Gemini 3 Pro topped most leaderboards and came with Antigravity, an agent-first IDE; OpenAI declared a 'code red' two weeks later.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/products/gemini/gemini-3/"
+ },
+ {
+  "date": "2025-11-24",
+  "title": "Anthropic releases Claude Opus 4.5",
+  "summary": "Cut Opus pricing by two-thirds and led SWE-bench, making Opus the everyday model in Claude Code.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-opus-4-5"
+ },
+ {
+  "date": "2025-12-02",
+  "title": "Mistral releases the Mistral 3 family",
+  "summary": "Mistral Large 3 plus nine small models, all open-weight under Apache 2.0.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://mistral.ai/news/mistral-3"
+ },
+ {
+  "date": "2025-12-09",
+  "title": "MCP donated to the new Agentic AI Foundation",
+  "summary": "Anthropic, OpenAI and Block founded the AAIF under the Linux Foundation with MCP, goose and AGENTS.md.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://blog.modelcontextprotocol.io/posts/2025-12-09-mcp-joins-agentic-ai-foundation/"
+ },
+ {
+  "date": "2025-12-11",
+  "title": "OpenAI releases GPT-5.2",
+  "summary": "Shipped after Altman's internal 'code red' over Gemini 3, reclaiming several coding and agent benchmarks.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://openai.com/index/introducing-gpt-5-2/"
+ },
+ {
+  "date": "2025-12-11",
+  "title": "Trump order targets state AI laws",
+  "summary": "EO 14365 created a Justice Department task force to challenge state AI laws and tied some federal funding to them.",
+  "kind": "policy",
+  "importance": 2,
+  "url": "https://www.whitehouse.gov/presidential-actions/2025/12/eliminating-state-law-obstruction-of-national-artificial-intelligence-policy/"
+ },
+ {
+  "date": "2025-12-18",
+  "title": "Agent Skills published as an open standard",
+  "summary": "Anthropic released the SKILL.md spec at agentskills.io; OpenAI, Microsoft, GitHub and Cursor adopted it.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://agentskills.io"
+ },
+ {
+  "date": "2025-12-19",
+  "title": "New York signs the RAISE Act",
+  "summary": "A second state frontier-AI safety law, amended in 2026 to align with California's SB 53.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.governor.ny.gov/news/governor-hochul-signs-nation-leading-legislation-require-ai-frameworks-ai-frontier-models"
+ },
+ {
+  "date": "2026-01-12",
+  "title": "Anthropic launches Cowork research preview",
+  "summary": "Claude Code's agent loop for non-coding work on local files; it later merged into the main Claude app.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://claude.com/blog/cowork-research-preview"
+ },
+ {
+  "date": "2026-01-30",
+  "title": "Clawdbot becomes OpenClaw",
+  "summary": "After a brief rename to Moltbot over trademark concerns, the viral agent settled on OpenClaw; its creator joined OpenAI on Feb 15.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://techcrunch.com/2026/01/30/openclaws-ai-assistants-are-now-building-their-own-social-network"
+ },
+ {
+  "date": "2026-02-02",
+  "title": "SpaceX acquires xAI",
+  "summary": "Musk merged xAI and X into SpaceX at a combined value of about $1.25T, pitching space-based data centres.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://techcrunch.com/2026/02/02/elon-musk-spacex-acquires-xai-data-centers-space-merger/"
+ },
+ {
+  "date": "2026-02-05",
+  "title": "OpenAI releases GPT-5.3-Codex and a Codex desktop app",
+  "summary": "A faster coding model, the first OpenAI rated 'high' for cyber capability, plus a new macOS app for managing agents.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://openai.com/index/introducing-gpt-5-3-codex"
+ },
+ {
+  "date": "2026-02-13",
+  "title": "OpenAI retires GPT-4o",
+  "summary": "The model behind ChatGPT's 2024 voice era was removed after a long user backlash over its replacement.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://en.wikipedia.org/wiki/2026_in_artificial_intelligence"
+ },
+ {
+  "date": "2026-02-16",
+  "title": "Alibaba releases Qwen3.5",
+  "summary": "Open-weight 397B-A17B natively multimodal MoE under Apache 2.0, followed by medium-size models.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://www.alibabacloud.com/blog/qwen3-5-towards-native-multimodal-agents_602894"
+ },
+ {
+  "date": "2026-02-26",
+  "title": "Google releases Nano Banana 2",
+  "summary": "Gemini 3.1 Flash Image brought Pro-level image quality at Flash speed and became Gemini's default image model.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://blog.google/innovation-and-ai/technology/ai/nano-banana-2/"
+ },
+ {
+  "date": "2026-02-27",
+  "title": "Pentagon labels Anthropic a supply chain risk",
+  "summary": "After a dispute over Claude's usage limits for military use, agencies were told to drop Anthropic; a court enjoined it in March.",
+  "kind": "policy",
+  "importance": 2,
+  "url": "https://www.axios.com/2026/02/27/anthropic-pentagon-supply-chain-risk-claude"
+ },
+ {
+  "date": "2026-03-17",
+  "title": "Midjourney V8 alpha",
+  "summary": "First V8 model; V8.1 reached the main site in late April.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://updates.midjourney.com/v8-alpha/"
+ },
+ {
+  "date": "2026-03-31",
+  "title": "OpenAI closes $122B round at $852B valuation",
+  "summary": "The largest private funding round on record, led by Amazon, Nvidia and SoftBank.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://techcrunch.com/2026/03/31/openai-not-yet-public-raises-3b-from-retail-investors-in-monster-122b-fund-raise/"
+ },
+ {
+  "date": "2026-04-07",
+  "title": "Claude Mythos Preview and Project Glasswing",
+  "summary": "Anthropic withheld a model strong at finding software exploits from public release, giving it to critical-infrastructure defenders.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/project/glasswing"
+ },
+ {
+  "date": "2026-04-08",
+  "title": "Meta debuts Muse Spark",
+  "summary": "First model from Meta Superintelligence Labs, closed-weight, replacing the Llama line in Meta AI.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://ai.meta.com/blog/introducing-muse-spark-msl/"
+ },
+ {
+  "date": "2026-04-23",
+  "title": "OpenAI releases GPT-5.5",
+  "summary": "Codenamed 'Spud'; its Instant variant became ChatGPT's default for all users in May.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://en.wikipedia.org/wiki/GPT-5.5"
+ },
+ {
+  "date": "2026-04-24",
+  "title": "DeepSeek releases V4 preview",
+  "summary": "Open 1.6T MoE V4-Pro and V4-Flash with 1M context; official versions followed in July and August.",
+  "kind": "open-source",
+  "importance": 2,
+  "url": "https://api-docs.deepseek.com/news/news260424"
+ },
+ {
+  "date": "2026-04-26",
+  "title": "Sora app shuts down",
+  "summary": "OpenAI closed the Sora app (announced Mar 24), citing compute costs; the Sora API followed on Sep 24.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation"
+ },
+ {
+  "date": "2026-05-19",
+  "title": "Google I/O: Gemini 3.5 and Gemini Omni",
+  "summary": "Gemini 3.5 Flash went GA, and Gemini Omni Flash generates and edits video from mixed inputs in place of a Veo 4.",
+  "kind": "model",
+  "importance": 1,
+  "url": "https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/"
+ },
+ {
+  "date": "2026-05-28",
+  "title": "Anthropic raises $65B at $965B valuation",
+  "summary": "The Series H briefly made Anthropic the most valuable AI startup, ahead of OpenAI.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://www.clickondetroit.com/business/2026/05/28/anthropic-vaults-to-a-965-billion-valuation-with-new-funding-as-claude-demand-surges/"
+ },
+ {
+  "date": "2026-06-01",
+  "title": "Anthropic files confidentially for an IPO",
+  "summary": "Anthropic submitted a draft S-1; OpenAI followed with its own confidential filing on June 8.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/"
+ },
+ {
+  "date": "2026-06-09",
+  "title": "Anthropic releases Claude Fable 5 and Mythos 5",
+  "summary": "A new top tier: Fable generally available, Mythos restricted; US export controls paused access from Jun 12 to Jul 1.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://en.wikipedia.org/wiki/Claude_(AI)"
+ },
+ {
+  "date": "2026-06-12",
+  "title": "SpaceX IPO, the largest ever",
+  "summary": "SpaceX, now owner of xAI, raised $75B on Nasdaq and closed day one near a $2.1T market value.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://www.npr.org/2026/06/12/nx-s1-5855004/stock-ai-spacex-ipo-elon-musk"
+ },
+ {
+  "date": "2026-07-06",
+  "title": "xAI renamed SpaceXAI",
+  "summary": "xAI was rebranded as SpaceX's AI arm, with Grok 4.5 as its first model under the new name.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://gigazine.net/gsc_news/en/20260707-xai-change-spacexai"
+ },
+ {
+  "date": "2026-07-24",
+  "title": "Anthropic releases Claude Opus 5",
+  "summary": "Close to Fable 5 on many tasks at Opus 4.8 pricing; became the default model for Claude Max.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/news/claude-opus-5"
+ },
+ {
+  "date": "2026-08-02",
+  "title": "Most EU AI Act provisions become applicable",
+  "summary": "Transparency and deepfake-labelling duties start; a May omnibus deal pushed most high-risk rules to Dec 2027.",
+  "kind": "policy",
+  "importance": 1,
+  "url": "https://www.whitecase.com/insight-alert/eu-agrees-digital-omnibus-deal-simplify-ai-rules"
+ },
+ {
+  "date": "2026-08-10",
+  "title": "Meta releases Muse Glimmer open weights",
+  "summary": "A 30B Apache 2.0 model marked Meta's return to open weights after Muse Spark launched closed.",
+  "kind": "open-source",
+  "importance": 1,
+  "url": "https://fortune.com/2026/08/10/meta-brandishes-open-source-ai-models-again-as-zuckerberg-media-blitz-emphasizes-battle-against-chinese-rivals/"
+ },
+ {
+  "date": "2026-08-11",
+  "title": "SpaceXAI launches Grok Bot beta",
+  "summary": "Always-on agent 'teammates' with their own cloud computers that operate apps for teams.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://x.ai/news/introducing-grok-bot"
+ },
+ {
+  "date": "2026-08-14",
+  "title": "SpaceX completes $60B Cursor acquisition",
+  "summary": "The largest purchase of a venture-backed startup; Cursor joined SpaceXAI after a deal agreed in June.",
+  "kind": "company",
+  "importance": 2,
+  "url": "https://news.bgov.com/mergers-and-acquisitions/spacex-completes-its-60-billion-cursor-acquisition"
+ },
+ {
+  "date": "2026-08-14",
+  "title": "Auto mode becomes the default in Claude Code",
+  "summary": "New sessions run with a classifier reviewing tool calls instead of per-action permission prompts.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://claude.com/blog/auto-mode-default-in-claude-code"
+ },
+ {
+  "date": "2026-09-03",
+  "title": "OpenAI releases GPT-6 Astra",
+  "summary": "Pitched as the start of the 'AGI era' and the first OpenAI model at 'critical' cyber level, so access started limited.",
+  "kind": "model",
+  "importance": 3,
+  "url": "https://www.axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman"
+ },
+ {
+  "date": "2026-09-08",
+  "title": "Meta launches Muse personal agent",
+  "summary": "An agent on Muse Spark that runs in an isolated cloud VM to send email, book travel and make purchases.",
+  "kind": "product",
+  "importance": 1,
+  "url": "https://hypebeast.com/2026/9/meta-muse-ai-agent-launches-with-muse-spark-engine"
+ },
+ {
+  "date": "2026-09-08",
+  "title": "OpenAI claims a Navier-Stokes blow-up proof",
+  "summary": "An internal model produced a Lean-checked proof of finite-time singularity for a forced version of the problem; credit is disputed.",
+  "kind": "research",
+  "importance": 2,
+  "url": "https://openai.com/index/navier-stokes-solution/"
+ },
+ {
+  "date": "2026-09-08",
+  "title": "Mistral raises EUR 3B Series D",
+  "summary": "Europe's largest tech equity round, led by Samsung, valuing Mistral above EUR 21B.",
+  "kind": "company",
+  "importance": 1,
+  "url": "https://www.euronews.com/2026/09/08/mistral-ai-raises-record-3-billion-in-samsung-led-funding-round"
+ },
+ {
+  "date": "2026-09-22",
+  "title": "Anthropic releases Claude Opus 5.5",
+  "summary": "1M-token context and close to Fable 5.1 on most work at lower cost; default model for Claude Duet.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://www.anthropic.com/claude-opus-5-5"
+ },
+ {
+  "date": "2026-09-29",
+  "title": "OpenAI launches Dots at DevDay",
+  "summary": "Personal agents on GPT-6 Astra, each with its own cloud computer and browser, reachable from ChatGPT, Slack and Teams.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://openai.com/index/introducing-dots/"
+ },
+ {
+  "date": "2026-09-30",
+  "title": "Google unveils Gemini 4 Argon",
+  "summary": "The first Gemini 4 model, released first to cyber defenders before a wider rollout in October.",
+  "kind": "model",
+  "importance": 2,
+  "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/"
+ },
+ {
+  "date": "2026-10-21",
+  "title": "Anthropic unveils Claude Duet",
+  "summary": "A proactive work agent app that keeps going after you close it; left research preview in 150+ countries on Dec 10.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://claude.com/resources/articles/claude-duet"
+ },
+ {
+  "date": "2026-11-30",
+  "title": "Cursor renamed Grok Build",
+  "summary": "SpaceXAI merged the Cursor editor and its Grok Build CLI under one name; @Cursor tags became @Build on Dec 7.",
+  "kind": "product",
+  "importance": 2,
+  "url": "https://thenewstack.io/spacex-cursor-grok-build/"
+ }
+]

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 300" role="img" aria-label="Mixture of experts"><title>Mixture of experts</title>
+<style>
+  .bg{fill:none}
+  .box{fill:#363c46;stroke:#5d6878;stroke-width:1.5}
+  .hl{fill:#3d3529;stroke:#ff9f43;stroke-width:1.5}
+  .b{fill:#2f3a48;stroke:#5fb3ff;stroke-width:1.5}
+  .g{fill:#2f4036;stroke:#7ee08a;stroke-width:1.5}
+  .p{fill:#3a3146;stroke:#c792ea;stroke-width:1.5}
+  .grp{fill:none;stroke:#5d6878;stroke-width:1.2;stroke-dasharray:5 4}
+  text{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;fill:#dfe4ec;font-size:14px}
+  .t{font-weight:700}
+  .s{fill:#9aa5b5;font-size:12px}
+  .lbl{fill:#9aa5b5;font-size:12px}
+  .acc{fill:#ff9f43}
+  .ln{stroke:#8b96a8;stroke-width:1.6;fill:none}
+  .lo{stroke:#ff9f43;stroke-width:1.8;fill:none}
+  .ah{fill:#8b96a8}.aho{fill:#ff9f43}
+</style>
+<defs>
+  <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0,0 L10,5 L0,10 z"/></marker>
+  <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aho" d="M0,0 L10,5 L0,10 z"/></marker>
+</defs>
+<rect class="b" x="20" y="120" width="110" height="60" rx="6"/><text class="t" x="75.0" y="155.0" text-anchor="middle">token</text><rect class="hl" x="190" y="120" width="120" height="60" rx="6"/><text class="t" x="250.0" y="147.0" text-anchor="middle">router</text><text class="s" x="250.0" y="164.0" text-anchor="middle">picks top-k</text><path class="ln" d="M130,150.0 L190,150.0" marker-end="url(#a)"/><rect class="box" x="400" y="12" width="150" height="38" rx="6"/><text class="t" x="475.0" y="36.0" text-anchor="middle">expert 1</text><path class="ln" d="M310,150.0 L400,31.0" marker-end="url(#a)"/><rect class="g" x="400" y="58" width="150" height="38" rx="6"/><text class="t" x="475.0" y="82.0" text-anchor="middle">expert 2</text><path class="lo" d="M310,150.0 L400,77.0" marker-end="url(#o)"/><rect class="box" x="400" y="104" width="150" height="38" rx="6"/><text class="t" x="475.0" y="128.0" text-anchor="middle">expert 3</text><path class="ln" d="M310,150.0 L400,123.0" marker-end="url(#a)"/><rect class="box" x="400" y="150" width="150" height="38" rx="6"/><text class="t" x="475.0" y="174.0" text-anchor="middle">expert 4</text><path class="ln" d="M310,150.0 L400,169.0" marker-end="url(#a)"/><rect class="g" x="400" y="196" width="150" height="38" rx="6"/><text class="t" x="475.0" y="220.0" text-anchor="middle">expert 5</text><path class="lo" d="M310,150.0 L400,215.0" marker-end="url(#o)"/><rect class="box" x="400" y="242" width="150" height="38" rx="6"/><text class="t" x="475.0" y="266.0" text-anchor="middle">expert 6</text><path class="ln" d="M310,150.0 L400,261.0" marker-end="url(#a)"/><rect class="p" x="640" y="120" width="130" height="60" rx="6"/><text class="t" x="705.0" y="147.0" text-anchor="middle">combine</text><text class="s" x="705.0" y="164.0" text-anchor="middle">weighted sum</text><path class="ln" d="M550,77.0 L600,77 L600,140 L640,140" marker-end="url(#a)"/><path class="ln" d="M550,215.0 L600,215 L600,160 L640,160" marker-end="url(#a)"/><text class="lbl acc" x="855" y="140" text-anchor="middle">huge total size,</text><text class="lbl" x="855" y="160" text-anchor="middle">small compute/token</text></svg>

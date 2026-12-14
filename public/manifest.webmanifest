@@ -1,0 +1,16 @@
+{
+  "name": "my-ai-wiki",
+  "short_name": "ai-wiki",
+  "description": "Personal AI quick reference: glossary, concepts, models, products, agent cheat sheets and news.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1f2125",
+  "theme_color": "#1f2125",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
