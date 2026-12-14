@@ -1117,3 +1117,4 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .qreset:hover { border-color: var(--text); }
 .qreset:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
 .quad:has(.qf:checked) .qreset { display: inline-flex; }
+.qreset { gap: 4px; align-items: center; } .qreset::before { content: "×"; }
