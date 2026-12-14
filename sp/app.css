@@ -1066,3 +1066,18 @@ body { padding: 0 !important; }
 @media (prefers-reduced-motion: no-preference) { .pick { animation: pickin .35s cubic-bezier(.2,.7,.2,1); } @keyframes pickin { from { opacity: .55; transform: translateY(3px); } to { opacity: 1; transform: none; } } }
 @media (max-width: 960px) { .wiz { grid-template-columns: 1fr; } .wizr { position: static; } .wizopts { grid-template-columns: 1fr 1fr; } }
 .wizcta { margin: 4px 0 10px; } .wizcta a { font-weight: 600; }
+.wizpre { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+.wizpre > span { color: var(--dim); font-size: 13px; margin-right: 4px; }
+.wizpre .chip { font: inherit; font-size: 13px; cursor: pointer; }
+.wizq h2 em { font-style: normal; font-weight: 400; color: var(--dim); font-size: 12.5px; }
+.wizgrp { margin-top: 10px; } .wizgrp:first-of-type { margin-top: 0; }
+.wizgrp h3 { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--dim); }
+.wizopts { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+.pickfit { display: flex; flex-wrap: wrap; gap: 4px 10px; margin-top: 6px; font-size: 12px; }
+.pickfit .y { color: var(--green); } .pickfit .h { color: var(--yellow); } .pickfit .n { color: var(--dim); opacity: .8; }
+.wizpair { margin-top: 12px; }
+.wizpair h3 { margin: 0 0 6px; font-size: 12.5px; font-weight: 600; color: var(--dim); }
+.pairrow { display: flex; gap: 8px; align-items: flex-start; padding: 6px 8px; border-radius: 6px; color: var(--text); }
+.pairrow:hover { background: color-mix(in srgb, var(--text) 5%, var(--panel)); text-decoration: none; }
+.pairrow img { border-radius: 4px; background: #fff; margin-top: 2px; flex: none; }
+.pairrow b { display: block; font-size: 13.5px; } .pairrow small { display: block; color: var(--dim); font-size: 12px; }

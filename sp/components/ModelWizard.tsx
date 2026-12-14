@@ -18,21 +18,50 @@ export type WizModel = {
   ollama: string;
 };
 
-// "Which model should I use?": four questions, live-ranked picks from the models table.
-export function ModelWizard({ models }: { models: WizModel[] }) {
+export type WizProduct = { slug: string; name: string; what: string; icon: string; price: string };
+
+// "Which model should I use?": pick what the project needs (or a preset), get ranked models plus the
+// voice / image / video products to pair them with.
+export function ModelWizard({ models, products }: { models: WizModel[]; products: WizProduct[] }) {
+  const start: string[] = ["coding"];
   const none: string[] = [];
-  const [task, setTask] = useState("coding");
+  const [tasks, setTasks] = useState(start);
   const [prio, setPrio] = useState("balanced");
   const [reqs, setReqs] = useState(none);
   const [ctx, setCtx] = useState("any");
+  const [preset, setPreset] = useState("");
 
-  const TASKS = [
-    { k: "coding", label: "Coding", hint: "write, refactor, debug code" },
-    { k: "agents", label: "Agents", hint: "long-running, tool-using, autonomous" },
-    { k: "chat", label: "Assistant & writing", hint: "everyday questions, drafting" },
-    { k: "volume", label: "High volume", hint: "classify, extract, subagents, batch" },
-    { k: "research", label: "Research & long docs", hint: "analysis over big inputs" },
-    { k: "multimodal", label: "Images, audio, video in", hint: "multimodal input" },
+  // k: option id; tag: model fit tag it needs ("" = product-only); alt: weaker tag that half-counts; pair: product slugs
+  const GROUPS = [
+    { g: "Build", opts: [
+      { k: "coding", label: "Coding", hint: "write, refactor, debug", tag: "coding", alt: "", pair: "" },
+      { k: "agents", label: "Agents", hint: "long-running, tool-using", tag: "agents", alt: "", pair: "" },
+    ] },
+    { g: "Language & content", opts: [
+      { k: "tutor", label: "Tutor or chat in an app", hint: "conversational, steerable", tag: "chat", alt: "", pair: "" },
+      { k: "multilingual", label: "Multilingual & translation", hint: "many languages, not just English", tag: "multilingual", alt: "", pair: "" },
+      { k: "writing", label: "Writing & content", hint: "lessons, exercises, copy", tag: "writing", alt: "chat", pair: "" },
+    ] },
+    { g: "Voice & media", opts: [
+      { k: "voice", label: "Realtime voice conversation", hint: "talk back and forth", tag: "voice", alt: "multimodal", pair: "openai-voice,google-audio,elevenlabs,cartesia,deepgram" },
+      { k: "speech", label: "Speech: TTS & transcription", hint: "read aloud, hear the learner", tag: "", alt: "", pair: "elevenlabs,deepgram,openai-voice,cartesia,whisper,google-audio" },
+      { k: "multimodal", label: "Understand images, audio, video", hint: "multimodal input", tag: "multimodal", alt: "", pair: "" },
+      { k: "imagegen", label: "Generate images", hint: "illustrations, flashcards", tag: "", alt: "", pair: "nano-banana,openai-images,flux,ideogram,recraft" },
+      { k: "videogen", label: "Generate video", hint: "clips, avatars, dubbing", tag: "", alt: "", pair: "gemini-omni,kling,runway,heygen,wan" },
+    ] },
+    { g: "Data", opts: [
+      { k: "volume", label: "High volume, low cost", hint: "classify, batch, subagents", tag: "volume", alt: "", pair: "" },
+      { k: "research", label: "Research & long docs", hint: "analysis over big inputs", tag: "research", alt: "", pair: "" },
+      { k: "rag", label: "Q&A over my documents", hint: "RAG, grounded answers", tag: "rag", alt: "research", pair: "" },
+      { k: "extraction", label: "Structured extraction", hint: "JSON out, function calls", tag: "extraction", alt: "volume", pair: "" },
+    ] },
+  ];
+  const PRESETS = [
+    { k: "lang", label: "Language-learning app", tasks: ["tutor", "multilingual", "voice", "speech", "writing"], prio: "balanced" },
+    { k: "code", label: "Coding assistant", tasks: ["coding", "agents"], prio: "quality" },
+    { k: "support", label: "Support bot", tasks: ["tutor", "rag", "multilingual", "volume"], prio: "balanced" },
+    { k: "docs", label: "Document Q&A", tasks: ["rag", "research", "extraction"], prio: "balanced" },
+    { k: "content", label: "Content pipeline", tasks: ["writing", "imagegen", "volume"], prio: "cheap" },
   ];
   const PRIOS = [
     { k: "quality", label: "Best possible quality" },
@@ -51,7 +80,10 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
     { k: "1m", label: "1M tokens" },
   ];
 
-  const has = reqs.indexOf("open") >= 0;
+  const allOpts = GROUPS.map((g) => g.opts).reduce((a, b) => a.concat(b), []);
+  const chosen = allOpts.filter((o) => tasks.indexOf(o.k) >= 0);
+  const needs = chosen.filter((o) => o.tag !== "");
+  const openOnly = reqs.indexOf("open") >= 0;
   const local = reqs.indexOf("local") >= 0;
   const noChina = reqs.indexOf("nochina") >= 0;
   const eu = reqs.indexOf("eu") >= 0;
@@ -59,7 +91,7 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
   const pool = models.filter((m) => {
     const tags = "," + m.fit + ",";
     if (tags.indexOf(",restricted,") >= 0) return false;
-    if ((has || local) && m.kind !== "open") return false;
+    if ((openOnly || local) && m.kind !== "open") return false;
     if (local && tags.indexOf(",local,") < 0) return false;
     if (noChina && m.country.indexOf("China") >= 0) return false;
     if (eu && m.country.indexOf("France") < 0) return false;
@@ -72,43 +104,70 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
 
   const scored = pool
     .map((m) => {
-      const fits = ("," + m.fit + ",").indexOf("," + task + ",") >= 0;
+      const tags = "," + m.fit + ",";
+      const marks = needs.map((o) => ({ label: o.label, full: tags.indexOf("," + o.tag + ",") >= 0, half: o.alt !== "" && tags.indexOf("," + o.alt + ",") >= 0 }));
+      const got = marks.map((x) => (x.full ? 1 : x.half ? 0.5 : 0)).reduce((a, b) => a + b, 0);
+      const frac = needs.length > 0 ? got / needs.length : 1;
       const price = Number(m.apiOut || "0");
       const cheapness = m.apiOut ? Math.max(0, 100 - price * 2.2) : m.kind === "open" ? 85 : 50;
       const base = prio === "quality" ? m.qx * 0.95 + m.qy * 0.05 : prio === "cheap" ? m.qy * 0.55 + cheapness * 0.3 + m.qx * 0.15 : m.qx * 0.5 + m.qy * 0.5;
-      return { m: m, fits: fits, score: base + (fits ? 40 : 0) };
+      return { m: m, marks: marks, frac: frac, score: base + frac * 45 };
     })
     .sort((a, b) => b.score - a.score);
   const picks = scored.slice(0, 3);
   const runners = scored.slice(3, 7);
 
+  const pairSlugs: string[] = [];
+  for (const o of chosen) for (const s of o.pair.split(",")) if (s !== "" && pairSlugs.indexOf(s) < 0) pairSlugs.push(s);
+  const pairs = pairSlugs.map((s) => products.filter((p) => p.slug === s)[0]).filter((p) => !!p).slice(0, 6);
+
+  const toggleTask = (k: string) => {
+    setPreset("");
+    if (tasks.indexOf(k) >= 0) setTasks(tasks.filter((x) => x !== k));
+    else setTasks(tasks.concat([k]));
+  };
   const toggleReq = (k: string) => {
     if (reqs.indexOf(k) >= 0) setReqs(reqs.filter((x) => x !== k));
     else setReqs(reqs.concat([k]));
   };
-  const taskLabel = TASKS.filter((t) => t.k === task).map((t) => t.label.toLowerCase())[0] || task;
+  const applyPreset = (k: string) => {
+    const p = PRESETS.filter((x) => x.k === k)[0];
+    if (!p) return;
+    setPreset(k);
+    setTasks(p.tasks);
+    setPrio(p.prio);
+  };
 
   return (
     <div class="wiz">
       <div class="wizq">
+        <div class="wizpre">
+          <span>Common projects:</span>
+          {PRESETS.map((p) => (
+            <button type="button" key={p.k} class={preset === p.k ? "chip on" : "chip"} onClick={() => applyPreset(p.k)}>{p.label}</button>
+          ))}
+        </div>
         <section>
-          <h2><span>1</span> What's the project mostly about?</h2>
-          <div class="wizopts">
-            {TASKS.map((t) => (
-              <button type="button" key={t.k} class={task === t.k ? "wo on" : "wo"} onClick={() => setTask(t.k)}>
-                <b>{t.label}</b>
-                <small>{t.hint}</small>
-              </button>
-            ))}
-          </div>
+          <h2><span>1</span> What does the project need? <em>pick all that apply</em></h2>
+          {GROUPS.map((g) => (
+            <div class="wizgrp" key={g.g}>
+              <h3>{g.g}</h3>
+              <div class="wizopts">
+                {g.opts.map((o) => (
+                  <button type="button" key={o.k} class={tasks.indexOf(o.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={tasks.indexOf(o.k) >= 0 ? "true" : "false"} onClick={() => toggleTask(o.k)}>
+                    <b>{o.label}</b>
+                    <small>{o.hint}</small>
+                  </button>
+                ))}
+              </div>
+            </div>
+          ))}
         </section>
         <section>
           <h2><span>2</span> What matters most?</h2>
           <div class="wizopts row">
             {PRIOS.map((p) => (
-              <button type="button" key={p.k} class={prio === p.k ? "wo on" : "wo"} onClick={() => setPrio(p.k)}>
-                <b>{p.label}</b>
-              </button>
+              <button type="button" key={p.k} class={prio === p.k ? "wo on" : "wo"} onClick={() => setPrio(p.k)}><b>{p.label}</b></button>
             ))}
           </div>
         </section>
@@ -116,9 +175,7 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
           <h2><span>3</span> Any hard requirements?</h2>
           <div class="wizopts row">
             {REQS.map((r) => (
-              <button type="button" key={r.k} class={reqs.indexOf(r.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={reqs.indexOf(r.k) >= 0 ? "true" : "false"} onClick={() => toggleReq(r.k)}>
-                <b>{r.label}</b>
-              </button>
+              <button type="button" key={r.k} class={reqs.indexOf(r.k) >= 0 ? "wo chk on" : "wo chk"} aria-pressed={reqs.indexOf(r.k) >= 0 ? "true" : "false"} onClick={() => toggleReq(r.k)}><b>{r.label}</b></button>
             ))}
           </div>
         </section>
@@ -126,9 +183,7 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
           <h2><span>4</span> How much context do you need?</h2>
           <div class="wizopts row">
             {CTXS.map((c) => (
-              <button type="button" key={c.k} class={ctx === c.k ? "wo on" : "wo"} onClick={() => setCtx(c.k)}>
-                <b>{c.label}</b>
-              </button>
+              <button type="button" key={c.k} class={ctx === c.k ? "wo on" : "wo"} onClick={() => setCtx(c.k)}><b>{c.label}</b></button>
             ))}
           </div>
         </section>
@@ -138,7 +193,7 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
         <h2>Start with</h2>
         {picks.length === 0 && <p class="wizempty">Nothing current matches all of those requirements. Drop one (local or EU is usually the blocker) to see options.</p>}
         {picks.map((p) => (
-          <div class={p.fits ? "pick" : "pick weak"} key={p.m.name}>
+          <div class={p.frac >= 0.5 ? "pick" : "pick weak"} key={p.m.name}>
             <div class="pickhd">
               {p.m.icon !== "" && <img src={p.m.icon} alt="" width="22" height="22" />}
               <b>{p.m.name}</b>
@@ -146,12 +201,18 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
               <span class="pickmk">{p.m.maker}</span>
             </div>
             <p>{p.m.bestFor}.</p>
+            {p.marks.length > 0 && (
+              <div class="pickfit">
+                {p.marks.map((x) => (
+                  <span key={x.label} class={x.full ? "y" : x.half ? "h" : "n"}>{x.full ? "✓" : x.half ? "~" : "✗"} {x.label}</span>
+                ))}
+              </div>
+            )}
             <div class="pickmeta">
               <span>{p.m.apiOut ? "$" + p.m.apiIn + " in / $" + p.m.apiOut + " out per 1M" : p.m.kind === "open" ? "open weights, self-host or via providers" : "pricing not published"}</span>
               {p.m.context !== "" && <span>{p.m.context} context</span>}
               <span>{p.m.country}</span>
             </div>
-            {!p.fits && <p class="pickwarn">Not a specialist in {taskLabel}; it's here because of your requirements.</p>}
             {local && p.m.ollama !== "" && <p class="pickrun">Run it: <a href={p.m.ollama} rel="noopener" target="_blank">Ollama page</a></p>}
           </div>
         ))}
@@ -163,7 +224,18 @@ export function ModelWizard({ models }: { models: WizModel[] }) {
             ))}
           </div>
         )}
-        <p class="wiznote">Ranked from this wiki's models table: capability and value scores from the <a href="/models">quadrant</a>, task fit, and API prices. Opinionated; check the provider before committing.</p>
+        {pairs.length > 0 && (
+          <div class="wizpair">
+            <h3>Pair it with</h3>
+            {pairs.map((p) => (
+              <a key={p.slug} href={"/p/" + p.slug} class="pairrow">
+                {p.icon !== "" && <img src={p.icon} alt="" width="18" height="18" />}
+                <span><b>{p.name}</b><small>{p.price !== "" ? p.price : p.what}</small></span>
+              </a>
+            ))}
+          </div>
+        )}
+        <p class="wiznote">Ranked from this wiki's models table: capability and value from the <a href="/models">quadrant</a>, task fit, and API prices. Opinionated; check the provider before committing.</p>
       </aside>
     </div>
   );
