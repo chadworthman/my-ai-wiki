@@ -31,14 +31,16 @@ export default async function Agents({ search: params }: PageProps<typeof search
 
   // Only vendors with a substantial sheet (MIN_ROWS+ rows) get a chip; thin sheets stay hidden until filled in.
   const MIN_ROWS = 8;
+  const allEss = await db.essentials.list({ orderBy: { sort: "asc" }, limit: 500 });
   const all: string[] = [];
   for (const o of ORDER) all.push(o);
   for (const s of surfaces) if (all.indexOf(s.vendor) < 0) all.push(s.vendor);
   for (const x of features) if (all.indexOf(x.vendor) < 0) all.push(x.vendor);
-  const vendors = all.filter((name) => surfaces.filter((s) => s.vendor === name).length + features.filter((x) => x.vendor === name).length >= MIN_ROWS);
+  for (const e of allEss) if (all.indexOf(e.vendor) < 0) all.push(e.vendor);
+  const vendors = all.filter((name) => surfaces.filter((s) => s.vendor === name).length + features.filter((x) => x.vendor === name).length + allEss.filter((e) => e.vendor === name).length >= MIN_ROWS);
   const v = params.v && vendors.indexOf(params.v) >= 0 ? params.v : "Anthropic";
 
-  const ess = (await db.essentials.list({ orderBy: { sort: "asc" }, limit: 500 })).filter((e) => e.vendor === v && live(e.verifiedOn || "", e.createdAt || "", SHELF.cheatsheets));
+  const ess = allEss.filter((e) => e.vendor === v && live(e.verifiedOn || "", e.createdAt || "", SHELF.cheatsheets));
   const surf = surfaces.filter((s) => s.vendor === v && live(s.verifiedOn || "", s.createdAt || "", SHELF.cheatsheets));
   const feats = features.filter((x) => x.vendor === v && live(x.verifiedOn || "", x.createdAt || "", SHELF.cheatsheets));
   const sheetDates: string[] = [];
