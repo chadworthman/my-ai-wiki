@@ -875,3 +875,10 @@ body { padding: 0 !important; }
 :root[data-theme="light"] .buzz a b, :root[data-theme="light"] .buzz a:hover { color: #a35a00; }
 .stalenote { color: #f0a64b; }
 :root[data-theme="light"] .stalenote { color: #a35a00; }
+/* quadrant: how it's scored */
+.qhow { margin: 4px 0 0; font-size: 12.5px; color: var(--dim); }
+.qhow summary { cursor: pointer; color: var(--accent, #6ea8ff); display: inline-block; }
+.qhow summary:hover { text-decoration: underline; }
+.qhow div { margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); max-width: 760px; }
+.qhow p { margin: 0 0 6px; line-height: 1.5; color: var(--text); }
+.qhow p:last-child { margin-bottom: 0; }

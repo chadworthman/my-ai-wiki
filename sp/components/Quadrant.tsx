@@ -108,6 +108,15 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
       </div>
       <p class="qlegend"><span class="qk-closed">● closed</span> <span class="qk-open">● open weights</span> · ringed = frontier · leaders: capable and practical · visionaries: most capable, pricier or limited · challengers: great value, a step behind · hover for best use</p>
+      <details class="qhow">
+        <summary>how it's scored</summary>
+        <div>
+          <p><b>Across (capability, 0–100):</b> how capable a model is relative to the other current models, judged from independent leaderboards (Artificial Analysis, LMArena, SWE-bench, ARC) rather than vendor claims.</p>
+          <p><b>Up (value, 0–100):</b> price-performance, speed and access. Cheap, fast and open-weights models score higher; expensive, slow, waitlisted or region-limited ones lower.</p>
+          <p><b>Quadrants</b> split at 50: leaders are capable and practical, visionaries are the most capable but pricier or limited, challengers are great value a step behind, niche is neither.</p>
+          <p><b>Updates:</b> re-checked daily. New models are placed on release; existing ones move at most 10 points a day unless something big happens. Positions are opinionated (Claude's judgement from the evidence), not a measured benchmark. Dots that would collide are nudged a few points apart.</p>
+        </div>
+      </details>
     </section>
   );
 }
