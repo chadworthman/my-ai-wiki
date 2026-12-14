@@ -51,7 +51,7 @@ export default async function Models({ search: params }: PageProps<typeof search
         <section class="box">
           <table class="models">
             <thead>
-              <tr><th>model</th><th>company</th><th>country</th><th>kind</th><th>ctx</th><th>strengths</th><th>weaknesses</th><th>best for</th></tr>
+              <tr><th>model</th><th>company</th><th>country</th><th>kind</th><th>ctx</th><th class="num">API $/1M in · out</th><th>strengths</th><th>weaknesses</th><th>best for</th></tr>
             </thead>
             <tbody>
               {rows.map((m) => (
@@ -73,6 +73,7 @@ export default async function Models({ search: params }: PageProps<typeof search
                   <td data-k="country" class="ctry">{m.country || ""}</td>
                   <td data-k="kind"><span class={"kind k-" + m.kind}>{m.kind}</span></td>
                   <td data-k="ctx" class="num">{m.context}</td>
+                  <td data-k="API $/1M" class="num api">{m.apiIn && m.apiOut ? "$" + m.apiIn + " · $" + m.apiOut : ""}</td>
                   <td data-k="strengths" class="pro"><Linked text={m.strengths} refs={refs} self="" /></td>
                   <td data-k="weaknesses" class="con"><Linked text={m.weaknesses} refs={refs} self="" /></td>
                   <td data-k="best for">{m.bestFor}</td>

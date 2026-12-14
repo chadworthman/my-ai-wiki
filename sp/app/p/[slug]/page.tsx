@@ -58,6 +58,19 @@ export default async function Product({ params }: { params: { slug: string } }) 
             <p class="hint">checked {p.updatedOn}</p>
           </div>
           <div class="side">
+            {p.priceModel && (
+              <section class="box pricebox">
+                <h2>pricing</h2>
+                <ul class="links">
+                  <li><span class={"pm pm-" + (p.priceModel || "").split(" ").join("")}>{p.priceModel}</span></li>
+                  {p.freeTier && <li>free tier: {p.freeTier}</li>}
+                  {p.priceEntry !== null && p.priceEntry !== undefined && p.priceEntry > 0 && <li>from ${p.priceEntry}/mo{p.priceEntryName ? " (" + p.priceEntryName + ")" : ""}</li>}
+                  {p.priceTop !== null && p.priceTop !== undefined && p.priceTop > 0 && <li>up to ${p.priceTop}/mo{p.priceTopName ? " (" + p.priceTopName + ")" : ""}</li>}
+                  {p.priceUsage && <li>{p.priceUsage}</li>}
+                  {p.pricingUrl && <li><a href={p.pricingUrl} rel="noopener" target="_blank">official pricing</a>{p.priceCheckedOn ? " · checked " + p.priceCheckedOn : ""}</li>}
+                </ul>
+              </section>
+            )}
             <section class="box">
               <h2>facts</h2>
               <ul class="links">
