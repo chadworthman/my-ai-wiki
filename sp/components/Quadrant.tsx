@@ -83,7 +83,7 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
             </div>
           ))}
           {laid.map((l) => (
-            <span class={"qlbl qk-" + l.p.kind} style={l.right ? { left: l.lx + "%", bottom: l.ly + "%" } : { right: 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
+            <span class={"qlbl qk-" + l.p.kind} style={{ left: l.right ? l.lx + "%" : "auto", right: l.right ? "auto" : 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
           ))}
         </div>
         <div class="qaxis-x"><i>low</i><span>capability (independent leaderboards) →</span><i>high</i></div>
