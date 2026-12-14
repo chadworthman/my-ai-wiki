@@ -1,7 +1,7 @@
 import { db } from "spacepress/server";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
-export type Tree = { maker: string; icon: string; best: number; flag: string; models: TreeModel[] };
+export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; models: TreeModel[] };
 export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[] };
 export type Tile = { name: string; href: string; icon: string };
 
@@ -54,7 +54,9 @@ export async function loadLayers(): Promise<Layer[]> {
       const c0 = withCountry[0];
       const parts = c0 ? (c0.country || "").split(" ") : [];
       const flag = parts[0] || "";
-      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, models: models };
+      const cname = parts.slice(1).join(" ");
+      const country = cname === "US" ? "United States" : cname === "UK" ? "United Kingdom" : cname;
+      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, models: models };
     })
     .sort((a, b) => b.best - a.best);
   const links = await db.links.list({ orderBy: { sort: "asc" }, limit: 2000 });
@@ -126,7 +128,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <div class="mtrees">
                   {L.trees.map((t) => (
                     <div class="mtree">
-                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.flag}>{t.flag}</span>}</a>
+                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
