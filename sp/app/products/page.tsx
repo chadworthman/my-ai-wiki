@@ -101,7 +101,11 @@ export default async function Products({ search: params }: PageProps<typeof sear
   const models = await db.models.list({ orderBy: { name: "asc" }, limit: 500 });
   const apiRows: ApiRow[] = [];
   for (const m of models) {
-    if (m.status !== "legacy" && m.apiIn && m.apiOut && live(m.verifiedOn || "", m.createdAt || "", SHELF.models)) apiRows.push({ name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: m.apiIn, outP: m.apiOut, unit: "1M tokens", note: "", kind: "model", lic: "api" });
+    const mIn: string = m.apiIn || "";
+    const mOut: string = m.apiOut || "";
+    const ok = m.status !== "legacy" && mIn !== "" && mOut !== "" && live(m.verifiedOn || "", m.createdAt || "", SHELF.models);
+    const row: ApiRow = { name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: mIn, outP: mOut, unit: "1M tokens", note: "", kind: "model", lic: "api" };
+    if (ok) apiRows.push(row);
   }
   for (const p of rows) {
     if (p.ttsPrice && p.usageUnit !== "1M characters") apiRows.push({ name: p.name, href: "/p/" + p.slug, icon: p.icon || "", what: p.kind + " · TTS", inP: p.ttsPrice, outP: "", unit: "1M characters", note: "", kind: p.kind, lic: licOf(p.priceModel || "", true) });
