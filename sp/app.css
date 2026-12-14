@@ -953,3 +953,9 @@ body { padding: 0 !important; }
 .freshline a { margin-right: 8px; white-space: nowrap; }
 .freshline em { font-style: normal; color: var(--dim); font-size: 11.5px; }
 .freshline .nowrap { white-space: nowrap; }
+.musthowrap { position: relative; margin-top: auto; padding-top: 4px; }
+.musthowrap .musthow { padding-right: 58px; }
+.copybtn { position: absolute; top: 8px; right: 4px; font: inherit; font-size: 11px; padding: 2px 8px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel); color: var(--dim); cursor: pointer; }
+.copybtn:hover { color: var(--text); border-color: var(--dim); }
+.copybtn.done { color: var(--green, #4fd18b); border-color: currentColor; }
+@media print { .copybtn { display: none; } }

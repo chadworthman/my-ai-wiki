@@ -2,6 +2,7 @@ import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
 import { Linked, Shell, asOf, live, SHELF, short } from "../../components/ui";
+import { CopyButton } from "../../components/CopyButton";
 import { PrintButton } from "../../components/PrintButton";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
@@ -71,7 +72,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
                   <p class="mustp">{e.product}{e.stars ? " · " + (e.stars >= 1000 ? Math.round(e.stars / 1000) + "k" : String(e.stars)) + " stars" : ""}</p>
                   <p>{e.what}</p>
                   <p class="mustwhy">{e.why}</p>
-                  {e.how && <code class="musthow">{e.how}</code>}
+                  {e.how && <div class="musthowrap"><code class="musthow">{e.how}</code><CopyButton text={e.how} /></div>}
                 </li>
               ))}
             </ul>
