@@ -682,3 +682,4 @@ body { padding: 0 !important; }
   .costs td:not([data-k="product"])::before { content: attr(data-k) ": "; color: var(--dim); font-size: 12px; }
   .costs .pname2 { display: inline; margin-left: 6px; }
 }
+.apibox { margin-bottom: 14px; }
