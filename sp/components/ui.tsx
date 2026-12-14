@@ -9,42 +9,52 @@ const WORD = "abcdefghijklmnopqrstuvwxyz0123456789";
 
 // Split text into plain and linked segments: the first mention of each other
 // glossary term becomes a link. Longest match wins; a trailing "s" is allowed.
+type Cand = { t: string; slug: string };
+
 export function linkify(text: string, refs: Ref[], self: string): Seg[] {
+  // Index terms by first letter once, so each word start checks only a few candidates.
+  const buckets: Record<string, Cand[]> = {};
+  for (const r of refs) {
+    if (r.slug === self) continue;
+    const t = r.term.toLowerCase();
+    const k = t.charAt(0);
+    const list = buckets[k];
+    if (list) list.push({ t: t, slug: r.slug });
+    else buckets[k] = [{ t: t, slug: r.slug }];
+  }
   const out: Seg[] = [];
   const used: string[] = [];
   const lower = text.toLowerCase();
-  let buf = "";
+  let start = 0;
   let i = 0;
   while (i < text.length) {
+    const prev = i > 0 ? lower.charAt(i - 1) : " ";
+    const cands = WORD.indexOf(prev) < 0 ? buckets[lower.charAt(i)] : undefined;
     let hit = "";
     let hitLen = 0;
-    const prev = i > 0 ? lower.charAt(i - 1) : " ";
-    if (WORD.indexOf(prev) < 0) {
-      for (const r of refs) {
-        if (r.slug === self || used.indexOf(r.slug) >= 0) continue;
-        const t = r.term.toLowerCase();
-        if (t.length <= hitLen) continue;
-        if (lower.slice(i, i + t.length) !== t) continue;
-        let end = i + t.length;
+    if (cands) {
+      for (const c of cands) {
+        if (c.t.length <= hitLen || used.indexOf(c.slug) >= 0) continue;
+        if (lower.slice(i, i + c.t.length) !== c.t) continue;
+        let end = i + c.t.length;
         if (lower.charAt(end) === "s") end = end + 1;
         const next = end < lower.length ? lower.charAt(end) : " ";
         if (WORD.indexOf(next) >= 0) continue;
-        hit = r.slug;
+        hit = c.slug;
         hitLen = end - i;
       }
     }
     if (hit !== "") {
-      if (buf !== "") out.push({ text: buf, slug: "" });
+      if (i > start) out.push({ text: text.slice(start, i), slug: "" });
       out.push({ text: text.slice(i, i + hitLen), slug: hit });
       used.push(hit);
-      buf = "";
       i = i + hitLen;
+      start = i;
     } else {
-      buf = buf + text.charAt(i);
       i = i + 1;
     }
   }
-  if (buf !== "") out.push({ text: buf, slug: "" });
+  if (start < text.length) out.push({ text: text.slice(start), slug: "" });
   return out;
 }
 
