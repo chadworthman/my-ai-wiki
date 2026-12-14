@@ -974,3 +974,30 @@ body { padding: 0 !important; }
 .musttab .copybtn { top: 4px; }
 .musttab .mustnote { margin: 5px 0 0; }
 @media (max-width: 760px) { .musttab td[data-k] { width: auto; } }
+
+/* ── polish (appearance only; structure unchanged) ───────────────── */
+/* section headers: tinted band + coloured title instead of a solid colour bar */
+.ly-use { --ly: var(--blue); } .ly-models { --ly: var(--acc); } .ly-build { --ly: var(--purple); } .ly-run { --ly: var(--green); }
+:root .ly-use .lyhead, :root .ly-models .lyhead, :root .ly-build .lyhead, :root .ly-run .lyhead,
+:root:not([data-theme="light"]) .ly-use .lyhead, :root:not([data-theme="light"]) .ly-models .lyhead,
+:root:not([data-theme="light"]) .ly-build .lyhead, :root:not([data-theme="light"]) .ly-run .lyhead {
+  background: color-mix(in srgb, var(--ly) 13%, var(--panel)); color: var(--text);
+  border-bottom: 1px solid color-mix(in srgb, var(--ly) 35%, var(--line)); box-shadow: inset 3px 0 0 var(--ly);
+}
+.lyhead { justify-content: flex-start; padding: 9px 16px; }
+.lylabel { color: var(--ly); }
+.lynote { color: var(--dim); opacity: 1; font-size: 12.5px; }
+/* panels get a little depth */
+.layer, .box { box-shadow: 0 1px 0 rgba(255,255,255,.03) inset, 0 6px 18px -12px rgba(0,0,0,.55); }
+:root[data-theme="light"] .layer, :root[data-theme="light"] .box { box-shadow: 0 1px 2px rgba(20,30,50,.06), 0 6px 18px -14px rgba(20,30,50,.25); }
+/* column labels: sentence case, readable */
+.cell h3 { text-transform: none; letter-spacing: 0; font-size: 12.5px; font-weight: 600; color: var(--dim); opacity: 1; }
+/* tiles: a raised surface that reads against the panel */
+.tile { background: color-mix(in srgb, var(--text) 4%, var(--panel)); border-color: color-mix(in srgb, var(--text) 8%, var(--panel)); font-size: 11.5px; }
+.tile:hover { background: color-mix(in srgb, var(--ly, var(--blue)) 10%, var(--panel)); border-color: var(--ly, var(--blue)); color: var(--text); }
+.tile img { box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
+:root[data-theme="light"] .tile { background: #f7f8fa; border-color: #e3e7ec; }
+/* model trees: lab header row a touch stronger */
+.mthead { font-weight: 600; }
+/* header: active tab in the accent colour */
+.tabs a.on, .tabs a[aria-current="page"] { border-bottom-color: var(--acc) !important; }
