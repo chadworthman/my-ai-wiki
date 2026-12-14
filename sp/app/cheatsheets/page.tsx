@@ -12,6 +12,16 @@ export const search = { v: f.text().optional() };
 
 const ORDER = ["Anthropic", "OpenAI", "Google", "xAI"];
 
+// Short chip labels: the product people know, not the company's legal name.
+function short(vendor: string): string {
+  if (vendor === "Amp Frontier Corporation") return "Amp";
+  if (vendor === "Cline Bot Inc") return "Cline";
+  if (vendor === "Aider-AI (open source)") return "Aider";
+  if (vendor === "Zed Industries") return "Zed";
+  if (vendor === "Anomaly") return "OpenCode";
+  return vendor;
+}
+
 export default async function Agents({ search: params }: PageProps<typeof search>) {
   const surfaces = await db.surfaces.list({ orderBy: { sort: "asc" }, limit: 500 });
   const features = await db.features.list({ orderBy: { sort: "asc" }, limit: 2000 });
@@ -19,10 +29,13 @@ export default async function Agents({ search: params }: PageProps<typeof search
   const refs: Ref[] = [];
   for (const t of terms) refs.push({ term: t.term, slug: t.slug });
 
-  const vendors: string[] = [];
-  for (const o of ORDER) vendors.push(o);
-  for (const s of surfaces) if (vendors.indexOf(s.vendor) < 0) vendors.push(s.vendor);
-  for (const x of features) if (vendors.indexOf(x.vendor) < 0) vendors.push(x.vendor);
+  // Only vendors with a substantial sheet (MIN_ROWS+ rows) get a chip; thin sheets stay hidden until filled in.
+  const MIN_ROWS = 8;
+  const all: string[] = [];
+  for (const o of ORDER) all.push(o);
+  for (const s of surfaces) if (all.indexOf(s.vendor) < 0) all.push(s.vendor);
+  for (const x of features) if (all.indexOf(x.vendor) < 0) all.push(x.vendor);
+  const vendors = all.filter((name) => surfaces.filter((s) => s.vendor === name).length + features.filter((x) => x.vendor === name).length >= MIN_ROWS);
   const v = params.v && vendors.indexOf(params.v) >= 0 ? params.v : "Anthropic";
 
   const surf = surfaces.filter((s) => s.vendor === v && live(s.verifiedOn || "", s.createdAt || "", SHELF.cheatsheets));
@@ -38,7 +51,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
     <Shell tab="cheatsheets" q="">
       <main class="cheatsheet">
         <header class="cshead">
-          <h1 class="csh">{v} cheat sheet</h1>
+          <h1 class="csh">{short(v)} cheat sheet</h1>
           <PrintButton label="print / save as PDF" />
           <a class="cscompare" href="/products?view=matrix">compare across companies →</a>
           <p class="csasof">as of {sheetAsOf}</p>
@@ -46,7 +59,7 @@ export default async function Agents({ search: params }: PageProps<typeof search
         </header>
         <nav class="chips vendors" aria-label="Vendor">
           {vendors.map((name) => (
-            <a href={"/cheatsheets?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"}>{name}</a>
+            <a href={"/cheatsheets?v=" + encodeURIComponent(name)} class={name === v ? "chip on" : "chip"} title={name}>{short(name)}</a>
           ))}
         </nav>
         {surf.length > 0 && (
