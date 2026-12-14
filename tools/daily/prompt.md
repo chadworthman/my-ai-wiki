@@ -42,6 +42,12 @@ If any story you added today is genuinely major (score 7+: a frontier model, a d
 ## 3a. Keep the across-companies matrix in sync (table `equivalents`)
 After any change to `models` (new model, new generation, legacy), `list equivalents` and fix the model rows ("frontier model", "small fast model", "open-weights model"): each cell must name that company's CURRENT model of that kind (never a `legacy` one; prefer the newest generation, e.g. Qwen4 over Qwen3.8). Also fix product cells when a product is renamed, launched or shut down. Edit with `update equivalents`.
 
+## 3-queue. Reported stale (verify first, then fix)
+- "DeepSeek V4 / V4.1 Flash": V4-Pro reportedly retired when V4.1 Flash launched (Sep 10); price reportedly ~$0.30/$1.20 vs stored $1.32/$3.96.
+- "Mistral Large 4 / Medium 3.5": Medium 3.5 reportedly deprecated since Oct 31, 2026; Large 4 replaces it.
+- "MiniMax M3.1 Flash": stored as open; sources disagree on whether weights are released.
+Remove each line once handled.
+
 ## 3c. Model task fit (field `fit` on `models`)
 Comma-separated tags from: coding, agents, chat, volume, research, multimodal, local, restricted. Set them for every new model and revise when evidence changes (from its bestFor/strengths, vendor positioning and benchmarks). `local` only for open models that realistically run on one workstation/GPU; `restricted` for vetted/gated access. The /which-model wizard ranks on these, so keep them honest.
 

@@ -106,8 +106,11 @@ export function ModelWizard({ models, products }: { models: WizModel[]; products
       return { m: m, marks: marks, frac: frac, score: base + frac * 45 };
     })
     .sort((a, b) => b.score - a.score);
-  const picks = scored.slice(0, 3);
-  const runners = scored.slice(3, 7);
+  // top picks: the best model from each maker, so two versions of one family never crowd out an alternative
+  const diverse = scored.filter((x) => scored.filter((y) => y.m.maker === x.m.maker).map((y) => y.m.name)[0] === x.m.name);
+  const picks = diverse.slice(0, 3);
+  const pickNames = picks.map((x) => x.m.name);
+  const runners = scored.filter((x) => pickNames.indexOf(x.m.name) < 0).slice(0, 4);
 
   const noSlugs: string[] = [];
   const pairSlugs = chosen
