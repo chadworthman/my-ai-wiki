@@ -171,7 +171,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
               {L.trees.length > 0 && (
                 <div class="mtrees">
                   {L.trees.map((t) => (
-                    <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "")}>
+                    <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "") + (t.models.length <= 2 && t.models.every((m) => m.name.length <= 20) ? " half" : "")}>
                       <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
