@@ -46,3 +46,6 @@
     .hint { display: none; }
     input[type=search] { width: 100%; }
   }
+
+:root[data-theme="light"] { --bg:#f6f7f9; --panel:#ffffff; --line:#d6dbe2; --text:#1f2328; --dim:#5b636d; --acc:#c96a00; --blue:#1f7f86; }
+:root[data-theme="light"] aside h2 img { border: 1px solid var(--line); }

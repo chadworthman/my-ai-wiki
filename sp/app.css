@@ -1192,7 +1192,7 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
    line 1: name + badges, price on the right; line 2: company · kind · context; then strengths, weaknesses, best for */
 @media (max-width: 700px) {
   table.models tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
-  table.models tbody tr > td { display: block; border: 0; padding: 0; background: none; width: auto !important; min-width: 0 !important; }
+  table.models tbody tr > td { display: block; border: 0; padding: 0; background: none !important; width: auto !important; min-width: 0 !important; }
   table.models tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 3.5%, transparent); }
   table.models td[data-k="model"] { flex: 1 1 60%; }
   table.models td[data-k="model"] .maker { display: inline; margin-left: 6px; color: var(--dim); font-size: 12px; }
@@ -1206,3 +1206,25 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
   table.models td[data-k="weaknesses"]::before { content: "− "; color: var(--red); font-weight: 700; }
   table.models td[data-k="best for"]::before { content: "best for: "; color: var(--dim); }
 }
+
+/* quadrant: tap or focus a logo to see its name (phones have no labels); caption for the empty corner */
+.qdot2:focus { outline: none; z-index: 6; }
+.qdot2:focus::after { content: attr(data-name); position: absolute; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 12px; line-height: 1.4; color: var(--text); background: var(--panel); border: 1px solid var(--acc); border-radius: 4px; padding: 2px 7px; pointer-events: none; }
+.qq.q-ni small { position: absolute; left: 10px; bottom: 34px; font-size: 12px; color: var(--dim); max-width: 24ch; line-height: 1.35; }
+@media (max-width: 600px) { .qq.q-ni small { bottom: 28px; font-size: 11px; } }
+
+/* /products: the type chips are one row that scrolls sideways, not a wrapping block */
+.kindchips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+.kindchips .chip { flex: none; }
+
+/* /concepts: a normal scrolling page. Viewer on top, then every concept card in a plain grid; footer back; no clamped summaries on phones */
+.cpage { height: auto !important; min-height: 0; }
+.cstrip { overflow: visible; flex: none; }
+.cpage + .foot { display: block; }
+@media (max-width: 800px) {
+  .cview { grid-template-rows: 26vh auto; }
+  .cvtext { height: auto; }
+  .cvtext h1, .cvtext p { -webkit-line-clamp: unset; display: block; overflow: visible; }
+  .cstrip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+:root[data-theme="light"] .graphframe { background: #f6f7f9; }

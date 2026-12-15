@@ -1,9 +1,9 @@
 export type Placement = { name: string; x: number; y: number; kind: string; note: string; icon: string; frontier: number };
 
 type Box = { x1: number; x2: number; y1: number; y2: number };
-type Laid = { p: Placement; dx: number; dy: number; lx: number; ly: number; yc: number; right: boolean; ax: number };
+type Laid = { p: Placement; dx: number; dy: number; lx: number; ly: number; yc: number; right: boolean; ax: number; shown: boolean };
 
-// Plot is laid out in percent. Label sizes are estimated for a ~1400×480 px plot.
+// Plot is laid out in percent. Label sizes are estimated for a ~1200×480 px plot (12px text, about 7px a character).
 const LH = 4.8; // label height, % of plot height
 const DOTX = 0.9;
 const DOTY = 2.6;
@@ -50,7 +50,7 @@ function layout(rows: Placement[]): Laid[] {
     k = k + 1;
     const dx = pos ? pos.dx : p.x;
     const dy = pos ? pos.dy : p.y;
-    const w = (p.name.length * 6.6 + 16) / 14;
+    const w = (p.name.length * 7 + 14) / 12;
     const prefRight = dx + 1.6 + w < 99.5;
     let best: Box = { x1: dx + 1.6, x2: dx + 1.6 + w, y1: dy - LH / 2, y2: dy + LH / 2 };
     let bestYc = dy;
@@ -72,8 +72,9 @@ function layout(rows: Placement[]): Laid[] {
         break;
       }
     }
-    labels.push(best);
-    out.push({ p: p, dx: dx, dy: dy, lx: bestRight ? best.x1 : best.x2, ly: best.y1, yc: bestYc, right: bestRight, ax: bestRight ? best.x1 : best.x2 });
+    // no clear spot: leave the label off rather than draw it over another (the dot still names itself on hover or tap)
+    if (found) labels.push(best);
+    out.push({ p: p, dx: dx, dy: dy, lx: bestRight ? best.x1 : best.x2, ly: best.y1, yc: bestYc, right: bestRight, ax: bestRight ? best.x1 : best.x2, shown: found });
   }
   return out;
 }
@@ -93,19 +94,19 @@ export function Quadrant({ rows, asOf }: { rows: Placement[]; asOf: string }) {
         <div class="qplot">
           <div class="qq q-ch"><span>challengers</span></div>
           <div class="qq q-le"><span>leaders</span></div>
-          <div class="qq q-ni"><span>niche</span></div>
+          <div class="qq q-ni"><span>niche</span><small>empty for now: weaker, pricier models get retired</small></div>
           <div class="qq q-vi"><span>visionaries</span></div>
           <svg class="qlines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-            {laid.map((l) => (
+            {laid.filter((l) => l.shown).map((l) => (
               <line class={"qk-" + l.p.kind + (l.p.frontier === 1 ? "" : " qnf")} x1={l.dx} y1={100 - l.dy} x2={l.ax} y2={100 - l.yc} />
             ))}
           </svg>
           {laid.map((l) => (
-            <div class={"qdot2 qk-" + l.p.kind + (l.p.frontier === 1 ? " qfront" : " qnf")} style={{ left: l.dx + "%", bottom: l.dy + "%" }} title={l.p.name + ": " + l.p.note} tabindex="0">
+            <div class={"qdot2 qk-" + l.p.kind + (l.p.frontier === 1 ? " qfront" : " qnf")} style={{ left: l.dx + "%", bottom: l.dy + "%" }} title={l.p.name + ": " + l.p.note} data-name={l.p.name} tabindex="0">
               {l.p.icon !== "" ? <img src={l.p.icon} alt="" width="20" height="20" /> : <span class="qpip"></span>}
             </div>
           ))}
-          {laid.map((l) => (
+          {laid.filter((l) => l.shown).map((l) => (
             <span class={"qlbl qk-" + l.p.kind + (l.p.frontier === 1 ? "" : " qnf")} style={{ left: l.right ? l.lx + "%" : "auto", right: l.right ? "auto" : 100 - l.lx + "%", bottom: l.ly + "%" }} title={l.p.note}>{l.p.name}</span>
           ))}
         </div>

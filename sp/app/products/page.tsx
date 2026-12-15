@@ -147,15 +147,6 @@ export default async function Products({ search: params }: PageProps<typeof sear
         </div>
         {!matrix && (
         <div class="pfilters">
-        <nav class="quick" aria-label="Quick comparisons">
-          <span class="dim">compare:</span>
-          <a href="/products?view=api&kind=audio%20%26%20voice">audio engines</a>
-          <a href="/products?view=api&kind=model">LLM APIs</a>
-          <a href="/products?view=api&kind=image">image APIs</a>
-          <a href="/products?view=api&kind=video">video APIs</a>
-          <a href="/products?view=costs&kind=coding%20agent">coding agent plans</a>
-          <a href="/products?view=costs&kind=assistant">assistant plans</a>
-        </nav>
         <nav class="chips kindchips" aria-label="Product type">
           <a href={qs(view, "", "", "")} class={kindF === "" ? "chip on" : "chip"}>all types</a>
           {api && apiRows.some((r) => r.kind === "model") && <a href={qs(view, "model", "", "")} class={kindF === "model" ? "chip on" : "chip"}>models</a>}

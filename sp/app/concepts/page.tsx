@@ -13,10 +13,10 @@ export default async function Concepts() {
       <main class="cpage">
         <SubNav items={SUB_GLOSSARY} on="concepts" />
         <div class="cviewers">
-          {rows.map((c) => (
+          {rows.map((c, i) => (
             <section class="cview" id={c.slug} aria-label={c.title}>
               <div class="cvdiagram">
-                {c.diagram && <a href={"/c/" + c.slug}><img src={c.diagram} alt={c.title + " diagram"} width="940" height="330" /></a>}
+                {c.diagram && <a href={"/c/" + c.slug}><img src={c.diagram} alt={c.title + " diagram"} width="940" height="330" loading={i === 0 ? "eager" : "lazy"} /></a>}
               </div>
               <div class="cvtext">
                 <h1>{c.title} <NewBadge on={c.fresh} /></h1>

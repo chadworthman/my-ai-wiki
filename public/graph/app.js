@@ -1,6 +1,17 @@
 // The relationship diagram on /connections: a radial network graph with bundled lines.
 // Data: /graph-data.json (rows) -> buildGraph() in build.js -> window.GRAPH.
 function startGraph() {
+  // follow the site's light/dark theme (the page that frames this one sets data-theme="light")
+  const THEMES = {
+    dark: { text: "#e8e8e6", strong: "#ffffff", inner: "#dfe3e6", concept: "#cdbff5", halo: "rgba(37,40,45,.85)", hole: "rgba(37,40,45,.75)", rim: "rgba(255,255,255,.6)", logoBg: "#f4f4f2", ring: "#e8e8e6" },
+    light: { text: "#1f2328", strong: "#000000", inner: "#2b3036", concept: "#5e3596", halo: "rgba(255,255,255,.92)", hole: "rgba(255,255,255,.85)", rim: "rgba(0,0,0,.3)", logoBg: "#ffffff", ring: "#1f2328" },
+  };
+  let P = THEMES.dark, LIGHT = false;
+  const ink = c => { if (!LIGHT || !/^#[0-9a-f]{6}$/i.test(c)) return c; const v = parseInt(c.slice(1), 16), d = x => Math.round(x * .62); return "rgb(" + d(v >> 16 & 255) + "," + d(v >> 8 & 255) + "," + d(v & 255) + ")"; };  // coloured text, darkened on white
+  const readTheme = () => { try { return window.parent.document.documentElement.getAttribute("data-theme") === "light"; } catch (e) { return localStorage.getItem("wiki-theme") === "light"; } };
+  const applyTheme = () => { LIGHT = readTheme(); P = LIGHT ? THEMES.light : THEMES.dark; if (LIGHT) document.documentElement.setAttribute("data-theme", "light"); else document.documentElement.removeAttribute("data-theme"); };
+  applyTheme();
+  try { new MutationObserver(applyTheme).observe(window.parent.document.documentElement, { attributes: true, attributeFilter: ["data-theme"] }); } catch (e) {}
   const TYPES = [
     { k: "term", label: "terms", color: "#58c4c6" },
     { k: "concept", label: "concepts", color: "#b9a3f0" },
@@ -148,7 +159,7 @@ function startGraph() {
         ctx.strokeStyle = S.color; ctx.lineWidth = Math.max(4, 9 * k);
         ctx.beginPath(); ctx.arc(ox, oy, (ROUT + 150) * k, S.a0 + g, S.a1 - g); ctx.stroke();
         const la = S.mid, lr = (ROUT + 150) * k + 16, lx = ox + Math.cos(la) * lr, ly = oy + Math.sin(la) * lr;
-        ctx.font = "700 13px -apple-system, sans-serif"; ctx.fillStyle = S.color;
+        ctx.font = "700 13px -apple-system, sans-serif"; ctx.fillStyle = ink(S.color);
         ctx.textAlign = Math.cos(la) > .3 ? "left" : Math.cos(la) < -.3 ? "right" : "center"; ctx.textBaseline = "middle";
         ctx.fillText(isO(key) ? key.slice(8) : key, lx, ly);
       }
@@ -156,7 +167,7 @@ function startGraph() {
         const S = ISEC[c]; ctx.strokeStyle = ICOL[c]; ctx.lineWidth = 3; ctx.globalAlpha = focus ? .4 : .8;
         ctx.beginPath(); ctx.arc(ox, oy, (RIN + 14) * k, S.a0 - .01, S.a1 + .01); ctx.stroke();
         const lr = (RIN + 14) * k + 12, lx = ox + Math.cos(S.mid) * lr, ly = oy + Math.sin(S.mid) * lr;
-        ctx.font = "600 11.5px -apple-system, sans-serif"; ctx.fillStyle = ICOL[c]; ctx.textBaseline = "middle";
+        ctx.font = "600 11.5px -apple-system, sans-serif"; ctx.fillStyle = ink(ICOL[c]); ctx.textBaseline = "middle";
         ctx.textAlign = Math.cos(S.mid) > .3 ? "left" : Math.cos(S.mid) < -.3 ? "right" : "center"; ctx.fillText(c, lx, ly);
       }
       ctx.globalAlpha = 1;
@@ -213,14 +224,14 @@ function startGraph() {
       if (n.type === "company") {
         const im = IMG[n.label];
         if (im && im.complete && im.naturalWidth) {
-          ctx.fillStyle = "#f4f4f2"; ctx.beginPath(); ctx.arc(x, y, r - 3, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = P.logoBg; ctx.beginPath(); ctx.arc(x, y, r - 3, 0, Math.PI * 2); ctx.fill();
           ctx.save(); ctx.beginPath(); ctx.arc(x, y, r - 4, 0, Math.PI * 2); ctx.clip();
           const q = (r - 4) * 1.3; ctx.drawImage(im, x - q / 2, y - q / 2, q, q); ctx.restore();
         }
-        ctx.lineWidth = 2; ctx.strokeStyle = "rgba(255,255,255,.6)"; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
+        ctx.lineWidth = 2; ctx.strokeStyle = P.rim; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.stroke();
       }
-      if (n.type === "model") { ctx.fillStyle = "rgba(37,40,45,.75)"; ctx.beginPath(); ctx.arc(x, y, r * .38, 0, Math.PI * 2); ctx.fill(); }
-      if (n === sel || n === hover) { ctx.lineWidth = 2; ctx.strokeStyle = "#e8e8e6"; ctx.stroke(); }
+      if (n.type === "model") { ctx.fillStyle = P.hole; ctx.beginPath(); ctx.arc(x, y, r * .38, 0, Math.PI * 2); ctx.fill(); }
+      if (n === sel || n === hover) { ctx.lineWidth = 2; ctx.strokeStyle = P.ring; ctx.stroke(); }
       if (match && match.has(n.id)) { ctx.lineWidth = 2; ctx.strokeStyle = "#e9cf6d"; ctx.beginPath(); ctx.arc(x, y, r + 4, 0, Math.PI * 2); ctx.stroke(); }
       drawn.push({ n, x, y, r, dim });
     }
@@ -238,7 +249,7 @@ function startGraph() {
         ctx.save(); ctx.translate(d.x, d.y); ctx.rotate(flip ? d.n.ang : d.n.ang + Math.PI);
         ctx.textAlign = flip ? "right" : "left";
         ctx.globalAlpha = focus && !near.has(d.n.id) ? .25 : 1;
-        ctx.fillStyle = d.n === focus ? "#ffffff" : d.n.type === "concept" ? "#cdbff5" : "#dfe3e6";
+        ctx.fillStyle = d.n === focus ? P.strong : d.n.type === "concept" ? P.concept : P.inner;
         if (d.n === focus) ctx.font = "600 11.5px -apple-system, BlinkMacSystemFont, sans-serif";
         ctx.fillText(d.n.label, flip ? -d.r - 4 : d.r + 4, 0);
         ctx.font = "10.5px -apple-system, BlinkMacSystemFont, sans-serif";
@@ -261,8 +272,8 @@ function startGraph() {
       boxes.push([bx, by, w]);
       ctx.globalAlpha = 1;
       ctx.textAlign = "left";
-      ctx.lineWidth = 3; ctx.strokeStyle = "rgba(37,40,45,.85)"; ctx.strokeText(d.n.label, bx, d.y);
-      ctx.fillStyle = big ? "#ffffff" : "#e8e8e6"; ctx.fillText(d.n.label, bx, d.y);
+      ctx.lineWidth = 3; ctx.strokeStyle = P.halo; ctx.strokeText(d.n.label, bx, d.y);
+      ctx.fillStyle = big ? P.strong : P.text; ctx.fillText(d.n.label, bx, d.y);
     }
     ctx.globalAlpha = 1;
   }
