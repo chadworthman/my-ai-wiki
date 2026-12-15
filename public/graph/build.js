@@ -23,7 +23,7 @@ function buildGraph(D) {
     else add("c:" + c.slug, "concept", c.title, { sum: c.summary, href: "/c/" + c.slug });
   }
   for (const p of P) add("p:" + p.slug, "product", p.name.split(" (")[0], { sum: p.what, href: "/p/" + p.slug, maker: p.maker, icon: p.icon });
-  for (const m of M) add("m:" + m.name, "model", m.name, { sum: m.bestFor + ". " + (m.strengths || ""), href: "/models", maker: m.maker, icon: m.icon });
+  for (const m of M) add("m:" + m.name, "model", m.name, { sum: m.bestFor + ". " + (m.strengths || ""), href: "/models#" + m.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), maker: m.maker, icon: m.icon });
   // companies: hubs only when they own 2+ things here
   const own = {}; for (const n of nodes) if (n.maker) (own[co(n.maker)] = own[co(n.maker)] || []).push(n);
   for (const [k, list] of Object.entries(own)) { for (const n of list) n.co = list.length >= 2 ? k : "Others"; } for (const n of nodes) if ((n.type === "product" || n.type === "model") && !n.co) n.co = "Others";

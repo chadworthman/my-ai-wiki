@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { live, SHELF, SubNav, SUB_MAP } from "./ui";
+import { live, SHELF, SubNav, SUB_MAP, modelAnchor } from "./ui";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
 export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; co: number; open: number; models: TreeModel[] };
@@ -175,7 +175,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                       <ul>
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
-                            <a href="/models">{m.name}</a>
+                            <a href={"/models#" + modelAnchor(m.name)}>{m.name}</a>
                             <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}{m.price !== "" ? " · " + m.price : ""}</span>
                           </li>
                         ))}

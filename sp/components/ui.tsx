@@ -152,6 +152,17 @@ export function NewBadge({ on }: { on: number }) {
   return on ? <span class="newb" title="changed in the last 7 days">new</span> : <span></span>;
 }
 
+// Anchor for a model's row on /models ("Kimi K3.1 Pro" -> "kimi-k3-1-pro"); public/graph/build.js makes the same one.
+export function modelAnchor(name: string): string {
+  const ok = "abcdefghijklmnopqrstuvwxyz0123456789";
+  let out = "";
+  for (const ch of name.toLowerCase().split("")) {
+    if (ok.indexOf(ch) >= 0) out = out + ch;
+    else if (out !== "" && out.slice(-1) !== "-") out = out + "-";
+  }
+  return out.slice(-1) === "-" ? out.slice(0, -1) : out;
+}
+
 // Second-level views inside a tab (products · cheat sheets, terms · concepts, news · timeline).
 export function SubNav({ items, on }: { items: { href: string; label: string }[]; on: string }) {
   return (

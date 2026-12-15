@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Linked, Shell, asOf, live, SHELF } from "../../components/ui";
+import { Linked, Shell, asOf, live, SHELF, modelAnchor } from "../../components/ui";
 import { Quadrant } from "../../components/Quadrant";
 import { NewBadge } from "../../components/ui";
 import type { Ref } from "../../components/ui";
@@ -58,7 +58,7 @@ export default async function Models({ search: params }: PageProps<typeof search
             </thead>
             <tbody>
               {rows.map((m) => (
-                <tr>
+                <tr id={modelAnchor(m.name)}>
                   <td data-k="model">
                     {m.url ? <a class="mname" href={m.url} rel="noopener" target="_blank">{m.name}</a> : <span class="mname">{m.name}</span>}
                     {m.frontier === 1 && <span class="frontb" title="one of the most capable models available right now">frontier</span>}
