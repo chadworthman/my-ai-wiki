@@ -31,6 +31,7 @@ export default async function Glossary({ search: params }: PageProps<typeof sear
   const raw = await db.terms.list({ orderBy: { term: "asc" }, limit: 2000 });
   const refs: Ref[] = [];
   for (const t of raw) refs.push({ term: t.term, slug: t.slug });
+  const buzz = raw.filter((t) => t.buzz > 0).sort((a, b) => a.buzz - b.buzz).slice(0, 15);
   const all: GTerm[] = raw.map((t) => ({ slug: t.slug, term: t.term, category: t.category, short: t.short, fresh: t.fresh }));
 
   const ql = q.toLowerCase();
@@ -48,6 +49,16 @@ export default async function Glossary({ search: params }: PageProps<typeof sear
     <Shell tab="glossary" q={q}>
       <main>
         <SubNav items={SUB_GLOSSARY} on="terms" />
+        {buzz.length > 0 && q === "" && !isVs && (
+          <section class="buzz" aria-label="Buzzwords">
+            <h2>buzzwords <span>most used in AI coverage over the last two months</span></h2>
+            <ol>
+              {buzz.map((t) => (
+                <li><a href={"/t/" + t.slug} title={t.short}><b>{t.buzz}</b>{t.term}</a></li>
+              ))}
+            </ol>
+          </section>
+        )}
         <div class="bar">
           <div class="chips" role="group" aria-label="Category">
             <a href={href(false, "", q)} class={cat === "" && !isVs ? "chip on" : "chip"}>all <b class="dim">{all.length}</b></a>
