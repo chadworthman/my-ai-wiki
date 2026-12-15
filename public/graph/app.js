@@ -3,7 +3,7 @@
 function startGraph() {
   // follow the site's light/dark theme (the page that frames this one sets data-theme="light")
   const THEMES = {
-    dark: { text: "#e8e8e6", strong: "#ffffff", inner: "#dfe3e6", concept: "#cdbff5", halo: "rgba(37,40,45,.85)", hole: "rgba(37,40,45,.75)", rim: "rgba(255,255,255,.6)", logoBg: "#f4f4f2", ring: "#e8e8e6" },
+    dark: { text: "#e8e8e6", strong: "#ffffff", inner: "#dfe3e6", concept: "#cdbff5", halo: "rgba(31,41,37,.85)", hole: "rgba(31,41,37,.75)", rim: "rgba(255,255,255,.6)", logoBg: "#f4f4f2", ring: "#e8e8e6" },
     light: { text: "#1f2328", strong: "#000000", inner: "#2b3036", concept: "#5e3596", halo: "rgba(255,255,255,.92)", hole: "rgba(255,255,255,.85)", rim: "rgba(0,0,0,.3)", logoBg: "#ffffff", ring: "#1f2328" },
   };
   let P = THEMES.dark, LIGHT = false;
@@ -358,7 +358,7 @@ function startGraph() {
   // filters + search
   const fl = document.getElementById("filters");
   const merged = nodes.filter(n => n.article).length;
-  fl.innerHTML = TYPES.map(t => `<button class="on" data-k="${t.k}" aria-pressed="true"${t.k === "concept" && merged ? ` title="${merged} more concept articles are part of their glossary term's dot"` : ""}><i style="background:${t.k === "term" || t.k === "concept" ? t.color : "#c9ccd1"};border-radius:${t.k === "product" ? "2px" : "50%"}${t.k === "model" ? ";box-shadow:inset 0 0 0 3px #c9ccd1;background:#25282d" : ""}"></i>${t.label} ${nodes.filter(n => n.type === t.k).length}</button>`).join("");
+  fl.innerHTML = TYPES.map(t => `<button class="on" data-k="${t.k}" aria-pressed="true"${t.k === "concept" && merged ? ` title="${merged} more concept articles are part of their glossary term's dot"` : ""}><i style="background:${t.k === "term" || t.k === "concept" ? t.color : "#c9ccd1"};border-radius:${t.k === "product" ? "2px" : "50%"}${t.k === "model" ? ";box-shadow:inset 0 0 0 3px #c9ccd1;background:#1f2925" : ""}"></i>${t.label} ${nodes.filter(n => n.type === t.k).length}</button>`).join("");
   fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; if (on.has(k)) on.delete(k); else on.add(k); b.classList.toggle("on"); b.setAttribute("aria-pressed", on.has(k)); alpha = .5; if (sel && !on.has(sel.type)) select(null); });
   document.getElementById("names").innerHTML = nodes.map(n => `<option value="${esc(n.label)}">`).join("");
   const q = document.getElementById("q");

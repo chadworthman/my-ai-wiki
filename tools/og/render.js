@@ -1,4 +1,4 @@
-// Renders og.html (with a fresh quadrant.png from shot-quadrant.js) to public/og.png.
+// Renders og.html (the bookshelf logo from public/img/shelf.webp) to public/og.png.
 const { chromium } = require('playwright');
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1200, height: 630 } });

@@ -1,13 +1,13 @@
 :root {
   /* "graphite" dark theme */
-  --bg: #25282d;
-  --panel: #2e3238;
-  --line: #454b54;
-  --text: #e8e8e6;
-  --dim: #a2a7ae;
-  --acc: #f2a65a;
+  --bg: #1f2925;
+  --panel: #27342e;
+  --line: #3e5148;
+  --text: #ebe7da;
+  --dim: #a8b3a7;
+  --acc: #d9aa5c;
   --blue: #58c4c6;
-  --green: #8fd694;
+  --green: #c5e27c;
   --red: #f07a6a;
   --purple: #b9a3f0;
   --yellow: #e9cf6d;
@@ -17,8 +17,8 @@
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f4f5f7; --panel: #ffffff; --line: #d3d8e0; --text: #1f2630; --dim: #5a6576;
-  --acc: #c96a00; --blue: #2f7fd0; --green: #2e9a45; --red: #c93c3c; --purple: #8e4fc4;
+  --bg: #f3f2ea; --panel: #fbfbf6; --line: #d3d8cc; --text: #1e2a24; --dim: #5a685f;
+  --acc: #8f6418; --blue: #2f7fd0; --green: #5d8613; --red: #c93c3c; --purple: #8e4fc4;
   --yellow: #9a7a00; --teal: #138a7e; --pink: #c2417f;
   color-scheme: light;
 }
@@ -267,7 +267,7 @@ html, body { overflow-x: clip; }
 }
 
 /* ── theme: wiki (C) ─────────────────────────── */
-/* graphite */ :root{--bg:#25282d;--panel:#2e3238;--line:#454b54;--text:#e8e8e6;--dim:#a2a7ae;--acc:#f2a65a;--blue:#58c4c6;--green:#8fd694;--red:#f07a6a;--purple:#b9a3f0;--yellow:#e9cf6d;--teal:#58c4c6;--pink:#f19bc0;--mono:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+/* graphite */ :root{--bg:#1f2925;--panel:#27342e;--line:#3e5148;--text:#ebe7da;--dim:#a8b3a7;--acc:#d9aa5c;--blue:#58c4c6;--green:#c5e27c;--red:#f07a6a;--purple:#b9a3f0;--yellow:#e9cf6d;--teal:#58c4c6;--pink:#f19bc0;--mono:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 body{font:15px/1.6 var(--mono)}
 h1,.brand,.card h2{font-family:"Iowan Old Style","Charter","Georgia",serif!important;font-weight:400!important;color:var(--text)!important}
 h1{font-size:34px!important;border-bottom:1px solid var(--line);padding-bottom:6px}
@@ -276,13 +276,13 @@ h1{font-size:34px!important;border-bottom:1px solid var(--line);padding-bottom:6
 .tabs a{border-radius:0;padding:8px 12px}.tabs a.on{background:none!important;color:var(--text)!important;border-bottom:2px solid var(--blue);font-weight:400}
 .term,.mname,.pname,.alts .term{color:var(--blue)!important;font-weight:600}
 .box{border-radius:2px!important;background:var(--panel)!important}
-.box h2{background:#30333a;color:var(--text)!important;font-weight:600;text-align:center}
+.box h2{background:color-mix(in srgb,var(--text) 7%,var(--panel));color:var(--text)!important;font-weight:600;text-align:center}
 .seg,.chip{border-radius:2px!important}.seg a.on{color:var(--blue)!important}
 .chip.on{color:var(--blue)!important}
 .xref{color:var(--blue)!important;text-decoration:none!important}.xref:hover{text-decoration:underline!important}
 .verdict,.alts h2{border-color:var(--blue)!important}.alts h2{color:var(--text)!important}
-:root[data-theme="light"]{--bg:#ffffff;--panel:#f8f9fa;--line:#c8ccd1;--text:#202122;--dim:#54595d;--acc:#202122;--blue:#3366cc;--green:#14866d;--red:#d33;--purple:#6b4ba1;--yellow:#ac6600;--teal:#0e7c86}
-:root[data-theme="light"] .box h2{background:#eaecf0}
+:root[data-theme="light"]{--bg:#f3f2ea;--panel:#fbfbf6;--line:#d3d8cc;--text:#1e2a24;--dim:#5a685f;--acc:#8f6418;--blue:#3366cc;--green:#5d8613;--red:#d33;--purple:#6b4ba1;--yellow:#ac6600;--teal:#0e7c86}
+:root[data-theme="light"] .box h2{background:#e8ebe1}
 .models td[data-k="company"]{color:var(--dim);white-space:nowrap}
 
 /* wiki articles */
@@ -988,7 +988,7 @@ body { padding: 0 !important; }
 .tile { background: color-mix(in srgb, var(--text) 4%, var(--panel)); border-color: color-mix(in srgb, var(--text) 8%, var(--panel)); font-size: 11.5px; }
 .tile:hover { background: color-mix(in srgb, var(--ly, var(--blue)) 10%, var(--panel)); border-color: var(--ly, var(--blue)); color: var(--text); }
 .tile img { box-shadow: 0 0 0 1px rgba(0,0,0,.15); }
-:root[data-theme="light"] .tile { background: #f7f8fa; border-color: #e3e7ec; }
+:root[data-theme="light"] .tile { background: #fbfbf6; border-color: #dfe3d6; }
 /* model trees: lab header row a touch stronger */
 .mthead { font-weight: 600; }
 /* header: active tab in the accent colour */
@@ -1015,7 +1015,7 @@ body { padding: 0 !important; }
 .tile:hover { box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 8px 18px -8px rgba(0,0,0,.65), 0 0 0 1px var(--ly, var(--blue)); }
 .tile:active { box-shadow: inset 0 1px 2px rgba(0,0,0,.35); }
 .tile:focus-visible { outline: 2px solid var(--ly, var(--blue)); outline-offset: 2px; }
-:root[data-theme="light"] .tile { background: linear-gradient(180deg, #fff, #f5f7fa); box-shadow: 0 1px 2px rgba(20,30,50,.08); }
+:root[data-theme="light"] .tile { background: linear-gradient(180deg, #fffefa, #f2f3ea); box-shadow: 0 1px 2px rgba(20,30,50,.08); }
 :root[data-theme="light"] .tile:hover { box-shadow: 0 8px 18px -8px rgba(20,30,50,.3), 0 0 0 1px var(--ly, var(--blue)); }
 @media (prefers-reduced-motion: no-preference) {
   .tile { transition: transform .22s cubic-bezier(.2,.7,.2,1), box-shadow .22s ease, background-color .22s ease, border-color .22s ease; }
@@ -1134,7 +1134,7 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 
 /* connections graph page: the graph fills the space under the header */
 .gpage { display: flex; flex-direction: column; }
-.graphframe { display: block; width: 100%; height: calc(100vh - 250px); min-height: 520px; border: 1px solid var(--line); border-radius: 8px; background: #25282d; }
+.graphframe { display: block; width: 100%; height: calc(100vh - 250px); min-height: 520px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 @media (max-width: 800px) { .graphframe { height: calc(100vh - 230px); min-height: 600px; } }
 
 /* 10,000 ft view: lab and open-weights filter chips (pure CSS: a checked radio fades everyone else's tiles) */
@@ -1266,13 +1266,36 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
 @media (max-width: 700px) { .diagfull { display: block; margin-top: 6px; font-size: 13px; } }
 @media print { .musttop { display: none; } }
 
-/* centered masthead: logo + wordmark on their own row above the tabs */
-.top .brand { flex: 1 0 100%; justify-content: center; gap: 12px; font-size: 34px !important; padding: 10px 0 6px; }
-.top .brand img { width: 40px; height: 40px; border-radius: 8px; }
+/* bookshelf logo (components/Shelf.tsx): own centred row above the menu; between search and theme on phones */
+.top .bk { display: block; flex: 0 0 min(640px, 100%); margin: 6px calc((100% - min(640px, 100%)) / 2) 12px; padding: 0; font-size: 16px !important; container-type: inline-size; }
+.bkframe { position: relative; overflow: hidden; aspect-ratio: 1664 / 610; border-radius: 12px; background: #1a140f;
+  border: 1px solid color-mix(in srgb, #b48a3e 35%, var(--line)); box-shadow: 0 10px 28px -12px rgba(0,0,0,.7); }
+.top .bk img { display: block; max-width: none; height: auto !important; border-radius: 0 !important; box-shadow: none; }
+.bkbg { position: absolute; inset: 0; width: 100% !important; }
+.bkspine { position: absolute; z-index: 2; display: block; overflow: hidden; transition: transform .45s ease, filter .45s ease, box-shadow .45s ease; }
+.bkspine img { position: absolute; }
+.bkspine:hover, .bkspine:focus-visible { z-index: 3; outline: none; transform: translateY(-2.2cqw) scale(1.03); filter: brightness(1.16) saturate(1.06); box-shadow: 0 1.6cqw 1.8cqw -.6cqw rgba(0,0,0,.8); }
+.bkspine.lean:hover, .bkspine.lean:focus-visible { transform: translateY(-1.2cqw); }
+/* the empty slot a pulled book leaves behind */
+.bkgap { position: absolute; z-index: 1; opacity: 0; transition: opacity .45s ease; pointer-events: none;
+  background: linear-gradient(90deg, rgba(0,0,0,.55), #120c08 18%, #0d0906 82%, rgba(0,0,0,.55)); box-shadow: inset 0 -.4cqw .6cqw rgba(0,0,0,.7); }
+.bkgap:has(+ .bkspine:hover), .bkgap:has(+ .bkspine:focus-visible) { opacity: 1; }
+/* engraved name plate: black laminate, letters cut through to white, bevelled */
+.bkplate { position: absolute; z-index: 4; left: 50%; bottom: 2.4%; transform: translateX(-50%); padding: .35cqw 3cqw .5cqw; border-radius: .5cqw; white-space: nowrap;
+  font: 400 3.1cqw/1 "Iowan Old Style", Charter, Georgia, serif !important; letter-spacing: .01em; color: #ecebe6 !important; text-decoration: none !important;
+  background: linear-gradient(180deg, #2b2b2b 0%, #141414 45%, #0d0d0d 100%);
+  box-shadow: 0 .4cqw .8cqw rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.2), inset 0 -1px 0 rgba(0,0,0,.6), inset 0 0 0 .12cqw #050505;
+  text-shadow: 0 -.12cqw 0 rgba(0,0,0,.95), 0 .1cqw 0 rgba(255,255,255,.35), 0 0 .05cqw rgba(0,0,0,.5); }
+.bkplate i { font-style: italic; color: inherit !important; }
+.bkplate::before, .bkplate::after { content: ""; position: absolute; top: 50%; width: .7cqw; height: .7cqw; margin-top: -.35cqw; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #9a9a9a, #2a2a2a 70%); box-shadow: inset 0 0 0 .05cqw #000; }
+.bkplate::before { left: 1.1cqw; } .bkplate::after { right: 1.1cqw; }
+.bkplate:hover { filter: brightness(1.12); }
+@media (prefers-reduced-motion: reduce) { .bkspine, .bkgap { transition: none; } .bkspine:hover, .bkspine:focus-visible { transform: none; box-shadow: none; } }
 @media (max-width: 700px) {
-  .top { grid-template-columns: auto 1fr auto; grid-template-areas: "sbtn brand tog" "search search search"; }
-  .top .brand { justify-self: center; font-size: 28px !important; gap: 10px; padding: 4px 0; }
-  .top .brand img { width: 34px; height: 34px; }
+  .top { grid-template-columns: auto 1fr auto; grid-template-areas: "sbtn brand tog" "search search search"; align-items: center; }
+  .top .bk { justify-self: stretch; width: auto; margin: 0 6px 8px; }
+  .bkframe { border-radius: 8px; }
+  .bkplate { font-size: 3.8cqw !important; }
 }
 
 /* back / forward: only in the installed home screen app on phones and iPads (no browser chrome there) */
@@ -1290,6 +1313,4 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
   .hnav { grid-area: hnav; }
   .hbtn { width: 38px; }
   .top { grid-template-columns: auto 1fr auto auto; grid-template-areas: "hnav brand sbtn tog" "search search search search"; }
-  .top .brand { font-size: 22px !important; gap: 8px; }
-  .top .brand img { width: 28px; height: 28px; }
 }
