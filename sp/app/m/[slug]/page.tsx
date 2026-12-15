@@ -34,7 +34,7 @@ export default async function Model({ params }: { params: { slug: string } }) {
   // a rival that is a model on the wiki links to its own page
   const models = await db.models.list({ limit: 500 });
   const rivalHref = (name: string, href: string): string => {
-    const hit = models.filter((x) => name.indexOf(x.name) >= 0)[0];
+    const hit = models.filter((x) => name.indexOf(x.name) >= 0).sort((a, b) => b.name.length - a.name.length)[0];  // "Grok 4.7", not "Grok 4"
     return hit ? "/m/" + modelAnchor(hit.name) : href;
   };
   // products that run on it, and the timeline entries that name it
