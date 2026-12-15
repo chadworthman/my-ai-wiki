@@ -39,13 +39,15 @@ export function Shelf() {
         {BOOKS.map((b) => {
           const w = b.x1 - b.x0;
           const h = BOTTOM - b.top;
-          const box = "left:" + pc(b.x0, IW) + ";top:" + pc(b.top, IH) + ";width:" + pc(w, IW) + ";height:" + pc(h, IH);
-          const inner = "width:" + pc(IW, w) + ";left:-" + pc(b.x0, w) + ";top:-" + pc(b.top, h);
+          const left = pc(b.x0, IW);
+          const top = pc(b.top, IH);
+          const width = pc(w, IW);
+          const height = pc(h, IH);
           return (
             <span key={b.name}>
-              <i class="bkgap" style={box}></i>
-              <a class={b.lean === 1 ? "bkspine lean" : "bkspine"} href={"/book?n=" + encodeURIComponent(b.name)} title={b.name} aria-label={b.name} style={box}>
-                <img src="/img/shelf.webp" srcset={srcset} sizes={sizes} alt="" style={inner} loading="lazy" />
+              <i class="bkgap" style={{ left: left, top: top, width: width, height: height }}></i>
+              <a class={b.lean === 1 ? "bkspine lean" : "bkspine"} href={"/book?n=" + encodeURIComponent(b.name)} title={b.name} aria-label={b.name} style={{ left: left, top: top, width: width, height: height }}>
+                <img src="/img/shelf.webp" srcset={srcset} sizes={sizes} alt="" style={{ width: pc(IW, w), left: "-" + pc(b.x0, w), top: "-" + pc(b.top, h) }} loading="lazy" />
               </a>
             </span>
           );
