@@ -74,8 +74,14 @@ function startGraph() {
   const cv = document.getElementById("c"), ctx = cv.getContext("2d");
   let W = 0, H = 0, dpr = 1, HOMEK = .5;
   const cam = { x: 0, y: 0, k: .5 }, camTo = { x: 0, y: 0, k: .5 };
-  function size() { dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; HOMEK = Math.max(.12, (Math.min(W, H) / 2 - (W < 600 ? 40 : 75)) / (ROUT + 150)); }
-  addEventListener("resize", size); size(); cam.k = camTo.k = HOMEK;
+  // fit on load and whenever the frame changes size, unless the visitor has already zoomed or panned
+  function size() {
+    const atHome = Math.abs(camTo.k - HOMEK) < 1e-6 && camTo.x === 0 && camTo.y === 0;
+    dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
+    HOMEK = Math.max(.12, (Math.min(W, H) / 2 - (W < 600 ? 40 : 75)) / (ROUT + 150));
+    if (atHome) cam.k = camTo.k = HOMEK;
+  }
+  new ResizeObserver(size).observe(cv); size(); cam.k = camTo.k = HOMEK;
 
   let homeSet = false, ring = new Set(), bundled = true;
   let alpha = 1, sel = null, hover = null, drag = null, pan = null, moved = false, match = null;
