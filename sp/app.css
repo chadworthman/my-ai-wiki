@@ -1275,9 +1275,9 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
   .top .brand img { width: 34px; height: 34px; }
 }
 
-/* back / forward: only in the installed home screen app (no browser chrome there) */
+/* back / forward: only in the installed home screen app on phones and iPads (no browser chrome there) */
 .hnav { display: none; }
-@media (display-mode: standalone) {
+@media (display-mode: standalone) and (hover: none) and (pointer: coarse) {
   .hnav { display: inline-flex; gap: 4px; order: 2; }
   .hbtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 36px; padding: 0; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
   .hbtn:active { color: var(--acc); border-color: var(--acc); }
@@ -1286,7 +1286,7 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
   .search { order: 4; }
   .themetog { order: 5; }
 }
-@media (display-mode: standalone) and (max-width: 700px) {
+@media (display-mode: standalone) and (hover: none) and (pointer: coarse) and (max-width: 700px) {
   .hnav { grid-area: hnav; }
   .hbtn { width: 38px; }
   .top { grid-template-columns: auto 1fr auto auto; grid-template-areas: "hnav brand sbtn tog" "search search search search"; }
