@@ -62,11 +62,11 @@ export async function loadLayers(): Promise<Layer[]> {
     })
     .sort((a, b) => b.best - a.best);
   // frontier labs (makers with a current frontier model) get filter chips; co = 1-based index, 0 = none
-  const labs: Lab[] = trees.filter((t) => current.some((m) => makerOf(m.maker) === t.maker && m.frontier === 1)).slice(0, 6).map((t) => ({ name: t.maker, icon: t.icon }));
+  const flabs: Lab[] = trees.filter((t) => current.some((m) => makerOf(m.maker) === t.maker && m.frontier === 1)).slice(0, 6).map((t) => ({ name: t.maker, icon: t.icon }));
   const coOf = (maker: string): number => {
     const head = maker.split(" (").join(";").split(";").concat([""])[0].trim();
     const who = head === "SpaceX" ? "xAI" : head;
-    for (let i = 0; i < labs.length; i++) { const l = labs[i]; if (l && who.indexOf(l.name) === 0) return i + 1; }
+    for (let i = 0; i < flabs.length; i++) { const l = flabs[i]; if (l && who.indexOf(l.name) === 0) return i + 1; }
     return 0;
   };
   for (const t of trees) t.co = coOf(t.maker);
@@ -81,7 +81,7 @@ export async function loadLayers(): Promise<Layer[]> {
 
   const layers: Layer[] = [
     {
-      key: "use", label: "use it", note: "apps and agents people use directly", trees: [], labs: labs,
+      key: "use", label: "use it", note: "apps and agents people use directly", trees: [], labs: flabs,
       cells: [
         { label: "assistants", tiles: byKind("assistant") },
         { label: "always-on agents", tiles: byKind("always-on agent") },
@@ -94,14 +94,14 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees, labs: labs,
+      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees, labs: flabs,
       cells: [
         { label: "closed / API labs", tiles: labTiles(false) },
         { label: "open-weights labs", tiles: labTiles(true) },
       ],
     },
     {
-      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [], labs: labs,
+      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [], labs: flabs,
       cells: [
         { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "", co: 0 }, { name: "Agent Skills", href: "/t/skill", icon: "", co: 0 }, { name: "Tool use", href: "/t/tool-use", icon: "", co: 0 }] },
         { label: "automation", tiles: byKind("automation") },
@@ -111,7 +111,7 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "run", label: "run it", note: "host what you build; run models yourself", trees: [], labs: labs,
+      key: "run", label: "run it", note: "host what you build; run models yourself", trees: [], labs: flabs,
       cells: [
         { label: "host & deploy", tiles: byKind("hosting") },
         { label: "local apps", tiles: byKind("local models") },
@@ -124,7 +124,8 @@ export async function loadLayers(): Promise<Layer[]> {
 }
 
 export function MapView({ layers }: { layers: Layer[] }) {
-  const labs: Lab[] = layers.length > 0 && layers[0] ? layers[0].labs : [];
+  const top = layers[0];
+  const labs: Lab[] = top ? top.labs : [];
   return (
       <main class="mapmain">
         <SubNav items={SUB_MAP} on="overview" />
