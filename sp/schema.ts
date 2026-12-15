@@ -9,6 +9,8 @@ export const terms = table(
     slug: f.text().max(120).unique(),
     category: f.text().max(40),
     short: f.text().max(400),
+    // plain-language "explain like I'm five", shown always open under the title
+    eli5: f.text().max(400).optional(),
     body: f.text().optional(),
     seeAlso: f.text().max(500).optional(),
     // What gets used instead. One "slug-or-name | when you'd pick it" per line.
@@ -28,6 +30,8 @@ export const concepts = table(
     slug: f.text().max(120).unique(),
     title: f.text().max(160),
     summary: f.text().max(400),
+    // plain-language "explain like I'm five", shown always open under the title
+    eli5: f.text().max(400).optional(),
     diagram: f.text().max(200).optional(),
     body: f.text(),
     terms: f.text().max(500).optional(),

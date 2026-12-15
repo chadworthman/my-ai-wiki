@@ -12,6 +12,13 @@ export async function GET(request: RouteRequest, { db }: RouteCtx): Promise<Rout
   for (const c of concepts) urls.push("/c/" + c.slug);
   const compares = await db.compares.list({ limit: 500 });
   for (const c of compares) urls.push("/vs/" + c.slug);
+  const models = await db.models.list({ limit: 500 });
+  for (const m of models) {
+    const ok = "abcdefghijklmnopqrstuvwxyz0123456789";
+    let a = "";
+    for (const ch of m.name.toLowerCase().split("")) { if (ok.indexOf(ch) >= 0) a = a + ch; else if (a !== "" && a.slice(-1) !== "-") a = a + "-"; }
+    urls.push("/m/" + (a.slice(-1) === "-" ? a.slice(0, -1) : a));
+  }
   const products = await db.products.list({ limit: 500 });
   for (const p of products) urls.push("/p/" + p.slug);
   let body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';

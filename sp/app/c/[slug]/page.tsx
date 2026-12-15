@@ -27,6 +27,7 @@ export default async function Concept({ params }: { params: { slug: string } }) 
       <main class="page wide">
         <p class="crumb"><a href="/concepts">concepts</a></p>
         <h1>{c.title} <NewBadge on={c.fresh} /></h1>
+        {c.eli5 && <p class="eli5"><b>explain like I'm five</b>{c.eli5}</p>}
         <p class="lede"><Linked text={c.summary} refs={refs} self="" /></p>
         {c.diagram && (
           <figure class="diagram">

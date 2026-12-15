@@ -60,7 +60,7 @@ export default async function Models({ search: params }: PageProps<typeof search
               {rows.map((m) => (
                 <tr id={modelAnchor(m.name)}>
                   <td data-k="model">
-                    {m.url ? <a class="mname" href={m.url} rel="noopener" target="_blank">{m.name}</a> : <span class="mname">{m.name}</span>}
+                    <a class="mname" href={"/m/" + modelAnchor(m.name)}>{m.name}</a>
                     {m.frontier === 1 && <span class="frontb" title="one of the most capable models available right now">frontier</span>}
                     <NewBadge on={m.fresh} />
                     <span class="maker">{m.released}</span>

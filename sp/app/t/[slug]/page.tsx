@@ -40,6 +40,7 @@ export default async function Term({ params }: { params: { slug: string } }) {
       <main class="page">
         <p class="crumb"><a href="/glossary">glossary</a> / <a href={"/glossary?cat=" + t.category}>{t.category}</a></p>
         <h1>{t.term} <NewBadge on={t.fresh} /></h1>
+        {t.eli5 && <p class="eli5"><b>explain like I'm five</b>{t.eli5}</p>}
         <div class="cols">
         <div>
         <p class="lede"><Linked text={t.short} refs={refs} self={t.slug} /></p>

@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { Shell, short } from "../../components/ui";
+import { Shell, short, modelAnchor } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · sitemap" };
 
@@ -11,6 +11,7 @@ export default async function Sitemap() {
   const concepts = await db.concepts.list({ orderBy: { sort: "asc" }, limit: 500 });
   const compares = await db.compares.list({ limit: 500 });
   const products = await db.products.list({ orderBy: { name: "asc" }, limit: 500 });
+  const models = (await db.models.list({ orderBy: { name: "asc" }, limit: 500 })).filter((m) => m.status !== "legacy");
   const surfaces = await db.surfaces.list({ limit: 500 });
   const features = await db.features.list({ limit: 2000 });
   const ess = await db.essentials.list({ limit: 500 });
@@ -24,7 +25,7 @@ export default async function Sitemap() {
     <Shell tab="" q="">
       <main class="smap">
         <h1>Sitemap</h1>
-        <p class="smsub">Every page on the wiki: {terms.length} terms, {concepts.length} concepts, {compares.length} comparisons, {products.length} products.</p>
+        <p class="smsub">Every page on the wiki: {terms.length} terms, {concepts.length} concepts, {compares.length} comparisons, {models.length} models, {products.length} products.</p>
         <section class="box smtop">
           <div>
             <h2><a href="/">10,000 ft view</a></h2>
@@ -88,6 +89,10 @@ export default async function Sitemap() {
         <section class="box smlist">
           <h2>comparisons <span>{compares.length}</span></h2>
           <ul class="smflow">{compares.map((c) => (<li><a href={"/vs/" + c.slug}>{c.a} vs {c.b}</a></li>))}</ul>
+        </section>
+        <section class="box smlist">
+          <h2>models <span>{models.length}</span></h2>
+          <ul class="smflow">{models.map((m) => (<li><a href={"/m/" + modelAnchor(m.name)}>{m.name}</a></li>))}</ul>
         </section>
         <section class="box smlist">
           <h2>products <span>{products.length}</span></h2>

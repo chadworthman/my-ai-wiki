@@ -175,7 +175,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                       <ul>
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
-                            <a href={"/models#" + modelAnchor(m.name)}>{m.name}</a>
+                            <a href={"/m/" + modelAnchor(m.name)}>{m.name}</a>
                             <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}{m.price !== "" ? " · " + m.price : ""}</span>
                           </li>
                         ))}
