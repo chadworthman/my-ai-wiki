@@ -1258,3 +1258,17 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
   table.models td:nth-child(7), table.models td:nth-child(8) { width: 27%; }
   table.models td:nth-child(9) { width: 13%; min-width: 140px; }
 }
+
+/* judgement calls from the review */
+.page p.starthere, p.starthere { margin: -4px 0 12px; font-size: 14px; color: var(--dim); max-width: none; }
+.starthere a { font-weight: 600; }
+.musttop { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 14px; font-size: 13px; }
+.musttop > b { color: var(--text); margin-right: 4px; }
+.musttopi, .musttopall { font: inherit; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--text); cursor: pointer; }
+.musttopi:hover, .musttopall:hover { border-color: var(--acc); }
+.musttopi .mustk { margin: 0; }
+.musttopall { color: var(--acc); border-color: color-mix(in srgb, var(--acc) 50%, var(--line)); }
+.news .score { cursor: help; }
+.diagfull { display: none; }
+@media (max-width: 700px) { .diagfull { display: block; margin-top: 6px; font-size: 13px; } }
+@media print { .musttop { display: none; } }

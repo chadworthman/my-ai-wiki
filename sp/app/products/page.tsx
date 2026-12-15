@@ -6,20 +6,21 @@ import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · products" };
 
+// same order as the 10,000 ft view: use it, then build with it, then run it
 const KINDS = [
-  { key: "always-on agent", label: "always-on agents" },
   { key: "assistant", label: "assistants" },
+  { key: "always-on agent", label: "always-on agents" },
   { key: "coding agent", label: "coding agents" },
   { key: "app builder", label: "app builders" },
-  { key: "automation", label: "automation" },
-  { key: "agent framework", label: "agent frameworks" },
-  { key: "local models", label: "local models" },
-  { key: "model gateway", label: "model gateways" },
   { key: "research", label: "research & search" },
   { key: "audio & voice", label: "audio & voice" },
   { key: "image", label: "image" },
   { key: "video", label: "video" },
+  { key: "automation", label: "automation" },
+  { key: "agent framework", label: "agent frameworks" },
+  { key: "model gateway", label: "model gateways" },
   { key: "hosting", label: "hosting & deploy" },
+  { key: "local models", label: "local models" },
   { key: "search", label: "" },
 ];
 

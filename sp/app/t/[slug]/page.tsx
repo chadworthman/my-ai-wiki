@@ -47,12 +47,14 @@ export default async function Term({ params }: { params: { slug: string } }) {
         {!t.diagram && conceptDiagram && (
           <figure class="diagram">
             <a href={"/c/" + conceptDiagram.slug}><img src={conceptDiagram.diagram || ""} alt={conceptDiagram.title + " diagram"} width="940" height="300" /></a>
+            <figcaption class="diagfull"><a href={conceptDiagram.diagram || ""}>open the diagram full size</a></figcaption>
             <figcaption>from: <a href={"/c/" + conceptDiagram.slug}>{conceptDiagram.title}</a></figcaption>
           </figure>
         )}
         {t.diagram && (
           <figure class="diagram">
             <a href={t.diagram}><img src={t.diagram} alt={t.term + " diagram"} width="940" height="300" /></a>
+            <figcaption class="diagfull"><a href={t.diagram}>open the diagram full size</a></figcaption>
           </figure>
         )}
         {t.body && <Article body={t.body} refs={refs} self={t.slug} />}

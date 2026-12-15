@@ -64,7 +64,7 @@ export default async function News() {
                   <li>
                     {s.image && <img class="sthumb" src={s.image} alt="" loading="lazy" width="480" height="252" />}
                     <a class="headline" href={s.url} rel="noopener" target="_blank">{s.title}</a>
-                    <span class="meta"><span class="score">{s.score}</span> {s.icon && <img class="ico sm" src={s.icon} alt="" width="14" height="14" />}{s.source} · {s.storyDate}</span>
+                    <span class="meta"><span class="score" title={"importance " + String(s.score) + " of 10, set when the story was added"}>{s.score}</span> {s.icon && <img class="ico sm" src={s.icon} alt="" width="14" height="14" />}{s.source} · {s.storyDate}</span>
                     <span class="sum"><Linked text={s.summary} refs={refs} self="" /></span>
                   </li>
                 ))}

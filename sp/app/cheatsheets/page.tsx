@@ -61,6 +61,15 @@ export default async function Agents({ search: params }: PageProps<typeof search
           ))}
         </nav>
         {ess.length > 0 && !inline && (
+          <div class="musttop">
+            <b>must check out</b>
+            {ess.slice(0, 5).map((e) => (
+              <button type="button" class="musttopi" popovertarget="mustpop"><span class={"mustk mk-" + e.kind}>{e.kind}</span>{e.name}</button>
+            ))}
+            <button type="button" class="musttopall" popovertarget="mustpop">all {ess.length} with commands →</button>
+          </div>
+        )}
+        {ess.length > 0 && !inline && (
           <div id="mustpop" class="qpop mustpop" popover="auto">
             <button type="button" class="qpopx" popovertarget="mustpop" popovertargetaction="hide" aria-label="Close">×</button>
             <h3>{short(v)}: must check out</h3>

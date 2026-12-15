@@ -32,6 +32,7 @@ export default async function Concept({ params }: { params: { slug: string } }) 
         {c.diagram && (
           <figure class="diagram">
             <a href={c.diagram}><img src={c.diagram} alt={c.title} width="940" height="330" /></a>
+            <figcaption class="diagfull"><a href={c.diagram}>open the diagram full size</a></figcaption>
           </figure>
         )}
         <div class="cols">

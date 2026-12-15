@@ -1,5 +1,6 @@
 import { db } from "spacepress/server";
 import { live, SHELF, SubNav, SUB_MAP, modelAnchor } from "./ui";
+import { MapFilterUrl } from "./MapFilterUrl";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
 export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; co: number; open: number; models: TreeModel[] };
@@ -144,6 +145,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
         <SubNav items={SUB_MAP} on="overview" />
         <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint maphint">Top to bottom: what you use → who makes the models → what you build with → how you run them. Every tile links to its page; updated daily.</p>
+        <p class="starthere">New to all this? Start here: <a href="/t/agent">Agent</a> → <a href="/c/how-llms-generate-text">How an LLM generates text</a> → <a href="/cheatsheets?v=Anthropic">the Anthropic cheat sheet</a></p>
         {labs.length > 0 && (
           <form class="mapf" aria-label="Show one company, or open weights">
             <span class="dim">companies:</span>
@@ -160,6 +162,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
             <label for="mf-ow" class="mfow" title="open-weights models, and the apps and engines that run them">open weights</label>
           </form>
         )}
+        {labs.length > 0 && <MapFilterUrl />}
         <div class="map">
           {layers.map((L) => (
             <section class={"layer ly-" + L.key}>
