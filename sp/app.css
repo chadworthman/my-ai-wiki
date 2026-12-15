@@ -1164,6 +1164,8 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .mapmain:has(#mf-6:checked) .map :is(.tile, .mtree):not(.co-6) { opacity: .13; }
 .mapmain:has(#mf-7:checked) .map :is(.tile, .mtree):not(.co-7) { opacity: .13; }
 .mapmain:has(#mf-8:checked) .map :is(.tile, .mtree):not(.co-8) { opacity: .13; }
+.mapmain:has(#mf-9:checked) .map :is(.tile, .mtree):not(.co-9) { opacity: .13; }
+.mapmain:has(#mf-10:checked) .map :is(.tile, .mtree):not(.co-10) { opacity: .13; }
 @media (prefers-reduced-motion: reduce) { .map .tile, .map .mtree { transition: none; } }
 .mapf .mfsep { width: 1px; height: 18px; background: var(--line); margin: 0 4px; }
 .mapf input:checked + label.mfow { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }

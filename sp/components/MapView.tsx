@@ -61,16 +61,23 @@ export async function loadLayers(): Promise<Layer[]> {
       return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, co: 0, open: models.some((m) => m.kind === "open") ? 1 : 0, models: models };
     })
     .sort((a, b) => b.best - a.best);
-  // labs with a filter chip: model makers with 2+ products on the map, most first (max 8); co = 1-based index, 0 = none
+  // companies with a filter chip: 2+ products on the map, most first (max 10); co = 1-based index, 0 = none
+  const ALIAS: Record<string, string> = { GitHub: "Microsoft", "Microsoft AI": "Microsoft", "Mistral AI": "Mistral", SpaceX: "xAI", "Google DeepMind": "Google", "Moonshot AI": "Moonshot" };
   const headOf = (maker: string): string => {
     const head = maker.split(" (").join(";").split(";").concat([""])[0].trim();
-    return head === "SpaceX" ? "xAI" : head;
+    return ALIAS[head] || head;
   };
-  const owns = (maker: string, lab: string): boolean => headOf(maker).indexOf(lab) === 0;
-  const count = (lab: string): number => products.filter((p) => owns(p.maker, lab)).length;
-  const flabs: Lab[] = trees.filter((t) => count(t.maker) >= 2).sort((a, b) => count(b.maker) - count(a.maker)).slice(0, 8).map((t) => ({ name: t.maker, icon: t.icon }));
+  const owners: string[] = [];
+  for (const p of products) { const h = headOf(p.maker); if (owners.indexOf(h) < 0) owners.push(h); }
+  const count = (who: string): number => products.filter((p) => headOf(p.maker) === who).length;
+  const flabs: Lab[] = owners.filter((o) => count(o) >= 2).sort((a, b) => count(b) - count(a)).slice(0, 10).map((o) => {
+    const tr = trees.filter((t) => headOf(t.maker) === o).concat([])[0];
+    const pr = products.filter((p) => headOf(p.maker) === o && p.icon)[0];
+    return { name: o, icon: tr && tr.icon !== "" ? tr.icon : pr ? pr.icon || "" : "" };
+  });
   const coOf = (maker: string): number => {
-    for (let i = 0; i < flabs.length; i++) { const l = flabs[i]; if (l && owns(maker, l.name)) return i + 1; }
+    const h = headOf(maker);
+    for (let i = 0; i < flabs.length; i++) { const l = flabs[i]; if (l && l.name === h) return i + 1; }
     return 0;
   };
   for (const t of trees) t.co = coOf(t.maker);
@@ -137,8 +144,8 @@ export function MapView({ layers }: { layers: Layer[] }) {
         <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint maphint">Top to bottom: what you use → who makes the models → what you build with → how you run them. Every tile links to its page; updated daily.</p>
         {labs.length > 0 && (
-          <form class="mapf" aria-label="Show one lab, or open weights">
-            <span class="dim">labs:</span>
+          <form class="mapf" aria-label="Show one company, or open weights">
+            <span class="dim">companies:</span>
             <input type="radio" name="mf" id="mf-0" checked />
             <label for="mf-0">all</label>
             {labs.map((l, i) => (
