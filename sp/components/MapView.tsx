@@ -143,10 +143,10 @@ function isHalf(t: Tree): boolean {
 }
 function treeUnits(trees: Tree[]): Tree[][] {
   const units: Tree[][] = [];
-  let open: Tree[] | null = null;
+  let openAt = -1;
   for (const t of trees) {
     if (!isHalf(t)) { units.push([t]); continue; }
-    if (open) { open.push(t); open = null; } else { open = [t]; units.push(open); }
+    if (openAt >= 0) { units[openAt].push(t); openAt = -1; } else { openAt = units.length; units.push([t]); }
   }
   return units;
 }
