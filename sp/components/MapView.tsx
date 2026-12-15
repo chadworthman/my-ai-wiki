@@ -144,8 +144,6 @@ export function MapView({ layers }: { layers: Layer[] }) {
       <main class="mapmain">
         <SubNav items={SUB_MAP} on="overview" />
         <h1 class="maph">The 10,000 foot view</h1>
-        <p class="hint maphint">Top to bottom: what you use → who makes the models → what you build with → how you run them. Every tile links to its page; updated daily.</p>
-        <p class="starthere">New to all this? Start here: <a href="/t/agent">Agent</a> → <a href="/c/how-llms-generate-text">How an LLM generates text</a> → <a href="/cheatsheets?v=Anthropic">the Anthropic cheat sheet</a></p>
         {labs.length > 0 && (
           <form class="mapf" aria-label="Show one company, or open weights">
             <span class="dim">companies:</span>
