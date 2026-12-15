@@ -135,7 +135,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
       <main class="mapmain">
         <SubNav items={SUB_MAP} on="overview" />
         <h1 class="maph">The 10,000 foot view</h1>
-        <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily.</p>
+        <p class="hint maphint">Top to bottom: what you use → who makes the models → what you build with → how you run them. Every tile links to its page; updated daily.</p>
         {labs.length > 0 && (
           <form class="mapf" aria-label="Show one lab, or open weights">
             <span class="dim">labs:</span>
