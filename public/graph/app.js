@@ -74,7 +74,7 @@ function startGraph() {
   const cv = document.getElementById("c"), ctx = cv.getContext("2d");
   let W = 0, H = 0, dpr = 1, HOMEK = .5;
   const cam = { x: 0, y: 0, k: .5 }, camTo = { x: 0, y: 0, k: .5 };
-  function size() { dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; HOMEK = Math.min(W, H) / 2 / (ROUT + 215); }
+  function size() { dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr; HOMEK = Math.max(.12, (Math.min(W, H) / 2 - (W < 600 ? 40 : 75)) / (ROUT + 150)); }
   addEventListener("resize", size); size(); cam.k = camTo.k = HOMEK;
 
   let homeSet = false, ring = new Set(), bundled = true;
@@ -274,8 +274,18 @@ function startGraph() {
   // interaction
   const pick = (sx, sy) => { const [wx, wy] = toWorld(sx, sy); let best = null, bd = 1e9; for (const n of nodes) { if (!on.has(n.type)) continue; if (sel && n !== sel && !ring.has(n.id)) continue; const d = Math.hypot(n.x - wx, n.y - wy); const hit = (n.r + 6) / Math.min(1.6, Math.max(.7, cam.k)) * 1.2; if (d < hit + 4 / cam.k && d < bd) { bd = d; best = n; } } return best; };
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); moved = false; const n = pick(x, y); cv.setPointerCapture(e.pointerId); if (n && !sel) { drag = n; drag.sx = x; drag.sy = y; } else if (n) { drag = null; } else pan = { x, y, cx: camTo.x, cy: camTo.y }; cv.classList.add("drag"); });
+  const zoomAt = (x, y, k) => { k = Math.min(4, Math.max(.1, k)); const [wx, wy] = toWorld(x, y); camTo.k = cam.k = k; camTo.x = cam.x = wx - (x - W / 2) / k; camTo.y = cam.y = wy - (y - H / 2) / k; };
+  document.getElementById("zin").addEventListener("click", () => zoomAt(W / 2, H / 2, camTo.k * 1.4));
+  document.getElementById("zout").addEventListener("click", () => zoomAt(W / 2, H / 2, camTo.k / 1.4));
+  // two-finger pinch on touch screens
+  const touches = new Map(); let pinch = null;
+  cv.addEventListener("pointerdown", e => { if (e.pointerType !== "touch") return; touches.set(e.pointerId, pos(e)); if (touches.size === 2) { const [a, b] = [...touches.values()]; pinch = { d: Math.hypot(a[0] - b[0], a[1] - b[1]), k: cam.k }; pan = null; drag = null; moved = true; } });
+  cv.addEventListener("pointermove", e => { if (!touches.has(e.pointerId)) return; touches.set(e.pointerId, pos(e)); if (pinch && touches.size === 2) { const [a, b] = [...touches.values()]; zoomAt((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, pinch.k * Math.hypot(a[0] - b[0], a[1] - b[1]) / pinch.d); } });
+  const lift = e => { touches.delete(e.pointerId); if (touches.size < 2) pinch = null; };
+  cv.addEventListener("pointerup", lift); cv.addEventListener("pointercancel", lift);
+  cv.addEventListener("pointerdown", e => { if (pinch) return; const [x, y] = pos(e); moved = false; const n = pick(x, y); cv.setPointerCapture(e.pointerId); if (n && !sel) { drag = n; drag.sx = x; drag.sy = y; } else if (n) { drag = null; } else pan = { x, y, cx: camTo.x, cy: camTo.y }; cv.classList.add("drag"); });
   cv.addEventListener("pointermove", e => {
+    if (pinch) return;
     const [x, y] = pos(e);
     if (drag) { if (!moved && Math.hypot(x - drag.sx, y - drag.sy) < 5) return; const [wx, wy] = toWorld(x, y); drag.x = wx; drag.y = wy; moved = true; alpha = Math.max(alpha, .15); return; }
     if (pan) { if (!moved && Math.hypot(x - pan.x, y - pan.y) < 5) return; camTo.x = cam.x = pan.cx - (x - pan.x) / cam.k; camTo.y = cam.y = pan.cy - (y - pan.y) / cam.k; moved = true; return; }
