@@ -137,6 +137,34 @@ export async function loadLayers(): Promise<Layer[]> {
   return layers;
 }
 
+// Model trees: a lab with one or two short model names is "half" height; halves are paired one over one.
+function isHalf(t: Tree): boolean {
+  return t.models.length <= 2 && t.models.every((m) => m.name.length <= 20);
+}
+function treeUnits(trees: Tree[]): Tree[][] {
+  const units: Tree[][] = [];
+  let open: Tree[] | null = null;
+  for (const t of trees) {
+    if (!isHalf(t)) { units.push([t]); continue; }
+    if (open) { open.push(t); open = null; } else { open = [t]; units.push(open); }
+  }
+  return units;
+}
+// For each width band (m = columns that fit), the column count from m/2..m that leaves the fewest empty slots (ties: more columns).
+function colClasses(n: number): string {
+  const out: string[] = [];
+  for (let m = 2; m <= 12; m++) {
+    let best = m;
+    let bestEmpty = n;
+    for (let c = m; c >= Math.max(1, Math.ceil(m / 2)); c--) {
+      const empty = Math.ceil(n / c) * c - n;
+      if (empty < bestEmpty) { best = c; bestEmpty = empty; }
+    }
+    out.push("w" + String(m) + "-c" + String(best));
+  }
+  return out.join(" ");
+}
+
 export function MapView({ layers }: { layers: Layer[] }) {
   const top = layers[0];
   const labs: Lab[] = top ? top.labs : [];
@@ -169,20 +197,26 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <span class="lynote">{L.note}</span>
               </header>
               {L.trees.length > 0 && (
-                <div class="mtrees">
-                  {L.trees.map((t) => (
-                    <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "") + (t.models.length <= 2 && t.models.every((m) => m.name.length <= 20) ? " half" : "")}>
-                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
-                      <ul>
-                        {t.models.map((m) => (
-                          <li class={"mk-" + m.kind}>
-                            <a href={"/m/" + modelAnchor(m.name)}>{m.name}</a>
-                            <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}{m.price !== "" ? " · " + m.price : ""}</span>
-                          </li>
-                        ))}
-                      </ul>
+                <div class="mtwrap">
+                <div class={"mtrees " + colClasses(treeUnits(L.trees).length)}>
+                  {treeUnits(L.trees).map((u) => (
+                    <div class={u.length > 1 ? "mtunit mpair" : "mtunit"}>
+                      {u.map((t) => (
+                        <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "") + (isHalf(t) ? " half" : "")}>
+                          <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
+                          <ul>
+                            {t.models.map((m) => (
+                              <li class={"mk-" + m.kind}>
+                                <a href={"/m/" + modelAnchor(m.name)}>{m.name}</a>
+                                <span class="mtmeta">{m.released}{m.kind === "open" ? " · open" : ""}{m.frontier === 1 ? " · frontier" : ""}{m.price !== "" ? " · " + m.price : ""}</span>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
                     </div>
                   ))}
+                </div>
                 </div>
               )}
               {L.trees.length === 0 && (

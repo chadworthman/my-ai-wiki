@@ -819,10 +819,24 @@ body { padding: 0 !important; }
 @media print { .csasof { display: none; } }
 
 /* map: model trees per company */
-.mtrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); grid-auto-flow: row dense; gap: 1px; background: var(--line); }
-/* a lab with one or two short model names takes half the height, so two stack in one column and fill the gaps */
-.mtrees > .mtree { grid-row: span 2; } .mtrees > .mtree.half { grid-row: span 1; }
+.mtrees { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 1px; background: var(--line); }
 .mtree { background: var(--panel); padding: 10px 12px 12px; }
+/* model trees: short labs paired one over one (MapView treeUnits); the column count for each width band is chosen
+   server-side (colClasses) so the last row has no empty slots. Band m = how many 180px columns fit. */
+.mtwrap { container: mt / inline-size; }
+.mtunit { display: grid; background: var(--panel); }
+.mpair { grid-template-rows: auto 1fr; gap: 1px; background: var(--line); }
+@container mt (max-width: 539.98px) { .mtrees.w2-c1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .mtrees.w2-c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container mt (min-width: 540px) and (max-width: 719.98px) { .mtrees.w3-c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mtrees.w3-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container mt (min-width: 720px) and (max-width: 899.98px) { .mtrees.w4-c2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .mtrees.w4-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mtrees.w4-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@container mt (min-width: 900px) and (max-width: 1079.98px) { .mtrees.w5-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mtrees.w5-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mtrees.w5-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@container mt (min-width: 1080px) and (max-width: 1259.98px) { .mtrees.w6-c3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .mtrees.w6-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mtrees.w6-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtrees.w6-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
+@container mt (min-width: 1260px) and (max-width: 1439.98px) { .mtrees.w7-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mtrees.w7-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtrees.w7-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w7-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@container mt (min-width: 1440px) and (max-width: 1619.98px) { .mtrees.w8-c4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } .mtrees.w8-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtrees.w8-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w8-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mtrees.w8-c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } }
+@container mt (min-width: 1620px) and (max-width: 1799.98px) { .mtrees.w9-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtrees.w9-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w9-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mtrees.w9-c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .mtrees.w9-c9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } }
+@container mt (min-width: 1800px) and (max-width: 1979.98px) { .mtrees.w10-c5 { grid-template-columns: repeat(5, minmax(0, 1fr)); } .mtrees.w10-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w10-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mtrees.w10-c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .mtrees.w10-c9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } .mtrees.w10-c10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } }
+@container mt (min-width: 1980px) and (max-width: 2159.98px) { .mtrees.w11-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w11-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mtrees.w11-c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .mtrees.w11-c9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } .mtrees.w11-c10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .mtrees.w11-c11 { grid-template-columns: repeat(11, minmax(0, 1fr)); } }
+@container mt (min-width: 2160px) { .mtrees.w12-c6 { grid-template-columns: repeat(6, minmax(0, 1fr)); } .mtrees.w12-c7 { grid-template-columns: repeat(7, minmax(0, 1fr)); } .mtrees.w12-c8 { grid-template-columns: repeat(8, minmax(0, 1fr)); } .mtrees.w12-c9 { grid-template-columns: repeat(9, minmax(0, 1fr)); } .mtrees.w12-c10 { grid-template-columns: repeat(10, minmax(0, 1fr)); } .mtrees.w12-c11 { grid-template-columns: repeat(11, minmax(0, 1fr)); } .mtrees.w12-c12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } }
 .mthead { display: flex; align-items: center; gap: 8px; font-weight: 700; color: var(--text); font-size: 14px; margin-bottom: 4px; }
 .mthead:hover { color: var(--blue); text-decoration: none; }
 .mthead img { width: 22px; height: 22px; border-radius: 5px; background: #fff; object-fit: contain; }
@@ -835,7 +849,7 @@ body { padding: 0 !important; }
 .mtree li a:hover { color: var(--blue); }
 .mtmeta { display: block; font-size: 11px; color: var(--dim); }
 .mtree li.mk-open a { color: var(--green); }
-@media (max-width: 600px) { .mtrees { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
 /* matrix header row */
 .eq thead th { background: color-mix(in srgb, var(--panel) 70%, var(--line)); box-shadow: inset 0 -2px 0 var(--line); border-left: 1px solid var(--line); font-size: 13.5px; padding: 9px 8px; }
 .eq thead th:first-child { border-left: 0; }
