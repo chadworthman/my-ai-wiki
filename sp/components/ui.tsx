@@ -192,7 +192,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
         <ThemeToggle />
       </header>
       {children}
-      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">written by Claude Code from a daily scan of the AI landscape, so it changes often and isn't independently verified</span> · hosted on <a href="https://spacefast.com/" rel="noopener">space.fast</a> · <a href="/feed.xml">rss</a></footer>
+      <footer class="foot"><a href="https://chadworthman.com" rel="me">Chad</a>'s personal ai wiki · <span class="disclaimer">written by Claude Code from a daily scan of the AI landscape, so it changes often and isn't independently verified</span> · hosted on <a href="https://spacefast.com/" rel="noopener">space.fast</a> · <a href="/feed.xml">rss</a> · <a href="/sitemap">sitemap</a></footer>
     </div>
   );
 }

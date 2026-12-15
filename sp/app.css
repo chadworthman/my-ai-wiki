@@ -1120,3 +1120,20 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .qreset { gap: 4px; align-items: center; } .qreset::before { content: "×"; }
 .tabs a { white-space: nowrap; }
 @media (max-width: 700px) { .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; } .tabs a { text-align: center; padding: 9px 6px; } }
+
+/* sitemap page */
+.smap h1 { font-family: "Iowan Old Style", Charter, Georgia, serif; font-weight: 400; font-size: 30px; margin: 14px 0 2px; }
+.smsub { color: var(--dim); margin: 0 0 14px; }
+.smap ul { list-style: none; margin: 0; padding: 0; }
+.smtop { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px 22px; padding: 14px 16px; }
+.smtop h2 { margin: 0 0 4px; font-size: 16px; font-weight: 600; }
+.smtop li { margin: 2px 0; font-size: 14px; color: var(--dim); }
+.smlist { padding: 12px 16px; margin-top: 14px; }
+.smlist h2 { margin: 0 0 10px; font-family: "Iowan Old Style", Charter, Georgia, serif; font-weight: 400; font-size: 20px; }
+.smlist h2 span { font: 13px -apple-system, BlinkMacSystemFont, sans-serif; color: var(--dim); margin-left: 6px; }
+.smcols { columns: 4 200px; column-gap: 24px; }
+.smgroup { break-inside: avoid; margin-bottom: 14px; }
+.smgroup h3 { margin: 0 0 4px; font-size: 13px; font-weight: 600; color: var(--dim); }
+.smgroup li, .smflow li { font-size: 14px; line-height: 1.7; }
+.smflow { columns: 4 200px; column-gap: 24px; }
+.smflow li { break-inside: avoid; }

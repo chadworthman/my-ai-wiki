@@ -5,7 +5,7 @@ export const access = "anyone";
 const BASE = "https://my-ai-wiki.space.fast";
 
 export async function GET(request: RouteRequest, { db }: RouteCtx): Promise<RouteResponse> {
-  const urls: string[] = ["/", "/glossary", "/news", "/timeline", "/concepts", "/models", "/products", "/cheatsheets", "/links"];
+  const urls: string[] = ["/", "/sitemap", "/glossary", "/news", "/timeline", "/concepts", "/models", "/products", "/cheatsheets", "/links"];
   const terms = await db.terms.list({ limit: 2000 });
   for (const t of terms) urls.push("/t/" + t.slug);
   const concepts = await db.concepts.list({ limit: 500 });
