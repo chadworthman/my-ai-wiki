@@ -855,16 +855,8 @@ body { padding: 0 !important; }
 .qlines line { stroke: var(--dim); stroke-width: 1; vector-effect: non-scaling-stroke; opacity: .75; }
 @media (max-width: 800px) { .qlines { display: none; } }
 
-/* Spacefast banner (above the footer on every page) */
-.hostedon { display: block; width: fit-content; max-width: 100%; margin: 12px auto 0; min-height: 90px; border-radius: 8px; overflow: hidden; line-height: 0; }
-.hostedon img { display: block; width: 728px; max-width: 100%; height: auto; }
-.hostedon:hover { opacity: .95; text-decoration: none; }
-@media (max-width: 760px) { .hostedon { min-height: 100px; } .hostedon img { width: 320px; } }
-@media print { .hostedon { display: none !important; } }
 /* country flag on the map's model trees */
 .mtflag { margin-left: auto; font-size: 15px; line-height: 1; }
-/* banner above the top menu */
-.hostedon { margin: 4px auto 12px; }
 
 /* glossary buzzwords */
 .buzz { margin: 2px 0 14px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: linear-gradient(100deg, color-mix(in srgb, #ffb86b 10%, var(--panel)), var(--panel)); }
@@ -1181,11 +1173,10 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
   .sbtn:hover, .top:has(.search :focus) .sbtn { color: var(--acc); border-color: var(--acc); }
   .themetog { height: 36px; }
   .tlong { display: none; } .tshort { display: inline; }
-  /* tabs become a fixed bottom menu; no banner ad on phones */
-  .hostedon { display: none; }
-  body { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+  /* tabs become a fixed bottom menu */
+  .wrap { padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
   .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0 0 env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); }
-  .tabs a { flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; border: 0 !important; border-top: 2px solid transparent !important; border-radius: 0 !important; padding: 15px 2px 15px !important; }
+  .tabs a { flex: 1 1 0; min-width: 0; text-align: center; font-size: 15px; letter-spacing: -.01em; border: 0 !important; border-top: 3px solid transparent !important; border-radius: 0 !important; padding: 19px 0 20px !important; }
   .tabs a.on { border-top-color: var(--acc) !important; color: var(--text) !important; }
   .search { height: 0; overflow: hidden; }
   .search:focus-within, .search:has(input:not(:placeholder-shown)) { height: auto; overflow: visible; margin: 6px 0 4px; }
