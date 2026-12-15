@@ -9,6 +9,7 @@ that mentions the name, so nothing stale is left behind. Real changes go through
       bestFor, status "current", url (+ ollama for open weights), apiIn/apiOut per 1M tokens,
       frontier, qx/qy (quadrant), updatedOn. New generation → old row `status: "legacy"`.
 - [ ] Frontier set: re-check `frontier` flags across all current models.
+- [ ] `equivalents`: frontier / small fast / open-weights cells for that company.
 - [ ] `products`: rows that say which model they run on (e.g. Duet "runs on Opus 5.5").
 - [ ] `surfaces` / `features`: cheat-sheet text naming the old model or a model picker.
 - [ ] `stories`: add the launch to the news if it's recent; `events`: timeline entry if major (score 7+).
@@ -19,15 +20,17 @@ that mentions the name, so nothing stale is left behind. Real changes go through
 
 ## A model gets a point release or snapshot (V4 → V4.1, -1214)
 - [ ] Update the existing `models` row in place (name, released, specs, prices, url).
-- [ ] `refs` the old name and fix mentions in `products`, `features`, `compares`.
+- [ ] `refs` the old name and fix mentions in `equivalents`, `products`, `features`, `compares`.
 
 ## A model is retired or deprecated
 - [ ] `models`: `status: "legacy"`, `frontier: 0`, weaknesses say what replaces it.
+- [ ] `equivalents`: replace it in every model cell.
 - [ ] `refs` the name: fix products/features/compares that still point to it as current.
 
 ## A product is discovered or launched
 - [ ] `products`: full row incl. kind, what, why, skip, workflows, tips, access, normalized pricing
       (priceModel, freeTier, priceEntry/Top, usageIn/Out/Unit, ttsPrice, pricingUrl, priceCheckedOn).
+- [ ] `equivalents`: the matching category cell for its company.
 - [ ] `surfaces` / `features`: if it's a vendor surface or has commands worth a cheat-sheet row.
 - [ ] `stories` / `events`: launch news; timeline entry if major.
 - [ ] `terms`: a new product category may need a glossary term (e.g. "always-on agent").
@@ -37,11 +40,11 @@ that mentions the name, so nothing stale is left behind. Real changes go through
 
 ## A product is renamed
 - [ ] `products`: name (and slug only if unavoidable; keep the old URL working).
-- [ ] `refs` the old name: `surfaces`, `features`, `stories`, `events`, `terms`, `links`.
+- [ ] `refs` the old name: `equivalents`, `surfaces`, `features`, `stories`, `events`, `terms`, `links`.
 - [ ] `stories` / `events`: the rename itself if notable.
 
 ## A product is shut down
-- [ ] `products`: say so in `what`/`access` (or delete if it no longer matters).
+- [ ] `products`: say so in `what`/`access` (or delete if it no longer matters); remove from `equivalents`.
 - [ ] `surfaces` / `features`: delete or mark retired.
 - [ ] `events`: timeline entry if it was significant (e.g. Sora, Atlas, Jules).
 
@@ -52,4 +55,5 @@ that mentions the name, so nothing stale is left behind. Real changes go through
 ## A new lab appears
 - [ ] `models` rows with `country` and quadrant placement; logo via `fetch.mjs` (add its domain to the
       MAKER map in tools/media/fetch.mjs if the model url isn't on the lab's own domain).
+- [ ] `equivalents`: usually the "Others" column.
 - [ ] From then on it is part of the daily lab-by-lab model check.
