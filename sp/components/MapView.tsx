@@ -116,7 +116,7 @@ export async function loadLayers(): Promise<Layer[]> {
 export function MapView({ layers }: { layers: Layer[] }) {
   return (
       <main>
-        <h1 class="maph">The AI landscape on one page</h1>
+        <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily.</p>
         <div class="map">
           {layers.map((L) => (
