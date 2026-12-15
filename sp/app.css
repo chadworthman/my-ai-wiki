@@ -1119,3 +1119,4 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .quad:has(.qf:checked) .qreset { display: inline-flex; }
 .qreset { gap: 4px; align-items: center; } .qreset::before { content: "×"; }
 .tabs a { white-space: nowrap; }
+@media (max-width: 700px) { .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; } .tabs a { text-align: center; padding: 9px 6px; } }
