@@ -379,7 +379,8 @@ function startGraph() {
   q.addEventListener("keydown", e => { if (e.key === "Enter" && match && match.size) select(byId[[...match][0]], true); });
   for (const ev of ["pointerdown", "wheel", "keydown"]) addEventListener(ev, () => { auto = false; }, { capture: true, passive: true });
   // opens on the whole ring; #<slug> in the address (from a term, product or model page's "see how it connects") opens on that item
-  const want = decodeURIComponent(location.hash.slice(1));
+  let hash = location.hash; try { hash = hash || window.parent.location.hash; } catch (e) {}  // the #slug is on the /connections page that frames this one
+  const want = decodeURIComponent(hash.slice(1));
   const first = want && nodes.find(n => n.id.slice(2) === want || (n.href || "").endsWith("/" + want) || n.label.toLowerCase() === want.toLowerCase());
   if (first) { auto = true; select(first, true); }
 }
