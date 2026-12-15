@@ -27,6 +27,7 @@ export default async function Compare({ params }: { params: { slug: string } }) 
           {c.bSlug ? <a href={"/t/" + c.bSlug}>{c.b}</a> : <span>{c.b}</span>}
           <NewBadge on={c.fresh} />
         </h1>
+        {c.eli5 && <p class="eli5"><b>explain like I'm five</b>{c.eli5}</p>}
         <p class="lede"><Linked text={c.summary} refs={refs} self="" /></p>
         <div class="cols">
           <div>

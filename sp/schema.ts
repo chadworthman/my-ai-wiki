@@ -128,6 +128,8 @@ export const compares = table(
     aSlug: f.text().max(120).optional(),
     bSlug: f.text().max(120).optional(),
     summary: f.text().max(400),
+    // plain-language "explain like I'm five", shown always open under the title
+    eli5: f.text().max(400).optional(),
     rows: f.text(),
     verdict: f.text().max(600),
     sort: f.integer().default(100),
