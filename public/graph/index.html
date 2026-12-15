@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>my-ai-wiki · connections</title>
+<link rel="stylesheet" href="/graph/graph.css">
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="filters" id="filters"></div>
+    <input type="search" id="q" placeholder="find a node…" aria-label="Find a node" list="names">
+    <datalist id="names"></datalist>
+    <button type="button" id="reset" class="reset">× reset</button>
+  </header>
+  <div class="stage">
+    <canvas id="c" aria-label="Association graph"></canvas>
+    <button type="button" id="bundle" class="reset" aria-pressed="true" title="b">lines: bundled</button>
+    <p class="hint">hover a dot to see its links · click to focus · double-click to open its page · drag to pan · scroll to zoom</p>
+  </div>
+  <aside id="side" aria-live="polite"></aside>
+</div>
+<script src="/graph/build.js"></script>
+<script src="/graph/app.js"></script>
+</body>
+</html>

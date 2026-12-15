@@ -1,5 +1,5 @@
 import { db } from "spacepress/server";
-import { live, SHELF } from "./ui";
+import { live, SHELF, SubNav, SUB_MAP } from "./ui";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
 export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; models: TreeModel[] };
@@ -116,6 +116,7 @@ export async function loadLayers(): Promise<Layer[]> {
 export function MapView({ layers }: { layers: Layer[] }) {
   return (
       <main>
+        <SubNav items={SUB_MAP} on="overview" />
         <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily.</p>
         <div class="map">

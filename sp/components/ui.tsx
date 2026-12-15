@@ -163,6 +163,7 @@ export function SubNav({ items, on }: { items: { href: string; label: string }[]
   );
 }
 
+export const SUB_MAP = [{ href: "/", label: "overview" }, { href: "/connections", label: "connections" }];
 export const SUB_PRODUCTS = [{ href: "/products", label: "products" }, { href: "/cheatsheets", label: "cheat sheets" }];
 export const SUB_GLOSSARY = [{ href: "/glossary", label: "terms" }, { href: "/concepts", label: "concepts" }];
 export const SUB_NEWS = [{ href: "/news", label: "news" }, { href: "/timeline", label: "timeline" }];

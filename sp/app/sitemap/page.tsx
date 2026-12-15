@@ -28,6 +28,10 @@ export default async function Sitemap() {
         <section class="box smtop">
           <div>
             <h2><a href="/">10,000 ft view</a></h2>
+            <ul>
+              <li><a href="/">overview</a></li>
+              <li><a href="/connections">connections</a></li>
+            </ul>
           </div>
           <div>
             <h2><a href="/models">models</a></h2>
