@@ -1265,3 +1265,12 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
 .diagfull { display: none; }
 @media (max-width: 700px) { .diagfull { display: block; margin-top: 6px; font-size: 13px; } }
 @media print { .musttop { display: none; } }
+
+/* centered masthead: logo + wordmark on their own row above the tabs */
+.top .brand { flex: 1 0 100%; justify-content: center; gap: 12px; font-size: 34px !important; padding: 10px 0 6px; }
+.top .brand img { width: 40px; height: 40px; border-radius: 8px; }
+@media (max-width: 700px) {
+  .top { grid-template-columns: auto 1fr auto; grid-template-areas: "sbtn brand tog" "search search search"; }
+  .top .brand { justify-self: center; font-size: 28px !important; gap: 10px; padding: 4px 0; }
+  .top .brand img { width: 34px; height: 34px; }
+}
