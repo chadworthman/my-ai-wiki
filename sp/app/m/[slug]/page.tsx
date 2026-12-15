@@ -31,6 +31,12 @@ export default async function Model({ params }: { params: { slug: string } }) {
   const cats: string[] = [];
   for (const e of mine) if (cats.indexOf(e.category) < 0) cats.push(e.category);
   const rivals = eq.filter((e) => cats.indexOf(e.category) >= 0 && e.name.indexOf(m.name) < 0);
+  // a rival that is a model on the wiki links to its own page
+  const models = await db.models.list({ limit: 500 });
+  const rivalHref = (name: string, href: string): string => {
+    const hit = models.filter((x) => name.indexOf(x.name) >= 0)[0];
+    return hit ? "/m/" + modelAnchor(hit.name) : href;
+  };
   // products that run on it, and the timeline entries that name it
   const products = (await db.products.list({ orderBy: { sort: "asc" }, limit: 1000 })).filter((p) => (p.what + " " + (p.why || "") + " " + (p.access || "")).indexOf(m.name) >= 0);
   const tl = (await db.events.list({ orderBy: { date: "desc" }, limit: 2000 })).filter((e) => (e.title + " " + (e.summary || "")).indexOf(m.name) >= 0).slice(0, 8);
@@ -57,10 +63,10 @@ export default async function Model({ params }: { params: { slug: string } }) {
             </div>
             {rivals.length > 0 && (
               <section class="box">
-                <h2>does the same job</h2>
+                <h2>does the same job{cats.length === 1 ? ": " + cats[0] : ""}</h2>
                 <ul class="links">
                   {rivals.map((r) => (
-                    <li>{r.href ? <a href={r.href}>{r.name}</a> : <span>{r.name}</span>} <span class="dim">{r.vendor} · {r.category}</span></li>
+                    <li><a href={rivalHref(r.name, r.href || "/models")}>{r.name}</a>{r.vendor !== "Others" && <span class="dim"> {r.vendor}</span>}{cats.length > 1 && <span class="dim"> · {r.category}</span>}</li>
                   ))}
                 </ul>
               </section>
