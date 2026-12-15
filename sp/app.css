@@ -1145,3 +1145,21 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .gpage { display: flex; flex-direction: column; }
 .graphframe { display: block; width: 100%; height: calc(100vh - 250px); min-height: 520px; border: 1px solid var(--line); border-radius: 8px; background: #25282d; }
 @media (max-width: 800px) { .graphframe { height: calc(100vh - 230px); min-height: 600px; } }
+
+/* 10,000 ft view: frontier-lab filter chips (pure CSS: a checked radio fades everyone else's tiles) */
+.mapf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 2px 0 12px; font-size: 13px; }
+.mapf .mfi { display: contents; }
+.mapf input { position: absolute; opacity: 0; pointer-events: none; }
+.mapf label { display: inline-flex; align-items: center; gap: 6px; padding: 4px 11px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); cursor: pointer; }
+.mapf label img { border-radius: 3px; }
+.mapf label:hover { color: var(--text); border-color: var(--dim); }
+.mapf input:checked + label { color: var(--text); border-color: var(--acc); background: color-mix(in srgb, var(--acc) 14%, transparent); }
+.mapf input:focus-visible + label { outline: 2px solid var(--acc); outline-offset: 2px; }
+.map .tile, .map .mtree { transition: opacity .2s; }
+.mapmain:has(#mf-1:checked) .map :is(.tile, .mtree):not(.co-1) { opacity: .13; }
+.mapmain:has(#mf-2:checked) .map :is(.tile, .mtree):not(.co-2) { opacity: .13; }
+.mapmain:has(#mf-3:checked) .map :is(.tile, .mtree):not(.co-3) { opacity: .13; }
+.mapmain:has(#mf-4:checked) .map :is(.tile, .mtree):not(.co-4) { opacity: .13; }
+.mapmain:has(#mf-5:checked) .map :is(.tile, .mtree):not(.co-5) { opacity: .13; }
+.mapmain:has(#mf-6:checked) .map :is(.tile, .mtree):not(.co-6) { opacity: .13; }
+@media (prefers-reduced-motion: reduce) { .map .tile, .map .mtree { transition: none; } }

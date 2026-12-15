@@ -2,9 +2,10 @@ import { db } from "spacepress/server";
 import { live, SHELF, SubNav, SUB_MAP } from "./ui";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
-export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; models: TreeModel[] };
-export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[] };
-export type Tile = { name: string; href: string; icon: string };
+export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; co: number; models: TreeModel[] };
+export type Lab = { name: string; icon: string };
+export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[]; labs: Lab[] };
+export type Tile = { name: string; href: string; icon: string; co: number };
 
 function uniq(tiles: Tile[]): Tile[] {
   const seen: string[] = [];
@@ -57,21 +58,30 @@ export async function loadLayers(): Promise<Layer[]> {
       const flag = parts[0] || "";
       const cname = parts.slice(1).join(" ");
       const country = cname === "US" ? "United States" : cname === "UK" ? "United Kingdom" : cname;
-      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, models: models };
+      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, co: 0, models: models };
     })
     .sort((a, b) => b.best - a.best);
+  // frontier labs (makers with a current frontier model) get filter chips; co = 1-based index, 0 = none
+  const labs: Lab[] = trees.filter((t) => current.some((m) => makerOf(m.maker) === t.maker && m.frontier === 1)).slice(0, 6).map((t) => ({ name: t.maker, icon: t.icon }));
+  const coOf = (maker: string): number => {
+    const head = maker.split(" (").join(";").split(";").concat([""])[0].trim();
+    const who = head === "SpaceX" ? "xAI" : head;
+    for (let i = 0; i < labs.length; i++) { const l = labs[i]; if (l && who.indexOf(l.name) === 0) return i + 1; }
+    return 0;
+  };
+  for (const t of trees) t.co = coOf(t.maker);
   const links = await db.links.list({ orderBy: { sort: "asc" }, limit: 2000 });
 
   const byKind = (k: string): Tile[] =>
-    products.filter((p) => p.kind === k).map((p) => ({ name: short(p.name), href: "/p/" + p.slug, icon: p.icon || "" }));
+    products.filter((p) => p.kind === k).map((p) => ({ name: short(p.name), href: "/p/" + p.slug, icon: p.icon || "", co: coOf(p.maker) }));
   const repos = (g: string, n: number): Tile[] =>
-    links.filter((l) => l.grp === g && l.star === 1).concat(links.filter((l) => l.grp === g && l.star !== 1)).slice(0, n).map((l) => ({ name: short(l.title), href: l.url, icon: l.icon || "" }));
+    links.filter((l) => l.grp === g && l.star === 1).concat(links.filter((l) => l.grp === g && l.star !== 1)).slice(0, n).map((l) => ({ name: short(l.title), href: l.url, icon: l.icon || "", co: 0 }));
   const labTiles = (open: boolean): Tile[] =>
-    labs.filter((l) => (open ? l.kind !== "closed" : l.kind !== "open")).map((l) => ({ name: l.name, href: "/models", icon: l.icon || "" }));
+    labs.filter((l) => (open ? l.kind !== "closed" : l.kind !== "open")).map((l) => ({ name: l.name, href: "/models", icon: l.icon || "", co: 0 }));
 
   const layers: Layer[] = [
     {
-      key: "use", label: "use it", note: "apps and agents people use directly", trees: [],
+      key: "use", label: "use it", note: "apps and agents people use directly", trees: [], labs: labs,
       cells: [
         { label: "assistants", tiles: byKind("assistant") },
         { label: "always-on agents", tiles: byKind("always-on agent") },
@@ -84,16 +94,16 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees,
+      key: "models", label: "the models", note: "who makes them; each company's models from top tier down (API $ in / out per 1M tokens)", trees: trees, labs: labs,
       cells: [
         { label: "closed / API labs", tiles: labTiles(false) },
         { label: "open-weights labs", tiles: labTiles(true) },
       ],
     },
     {
-      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [],
+      key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [], labs: labs,
       cells: [
-        { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "" }, { name: "Agent Skills", href: "/t/skill", icon: "" }, { name: "Tool use", href: "/t/tool-use", icon: "" }] },
+        { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "", co: 0 }, { name: "Agent Skills", href: "/t/skill", icon: "", co: 0 }, { name: "Tool use", href: "/t/tool-use", icon: "", co: 0 }] },
         { label: "automation", tiles: byKind("automation") },
         { label: "agent frameworks", tiles: uniq(byKind("agent framework").concat(repos("repo-agents", 8))) },
         { label: "model gateways", tiles: byKind("model gateway") },
@@ -101,7 +111,7 @@ export async function loadLayers(): Promise<Layer[]> {
       ],
     },
     {
-      key: "run", label: "run it", note: "host what you build; run models yourself", trees: [],
+      key: "run", label: "run it", note: "host what you build; run models yourself", trees: [], labs: labs,
       cells: [
         { label: "host & deploy", tiles: byKind("hosting") },
         { label: "local apps", tiles: byKind("local models") },
@@ -114,11 +124,25 @@ export async function loadLayers(): Promise<Layer[]> {
 }
 
 export function MapView({ layers }: { layers: Layer[] }) {
+  const labs: Lab[] = layers.length > 0 && layers[0] ? layers[0].labs : [];
   return (
-      <main>
+      <main class="mapmain">
         <SubNav items={SUB_MAP} on="overview" />
         <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily.</p>
+        {labs.length > 0 && (
+          <form class="mapf" aria-label="Show one frontier lab">
+            <span class="dim">frontier labs:</span>
+            <input type="radio" name="mf" id="mf-0" checked />
+            <label for="mf-0">all</label>
+            {labs.map((l, i) => (
+              <span class="mfi">
+                <input type="radio" name="mf" id={"mf-" + String(i + 1)} />
+                <label for={"mf-" + String(i + 1)}>{l.icon !== "" && <img src={l.icon} alt="" width="16" height="16" />}{l.name}</label>
+              </span>
+            ))}
+          </form>
+        )}
         <div class="map">
           {layers.map((L) => (
             <section class={"layer ly-" + L.key}>
@@ -129,7 +153,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
               {L.trees.length > 0 && (
                 <div class="mtrees">
                   {L.trees.map((t) => (
-                    <div class="mtree">
+                    <div class={"mtree co-" + String(t.co)}>
                       <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
@@ -150,7 +174,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                     <h3>{c.label}</h3>
                     <div class="tiles">
                       {c.tiles.map((t) => (
-                        <a class="tile" href={t.href} title={t.name}>
+                        <a class={"tile co-" + String(t.co)} href={t.href} title={t.name}>
                           {t.icon ? <img src={t.icon} alt="" width="28" height="28" loading="lazy" /> : <span class="tinit">{t.name.slice(0, 1)}</span>}
                           <span>{t.name}</span>
                         </a>
