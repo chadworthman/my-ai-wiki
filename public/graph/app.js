@@ -1,4 +1,4 @@
-// The connections graph on /connections: a radial network graph with bundled lines.
+// The relationship diagram on /connections: a radial network graph with bundled lines.
 // Data: /graph-data.json (rows) -> buildGraph() in build.js -> window.GRAPH.
 function startGraph() {
   const TYPES = [

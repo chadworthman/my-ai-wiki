@@ -30,7 +30,7 @@ export default async function Sitemap() {
             <h2><a href="/">10,000 ft view</a></h2>
             <ul>
               <li><a href="/">overview</a></li>
-              <li><a href="/connections">connections</a></li>
+              <li><a href="/connections">relationship diagram</a></li>
             </ul>
           </div>
           <div>
