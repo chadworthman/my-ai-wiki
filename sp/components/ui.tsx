@@ -1,5 +1,6 @@
 import "../app.css";
 import { ThemeToggle } from "./ThemeToggle";
+import { HistoryNav } from "./HistoryNav";
 import { SiteSearch } from "./SiteSearch";
 
 export type Ref = { term: string; slug: string };
@@ -183,6 +184,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
   return (
     <div class="wrap">
       <header class="top">
+        <HistoryNav />
         <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><b class="wm">my-ai-<span>wiki</span></b></a>
         <nav class="tabs" aria-label="Sections">
           <a href="/" class={tab === "map" ? "on" : ""}><span class="tlong">10,000 ft view</span><span class="tshort">map</span></a>

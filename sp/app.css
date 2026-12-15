@@ -1274,3 +1274,22 @@ img.ico, .tile img, .mthead img, .eqico { background-color: color-mix(in srgb, #
   .top .brand { justify-self: center; font-size: 28px !important; gap: 10px; padding: 4px 0; }
   .top .brand img { width: 34px; height: 34px; }
 }
+
+/* back / forward: only in the installed home screen app (no browser chrome there) */
+.hnav { display: none; }
+@media (display-mode: standalone) {
+  .hnav { display: inline-flex; gap: 4px; order: 2; }
+  .hbtn { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 36px; padding: 0; color: var(--dim); background: none; border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  .hbtn:active { color: var(--acc); border-color: var(--acc); }
+  .top .brand { order: 1; }
+  .tabs { order: 3; }
+  .search { order: 4; }
+  .themetog { order: 5; }
+}
+@media (display-mode: standalone) and (max-width: 700px) {
+  .hnav { grid-area: hnav; }
+  .hbtn { width: 38px; }
+  .top { grid-template-columns: auto 1fr auto auto; grid-template-areas: "hnav brand sbtn tog" "search search search search"; }
+  .top .brand { font-size: 22px !important; gap: 8px; }
+  .top .brand img { width: 28px; height: 28px; }
+}
