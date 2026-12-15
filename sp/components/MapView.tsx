@@ -2,10 +2,10 @@ import { db } from "spacepress/server";
 import { live, SHELF, SubNav, SUB_MAP } from "./ui";
 
 export type TreeModel = { name: string; released: string; kind: string; frontier: number; tier: number; cost: number; price: string };
-export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; co: number; models: TreeModel[] };
+export type Tree = { maker: string; icon: string; best: number; flag: string; country: string; co: number; open: number; models: TreeModel[] };
 export type Lab = { name: string; icon: string };
 export type Layer = { key: string; label: string; note: string; cells: { label: string; tiles: Tile[] }[]; trees: Tree[]; labs: Lab[] };
-export type Tile = { name: string; href: string; icon: string; co: number };
+export type Tile = { name: string; href: string; icon: string; co: number; ow: number };
 
 function uniq(tiles: Tile[]): Tile[] {
   const seen: string[] = [];
@@ -58,26 +58,31 @@ export async function loadLayers(): Promise<Layer[]> {
       const flag = parts[0] || "";
       const cname = parts.slice(1).join(" ");
       const country = cname === "US" ? "United States" : cname === "UK" ? "United Kingdom" : cname;
-      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, co: 0, models: models };
+      return { maker: mk, icon: first ? first.icon || "" : "", best: best, flag: flag, country: country, co: 0, open: models.some((m) => m.kind === "open") ? 1 : 0, models: models };
     })
     .sort((a, b) => b.best - a.best);
-  // frontier labs (makers with a current frontier model) get filter chips; co = 1-based index, 0 = none
-  const flabs: Lab[] = trees.filter((t) => current.some((m) => makerOf(m.maker) === t.maker && m.frontier === 1)).slice(0, 6).map((t) => ({ name: t.maker, icon: t.icon }));
-  const coOf = (maker: string): number => {
+  // labs with a filter chip: model makers with 2+ products on the map, most first (max 8); co = 1-based index, 0 = none
+  const headOf = (maker: string): string => {
     const head = maker.split(" (").join(";").split(";").concat([""])[0].trim();
-    const who = head === "SpaceX" ? "xAI" : head;
-    for (let i = 0; i < flabs.length; i++) { const l = flabs[i]; if (l && who.indexOf(l.name) === 0) return i + 1; }
+    return head === "SpaceX" ? "xAI" : head;
+  };
+  const owns = (maker: string, lab: string): boolean => headOf(maker).indexOf(lab) === 0;
+  const count = (lab: string): number => products.filter((p) => owns(p.maker, lab)).length;
+  const flabs: Lab[] = trees.filter((t) => count(t.maker) >= 2).sort((a, b) => count(b.maker) - count(a.maker)).slice(0, 8).map((t) => ({ name: t.maker, icon: t.icon }));
+  const coOf = (maker: string): number => {
+    for (let i = 0; i < flabs.length; i++) { const l = flabs[i]; if (l && owns(maker, l.name)) return i + 1; }
     return 0;
   };
   for (const t of trees) t.co = coOf(t.maker);
   const links = await db.links.list({ orderBy: { sort: "asc" }, limit: 2000 });
 
+  const isOpen = (txt: string): number => { const t = txt.toLowerCase(); return t.indexOf("open-weight") >= 0 || t.indexOf("open weight") >= 0 ? 1 : 0; };
   const byKind = (k: string): Tile[] =>
-    products.filter((p) => p.kind === k).map((p) => ({ name: short(p.name), href: "/p/" + p.slug, icon: p.icon || "", co: coOf(p.maker) }));
+    products.filter((p) => p.kind === k).map((p) => ({ name: short(p.name), href: "/p/" + p.slug, icon: p.icon || "", co: coOf(p.maker), ow: p.kind === "local models" ? 1 : isOpen(p.maker + " " + p.what + " " + (p.access || "")) }));
   const repos = (g: string, n: number): Tile[] =>
-    links.filter((l) => l.grp === g && l.star === 1).concat(links.filter((l) => l.grp === g && l.star !== 1)).slice(0, n).map((l) => ({ name: short(l.title), href: l.url, icon: l.icon || "", co: 0 }));
+    links.filter((l) => l.grp === g && l.star === 1).concat(links.filter((l) => l.grp === g && l.star !== 1)).slice(0, n).map((l) => ({ name: short(l.title), href: l.url, icon: l.icon || "", co: 0, ow: g === "repo-local" ? 1 : 0 }));
   const labTiles = (open: boolean): Tile[] =>
-    labs.filter((l) => (open ? l.kind !== "closed" : l.kind !== "open")).map((l) => ({ name: l.name, href: "/models", icon: l.icon || "", co: 0 }));
+    labs.filter((l) => (open ? l.kind !== "closed" : l.kind !== "open")).map((l) => ({ name: l.name, href: "/models", icon: l.icon || "", co: 0, ow: 0 }));
 
   const layers: Layer[] = [
     {
@@ -103,7 +108,7 @@ export async function loadLayers(): Promise<Layer[]> {
     {
       key: "build", label: "build with it", note: "glue, frameworks and protocols for your own agents", trees: [], labs: flabs,
       cells: [
-        { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "", co: 0 }, { name: "Agent Skills", href: "/t/skill", icon: "", co: 0 }, { name: "Tool use", href: "/t/tool-use", icon: "", co: 0 }] },
+        { label: "protocols", tiles: [{ name: "MCP", href: "/c/mcp-architecture", icon: "", co: 0, ow: 0 }, { name: "Agent Skills", href: "/t/skill", icon: "", co: 0, ow: 0 }, { name: "Tool use", href: "/t/tool-use", icon: "", co: 0, ow: 0 }] },
         { label: "automation", tiles: byKind("automation") },
         { label: "agent frameworks", tiles: uniq(byKind("agent framework").concat(repos("repo-agents", 8))) },
         { label: "model gateways", tiles: byKind("model gateway") },
@@ -132,8 +137,8 @@ export function MapView({ layers }: { layers: Layer[] }) {
         <h1 class="maph">The 10,000 foot view</h1>
         <p class="hint">Top to bottom: what you use → who makes the models → what you build with → how you run them yourself. Every tile links to its page. Updated daily.</p>
         {labs.length > 0 && (
-          <form class="mapf" aria-label="Show one frontier lab">
-            <span class="dim">frontier labs:</span>
+          <form class="mapf" aria-label="Show one lab, or open weights">
+            <span class="dim">labs:</span>
             <input type="radio" name="mf" id="mf-0" checked />
             <label for="mf-0">all</label>
             {labs.map((l, i) => (
@@ -142,6 +147,9 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <label for={"mf-" + String(i + 1)}>{l.icon !== "" && <img src={l.icon} alt="" width="16" height="16" />}{l.name}</label>
               </span>
             ))}
+            <span class="mfsep" aria-hidden="true"></span>
+            <input type="radio" name="mf" id="mf-ow" />
+            <label for="mf-ow" class="mfow" title="open-weights models, and the apps and engines that run them">open weights</label>
           </form>
         )}
         <div class="map">
@@ -154,7 +162,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
               {L.trees.length > 0 && (
                 <div class="mtrees">
                   {L.trees.map((t) => (
-                    <div class={"mtree co-" + String(t.co)}>
+                    <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "")}>
                       <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
@@ -175,7 +183,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                     <h3>{c.label}</h3>
                     <div class="tiles">
                       {c.tiles.map((t) => (
-                        <a class={"tile co-" + String(t.co)} href={t.href} title={t.name}>
+                        <a class={"tile co-" + String(t.co) + (t.ow === 1 ? " ow" : "")} href={t.href} title={t.name}>
                           {t.icon ? <img src={t.icon} alt="" width="28" height="28" loading="lazy" /> : <span class="tinit">{t.name.slice(0, 1)}</span>}
                           <span>{t.name}</span>
                         </a>
