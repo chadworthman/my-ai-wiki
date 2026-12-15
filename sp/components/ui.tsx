@@ -187,6 +187,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
           <a href="/news" class={tab === "news" ? "on" : ""}>news</a>
           <a href="/links" class={tab === "links" ? "on" : ""}>links</a>
         </nav>
+        <label class="sbtn" for="site-search" aria-label="Search the wiki"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"></circle><path d="M15.5 15.5 21 21" stroke="currentColor" stroke-width="2" stroke-linecap="round"></path></svg></label>
         <form class="search" action="/find" method="get" role="search">
           <SiteSearch q={q} />
         </form>

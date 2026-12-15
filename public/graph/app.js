@@ -80,7 +80,9 @@ function startGraph() {
     dpr = devicePixelRatio || 1; W = cv.clientWidth; H = cv.clientHeight; cv.width = W * dpr; cv.height = H * dpr;
     HOMEK = Math.max(.12, (Math.min(W, H) / 2 - (W < 600 ? 40 : 75)) / (ROUT + 150));
     if (atHome) cam.k = camTo.k = HOMEK;
+    if (auto && sel) select(sel, false);
   }
+  let auto = false;  // true from the opening focus until the visitor interacts: that view may re-fit itself
   new ResizeObserver(size).observe(cv); size(); cam.k = camTo.k = HOMEK;
 
   let homeSet = false, ring = new Set(), bundled = true;
@@ -318,7 +320,8 @@ function startGraph() {
     n.tx = n.hx; n.ty = n.hy;
     nb.forEach((x, i) => { const a = -Math.PI / 2 + i / nb.length * Math.PI * 2, r = two && i % 2 ? R + 80 : R; x.n.tx = n.hx + Math.cos(a) * r; x.n.ty = n.hy + Math.sin(a) * r; });
     camTo.x = n.hx; camTo.y = n.hy;
-    camTo.k = Math.min(2, Math.max(.5, (Math.min(W, H) / 2 - 40) / ((two ? R + 80 : R) + 110)));
+    const narrow = W < 600;  // phones: leave room for label text on both sides
+    camTo.k = Math.min(2, Math.max(narrow ? .2 : .5, (Math.min(W, H) / 2 - (narrow ? 105 : 40)) / ((two ? R + 80 : R) + (narrow ? 10 : 110))));
     const groups = {};
     for (const x of nbrs[n.id]) if (on.has(x.n.type)) (groups[x.k] = groups[x.k] || []).push(x.n);
     const order = ["makes", "rival", "about", "names", "is", "explains", "compared", "see also", "news", "mentions"];
@@ -341,7 +344,8 @@ function startGraph() {
 
   // filters + search
   const fl = document.getElementById("filters");
-  fl.innerHTML = TYPES.map(t => `<button class="on" data-k="${t.k}" aria-pressed="true"><i style="background:${t.k === "term" || t.k === "concept" ? t.color : "#c9ccd1"};border-radius:${t.k === "product" ? "2px" : "50%"}${t.k === "model" ? ";box-shadow:inset 0 0 0 3px #c9ccd1;background:#25282d" : ""}"></i>${t.label} ${nodes.filter(n => n.type === t.k).length}</button>`).join("");
+  const merged = nodes.filter(n => n.article).length;
+  fl.innerHTML = TYPES.map(t => `<button class="on" data-k="${t.k}" aria-pressed="true"${t.k === "concept" && merged ? ` title="${merged} more concept articles are part of their glossary term's dot"` : ""}><i style="background:${t.k === "term" || t.k === "concept" ? t.color : "#c9ccd1"};border-radius:${t.k === "product" ? "2px" : "50%"}${t.k === "model" ? ";box-shadow:inset 0 0 0 3px #c9ccd1;background:#25282d" : ""}"></i>${t.label} ${nodes.filter(n => n.type === t.k).length}</button>`).join("");
   fl.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const k = b.dataset.k; if (on.has(k)) on.delete(k); else on.add(k); b.classList.toggle("on"); b.setAttribute("aria-pressed", on.has(k)); alpha = .5; if (sel && !on.has(sel.type)) select(null); });
   document.getElementById("names").innerHTML = nodes.map(n => `<option value="${esc(n.label)}">`).join("");
   const q = document.getElementById("q");
@@ -362,6 +366,12 @@ function startGraph() {
   });
   setInterval(() => { rb.hidden = !(sel || match || on.size < TYPES.length || Math.abs(camTo.k - HOMEK) > .02 || Math.hypot(camTo.x, camTo.y) > 40); }, 200);
   q.addEventListener("keydown", e => { if (e.key === "Enter" && match && match.size) select(byId[[...match][0]], true); });
+  for (const ev of ["pointerdown", "wheel", "keydown"]) addEventListener(ev, () => { auto = false; }, { capture: true, passive: true });
+  // open on one item: #<slug> in the address (a term, concept, product or model page's slug), else Claude Code, else the most connected product
+  const want = decodeURIComponent(location.hash.slice(1));
+  const fromHash = want && nodes.find(n => n.id.slice(2) === want || (n.href || "").endsWith("/" + want) || n.label.toLowerCase() === want.toLowerCase());
+  const first = fromHash || byId["p:claude-code"] || nodes.filter(n => n.type === "product").sort((a, b) => b.deg - a.deg)[0];
+  if (first) { auto = true; select(first, true); }
 }
 
 fetch("/graph-data.json").then(r => r.json()).then(D => { window.GRAPH = buildGraph(D); startGraph(); })

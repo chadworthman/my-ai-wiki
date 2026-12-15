@@ -953,7 +953,7 @@ body { padding: 0 !important; }
 .freshline > b { color: var(--text); margin-right: 10px; }
 .freshline > span { margin-right: 14px; }
 .freshline i { font-style: normal; color: var(--dim); margin-right: 4px; }
-.freshline a { margin-right: 8px; white-space: nowrap; }
+.freshline a { margin-right: 8px; white-space: nowrap; display: inline-block; }  /* inline-block: the mapped links have no spaces between them, so this is what lets the line wrap */
 .freshline em { font-style: normal; color: var(--dim); font-size: 11.5px; }
 .freshline .nowrap { white-space: nowrap; }
 .musthowrap { position: relative; margin-top: auto; padding-top: 4px; }
@@ -1119,7 +1119,6 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .quad:has(.qf:checked) .qreset { display: inline-flex; }
 .qreset { gap: 4px; align-items: center; } .qreset::before { content: "×"; }
 .tabs a { white-space: nowrap; }
-@media (max-width: 700px) { .tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; } .tabs a { text-align: center; padding: 9px 6px; } }
 
 /* sitemap page */
 .smap h1 { font-family: "Iowan Old Style", Charter, Georgia, serif; font-weight: 400; font-size: 30px; margin: 14px 0 2px; }
@@ -1172,3 +1171,38 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .mapmain:has(#mf-ow:checked) .map :is(.tile, .mtree):not(.ow), .mapmain:has(#mf-ow:checked) .map .mtree li:not(.mk-open) { opacity: .13; }
 .map .mtree li { transition: opacity .2s; }
 .page p.maphint { max-width: none; text-wrap: balance; }
+
+/* phone header: logo row with search button and theme toggle, then one scrolling row of tabs;
+   the search field stays folded away until the magnifier (a label for it) focuses it */
+.sbtn { display: none; }
+@media (max-width: 700px) {
+  .top { grid-template-columns: 1fr auto auto; grid-template-areas: "brand sbtn tog" "tabs tabs tabs" "search search search"; gap: 0 8px; }
+  .sbtn { grid-area: sbtn; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 36px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
+  .sbtn:hover, .top:has(.search :focus) .sbtn { color: var(--acc); border-color: var(--acc); }
+  .themetog { height: 36px; }
+  .tabs { grid-area: tabs; display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; margin: 6px -4px 0; }
+  .tabs::-webkit-scrollbar { display: none; }
+  .tabs a { flex: none; border: 0 !important; border-bottom: 2px solid transparent !important; padding: 9px 10px !important; }
+  .tabs a.on { border-bottom-color: var(--acc) !important; }
+  .search { height: 0; overflow: hidden; }
+  .search:focus-within, .search:has(input:not(:placeholder-shown)) { height: auto; overflow: visible; margin: 6px 0 4px; }
+}
+
+/* models table on phones: one compact card per model.
+   line 1: name + badges, price on the right; line 2: company · kind · context; then strengths, weaknesses, best for */
+@media (max-width: 700px) {
+  table.models tbody tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  table.models tbody tr > td { display: block; border: 0; padding: 0; background: none; width: auto !important; min-width: 0 !important; }
+  table.models tbody tr:nth-child(even) { background: color-mix(in srgb, var(--text) 3.5%, transparent); }
+  table.models td[data-k="model"] { flex: 1 1 60%; }
+  table.models td[data-k="model"] .maker { display: inline; margin-left: 6px; color: var(--dim); font-size: 12px; }
+  table.models td[data-k="API $/1M"] { flex: none; margin-left: auto; font-size: 13px; white-space: nowrap; }
+  table.models td[data-k="company"], table.models td[data-k="kind"], table.models td[data-k="ctx"] { flex: none; font-size: 12.5px; color: var(--dim); }
+  table.models td[data-k="ctx"]:not(:empty)::before { content: "ctx "; }
+  table.models td[data-k="country"] { display: none; }
+  table.models td:empty { display: none; }
+  table.models td:is([data-k="strengths"], [data-k="weaknesses"], [data-k="best for"]) { flex: 1 1 100%; font-size: 13.5px; line-height: 1.45; }
+  table.models td[data-k="strengths"]::before { content: "+ "; color: var(--green); font-weight: 700; }
+  table.models td[data-k="weaknesses"]::before { content: "− "; color: var(--red); font-weight: 700; }
+  table.models td[data-k="best for"]::before { content: "best for: "; color: var(--dim); }
+}

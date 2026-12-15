@@ -49,6 +49,9 @@ Remove each line once handled.
 ## 3b. Quadrant (fields `qx`, `qy` on `models`)
 Every current model has a magic-quadrant placement, 0–100 each, 50 splits the quadrants: `qx` = capability relative to the other current models (independent leaderboards: Artificial Analysis, LMArena, SWE-bench, ARC), `qy` = value (price-performance, speed, availability; open weights and cheap fast models score higher). Leaders = top-right, Visionaries = bottom-right, Challengers = top-left, Niche = bottom-left. Give new models a placement; nudge existing ones only when evidence moves (≤10 points/day unless something big happened); use `update` with --quiet for pure re-scoring. Mention notable moves in the log.
 
+## 3-refs. Chase every mention (do this for each model you add, rename, supersede or mark legacy)
+Run `node {{WIKI}} refs "<old name>"` and also for its short stem (e.g. "GPT-6 Astra" and "GPT-6.2", "Gemini 3" and "Gemini 3.1"). Fix every row that still presents the old model as current: product text ("runs on", "powered by", "uses"), plan and pricing fields, cheat sheets, essentials, equivalents, compares. Leave history alone (timeline events, news stories, articles describing the past). Log what you changed. A model row and the text that mentions it must never disagree on the site.
+
 ## 3a. Keep the across-companies matrix in sync (table `equivalents`)
 After any change to `models` (new model, new generation, legacy), `list equivalents` and fix the model rows ("frontier model", "small fast model", "open-weights model"): each cell must name that company's CURRENT model of that kind (never a `legacy` one; prefer the newest generation, e.g. Qwen3.8 → Qwen4). Also fix product cells when a product is launched, renamed or shut down, and give each new model or product its cell. Edit with `update equivalents`.
 
