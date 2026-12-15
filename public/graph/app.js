@@ -378,10 +378,9 @@ function startGraph() {
   setInterval(() => { rb.hidden = !(sel || match || on.size < TYPES.length || Math.abs(camTo.k - HOMEK) > .02 || Math.hypot(camTo.x, camTo.y) > 40); }, 200);
   q.addEventListener("keydown", e => { if (e.key === "Enter" && match && match.size) select(byId[[...match][0]], true); });
   for (const ev of ["pointerdown", "wheel", "keydown"]) addEventListener(ev, () => { auto = false; }, { capture: true, passive: true });
-  // open on one item: #<slug> in the address (a term, concept, product or model page's slug), else Claude Code, else the most connected product
+  // opens on the whole ring; #<slug> in the address (from a term, product or model page's "see how it connects") opens on that item
   const want = decodeURIComponent(location.hash.slice(1));
-  const fromHash = want && nodes.find(n => n.id.slice(2) === want || (n.href || "").endsWith("/" + want) || n.label.toLowerCase() === want.toLowerCase());
-  const first = fromHash || byId["p:claude-code"] || nodes.filter(n => n.type === "product").sort((a, b) => b.deg - a.deg)[0];
+  const first = want && nodes.find(n => n.id.slice(2) === want || (n.href || "").endsWith("/" + want) || n.label.toLowerCase() === want.toLowerCase());
   if (first) { auto = true; select(first, true); }
 }
 
