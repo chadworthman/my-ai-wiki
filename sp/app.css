@@ -1169,4 +1169,4 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .mapf input:checked + label.mfow { border-color: var(--green); background: color-mix(in srgb, var(--green) 14%, transparent); }
 .mapmain:has(#mf-ow:checked) .map :is(.tile, .mtree):not(.ow), .mapmain:has(#mf-ow:checked) .map .mtree li:not(.mk-open) { opacity: .13; }
 .map .mtree li { transition: opacity .2s; }
-.maphint { text-wrap: pretty; }
+.maphint { max-width: none; text-wrap: balance; }
