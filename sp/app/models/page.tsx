@@ -46,7 +46,7 @@ export default async function Models({ search: params }: PageProps<typeof search
             <a href="/models?kind=frontier#mtable" class={kind === "frontier" ? "on" : ""}>frontier <b>{nFrontier}</b></a>
           </div>
           {lastCheck && (
-            <p class="checked" title={lastCheck.summary}>checked <b>{lastCheck.checkedOn}</b> · {lastCheck.summary}</p>
+            <p class="checked">checked <b>{lastCheck.checkedOn}</b></p>
           )}
         </div>
         {nHidden > 0 && <p class="hint stalenote">{nHidden} model{nHidden === 1 ? " is" : "s are"} hidden pending re-verification (not checked in the last {SHELF.models} days).</p>}

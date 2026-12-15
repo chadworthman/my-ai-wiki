@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 type Item = { t: string; n: string; s: string; b: string; h: string };
-type Hit = { t: string; n: string; s: string; h: string; score: number };
+type Hit = { t: string; n: string; s: string; h: string; score: number; strong: boolean };
 
 // Instant site-wide search. Loads /search-index.json once (on first focus), ranks in the browser.
 export function SiteSearch({ q }: { q: string }) {
@@ -78,18 +78,22 @@ export function SiteSearch({ q }: { q: string }) {
       const short = it.s.toLowerCase();
       const body = it.b.toLowerCase();
       let all = true;
+      let strong = score > 0;  // matched in the name or the one-line summary, not only somewhere in the body
       for (const w of words) {
         let hit = false;
         if (nameWords.some((x) => x.indexOf(w) === 0)) {
           score += 20;
           hit = true;
+          strong = true;
         } else if (w.length >= 4 && nameWords.some((x) => near(x, w))) {
           score += 12;
           hit = true;
+          strong = true;
         }
         if (short.indexOf(w) >= 0) {
           score += 8;
           hit = true;
+          strong = true;
         }
         if (body.indexOf(w) >= 0) {
           score += 3;
@@ -99,12 +103,16 @@ export function SiteSearch({ q }: { q: string }) {
       }
       if (!all && score < 50) continue;
       if (score > 0) {
-        if (it.t === "term" || it.t === "concept") score += 2;
-        out.push({ t: it.t, n: it.n, s: it.s, h: it.h, score: score });
+        // the wiki's own pages outrank outside links: products and models, then terms and concepts, then repos and links
+        if (it.t === "product" || it.t === "model") score += 10;
+        else if (it.t === "term" || it.t === "concept" || it.t === "compare") score += 5;
+        out.push({ t: it.t, n: it.n, s: it.s, h: it.h, score: score, strong: strong });
       }
     }
-    out.sort((a, b) => b.score - a.score || a.n.length - b.n.length);
-    setHits(out.slice(0, 12));
+    // a word that only turns up somewhere in a page's body is noise when better matches exist
+    const best = out.some((x) => x.strong) ? out.filter((x) => x.strong) : out;
+    best.sort((a, b) => b.score - a.score || a.n.length - b.n.length);
+    setHits(best.slice(0, 12));
     setSel("");
   };
 

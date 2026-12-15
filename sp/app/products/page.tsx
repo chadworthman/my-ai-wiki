@@ -1,7 +1,7 @@
 import { f } from "spacepress";
 import { db } from "spacepress/server";
 import type { PageProps } from "./$types";
-import { Shell, SubNav, SUB_PRODUCTS, asOf, live, SHELF } from "../../components/ui";
+import { Shell, SubNav, SUB_PRODUCTS, asOf, live, SHELF, modelAnchor } from "../../components/ui";
 import { NewBadge } from "../../components/ui";
 
 export const metadata = { title: "my-ai-wiki · products" };
@@ -117,7 +117,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
     const mIn: string = m.apiIn || "";
     const mOut: string = m.apiOut || "";
     const ok = m.status !== "legacy" && mIn !== "" && mOut !== "" && live(m.verifiedOn || "", m.createdAt || "", SHELF.models);
-    const row: ApiRow = { name: m.name, href: "/models", icon: m.icon || "", what: "model · " + m.maker, inP: mIn, outP: mOut, unit: "1M tokens", note: "", kind: "model", lic: "api" };
+    const row: ApiRow = { name: m.name, href: "/m/" + modelAnchor(m.name), icon: m.icon || "", what: "model · " + m.maker, inP: mIn, outP: mOut, unit: "1M tokens", note: "", kind: "model", lic: "api" };
     if (ok) apiRows.push(row);
   }
   for (const p of rows) {
@@ -196,7 +196,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
             </table>
           </section>
         )}
-        {costs && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> Individual plans, USD per month on monthly billing, cheapest first. Prices change often: check the official page before buying.</p>}
+        {costs && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> Individual plans, USD per month on monthly billing: paid plans cheapest first, then free tools. Prices change often: check the official page before buying.</p>}
         {api && <p class="hint pricenote"><b class="asof">Prices as of {pricesAsOf}.</b> One unit per kind of usage so prices compare directly (e.g. $0.50 per 250K tokens shows as $2.00 per 1M). Standard API list prices, no batch or cache discounts.</p>}
         {costs && (
           <section class="box">
@@ -210,17 +210,19 @@ export default async function Products({ search: params }: PageProps<typeof sear
                   .sort((a, b) =>
                     sortBy === "model"
                       ? MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || "") || (a.priceEntry || 0) - (b.priceEntry || 0)
-                      : (a.priceEntry || 0) - (b.priceEntry || 0) || MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || ""),
+                      : Number(!((b.priceEntry || 0) > 0 || (b.priceTop || 0) > 0)) - Number(!((a.priceEntry || 0) > 0 || (a.priceTop || 0) > 0)) === 0
+                        ? (a.priceEntry || 0) - (b.priceEntry || 0) || MODELS.indexOf(a.priceModel || "") - MODELS.indexOf(b.priceModel || "")
+                        : Number(!((a.priceEntry || 0) > 0 || (a.priceTop || 0) > 0)) - Number(!((b.priceEntry || 0) > 0 || (b.priceTop || 0) > 0)),
                   )
                   .map((p) => (
                     <tr>
                       <td data-k="product"><a href={"/p/" + p.slug}>{p.icon && <img class="ico" src={p.icon} alt="" width="18" height="18" loading="lazy" />}{p.name}</a></td>
                       <td data-k="kind" class="dim">{p.kind}</td>
                       <td data-k="model"><span class={"pm pm-" + (p.priceModel || "").split(" ").join("")}>{p.priceModel}</span></td>
-                      <td data-k="free tier">{p.freeTier || ""}</td>
-                      <td data-k="entry" class="num">{usd(p.priceEntry)}<span class="pname2">{p.priceEntryName || ""}</span></td>
-                      <td data-k="top" class="num">{usd(p.priceTop)}<span class="pname2">{p.priceTopName || ""}</span></td>
-                      <td data-k="usage">{p.priceUsage || ""}</td>
+                      <td data-k="free tier" class={p.freeTier ? "" : "nil"}>{p.freeTier || ""}</td>
+                      <td data-k="entry" class={p.priceEntry === null || p.priceEntry === undefined ? "num nil" : "num"}>{usd(p.priceEntry)}<span class="pname2">{p.priceEntryName || ""}</span></td>
+                      <td data-k="top" class={p.priceTop === null || p.priceTop === undefined ? "num nil" : "num"}>{usd(p.priceTop)}<span class="pname2">{p.priceTopName || ""}</span></td>
+                      <td data-k="usage" class={p.priceUsage ? "" : "nil"}>{p.priceUsage || ""}</td>
                       <td data-k="checked" class="dim">{p.pricingUrl ? <a href={p.pricingUrl} rel="noopener" target="_blank">{p.priceCheckedOn || "pricing"}</a> : p.priceCheckedOn || ""}</td>
                     </tr>
                   ))}
@@ -233,7 +235,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
             <h2>{u.label} · as of {pricesAsOf}</h2>
             <table class="costs">
               <thead>
-                <tr><th>name</th><th>what</th><th class="num">{u.two ? "input" : "price"}</th>{u.two && <th class="num">output</th>}<th>vendor's wording</th></tr>
+                <tr><th>name</th><th>what</th><th class="num">{u.two ? "input" : "price"}</th>{u.two && <th class="num">output</th>}{apiShown.some((r) => r.unit === u.unit && r.note !== "") && <th>vendor's wording</th>}</tr>
               </thead>
               <tbody>
                 {apiShown
@@ -245,7 +247,7 @@ export default async function Products({ search: params }: PageProps<typeof sear
                       <td data-k="what" class="dim">{r.what}</td>
                       <td data-k={u.two ? "input" : "price"} class="num">{money(r.inP)}</td>
                       {u.two && <td data-k="output" class="num">{money(r.outP)}</td>}
-                      <td data-k="vendor" class="dim">{r.note}</td>
+                      {apiShown.some((x) => x.unit === u.unit && x.note !== "") && <td data-k="vendor" class="dim">{r.note}</td>}
                     </tr>
                   ))}
               </tbody>
@@ -265,7 +267,6 @@ export default async function Products({ search: params }: PageProps<typeof sear
                 .map((p) => (
                   <li>
                     <a class="pcard" href={"/p/" + p.slug}>
-                      {p.image && <img class="pthumb" src={p.image} alt="" loading="lazy" width="480" height="252" />}
                       <span class="pname">{p.icon && <img class="ico" src={p.icon} alt="" width="20" height="20" />}{p.name} <NewBadge on={p.fresh} /></span>
                       <span class="maker">{p.maker}</span>
                       <span class="pwhat">{p.what}</span>

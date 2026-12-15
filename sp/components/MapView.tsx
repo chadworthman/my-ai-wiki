@@ -171,7 +171,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                 <div class="mtrees">
                   {L.trees.map((t) => (
                     <div class={"mtree co-" + String(t.co) + (t.open === 1 ? " ow" : "")}>
-                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" loading="lazy" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
+                      <a class="mthead" href="/models">{t.icon !== "" && <img src={t.icon} alt="" width="22" height="22" />}<span>{t.maker}</span>{t.flag !== "" && <span class="mtflag" title={t.country} aria-label={t.country}>{t.flag}</span>}</a>
                       <ul>
                         {t.models.map((m) => (
                           <li class={"mk-" + m.kind}>
@@ -192,7 +192,7 @@ export function MapView({ layers }: { layers: Layer[] }) {
                     <div class="tiles">
                       {c.tiles.map((t) => (
                         <a class={"tile co-" + String(t.co) + (t.ow === 1 ? " ow" : "")} href={t.href} title={t.name}>
-                          {t.icon ? <img src={t.icon} alt="" width="28" height="28" loading="lazy" /> : <span class="tinit">{t.name.slice(0, 1)}</span>}
+                          {t.icon ? <img src={t.icon} alt="" width="28" height="28" /> : <span class="tinit">{t.name.slice(0, 1)}</span>}
                           <span>{t.name}</span>
                         </a>
                       ))}

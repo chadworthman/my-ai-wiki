@@ -352,6 +352,8 @@ function startGraph() {
       <h3>what the lines mean</h3><p class="empty" style="font-size:13px">Each model and product's main topics, see-also links, concept articles, comparisons, who makes what, rivals that do the same job (from the across-companies chart), items that name each other, and items in the same news story or timeline entry. Lines that nearly everything would share are left out.</p>`;
   }
   intro();
+  // touch screens: there is no hover, double-click or scroll wheel
+  if (matchMedia("(pointer: coarse)").matches) document.querySelector(".hint").textContent = "tap a dot to focus, tap it again to let go · use the panel's links to open a page · pinch or + / − to zoom · drag to pan";
 
   // filters + search
   const fl = document.getElementById("filters");
