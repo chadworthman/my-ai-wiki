@@ -1174,10 +1174,11 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
   .themetog { height: 36px; }
   .tlong { display: none; } .tshort { display: inline; }
   /* tabs become a fixed bottom menu */
-  .wrap { padding-bottom: calc(68px + env(safe-area-inset-bottom)) !important; }
-  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0 0 env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); }
-  .tabs a { flex: 1 1 0; min-width: 0; text-align: center; font-size: 15px; letter-spacing: -.01em; border: 0 !important; border-top: 3px solid transparent !important; border-radius: 0 !important; padding: 19px 0 20px !important; }
-  .tabs a.on { border-top-color: var(--acc) !important; color: var(--text) !important; }
+  .wrap { padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important; }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: nowrap; gap: 5px; margin: 0; padding: 8px 6px calc(8px + env(safe-area-inset-bottom)); background: var(--panel); border-top: 1px solid var(--line); }
+  .tabs a { flex: 1 1 0; min-width: 0; text-align: center; font-size: 14px; letter-spacing: -.015em; color: var(--text) !important; background: var(--bg) !important; border: 1px solid var(--line) !important; border-radius: 8px !important; padding: 13px 0 !important; }
+  .tabs a:active { background: color-mix(in srgb, var(--acc) 12%, var(--bg)) !important; }
+  .tabs a.on { color: var(--acc) !important; background: color-mix(in srgb, var(--acc) 14%, var(--panel)) !important; border-color: var(--acc) !important; font-weight: 600; }
   .search { height: 0; overflow: hidden; }
   .search:focus-within, .search:has(input:not(:placeholder-shown)) { height: auto; overflow: visible; margin: 6px 0 4px; }
 }
