@@ -6,7 +6,7 @@ A landscape map, glossary with full articles, concepts with diagrams, model comp
 
 ## How it's built
 
-- **App:** a [SpacePress](https://spacefast.com/docs/build) app on Spacefast (server-rendered TSX compiled to PHP). Routes in `sp/app/`, shared components in `sp/components/`, theme in `sp/app.css`, tables in `sp/schema.ts`.
+- **App:** a [SpacePress](https://spacefast.com/docs/build) app on Spacefast (server-rendered TSX compiled to PHP). Routes in `sp/app/`, shared components in `sp/components/`, theme in `sp/app.css` (library green), the bookshelf logo in `sp/components/Shelf.tsx`, tables in `sp/schema.ts`.
 - **Content:** lives in the Space database, not in this repo. `tools/daily/wiki.mjs` is a small CLI over it (list/add/update/delete, fact-check queue, link checker, news aging). Seed data is in `tools/seed/`.
 - **Diagrams:** generated SVGs, `python3 tools/diagrams.py` → `public/diagrams/`.
 - **Images:** logos and preview images are fetched and self-hosted by `node tools/media/fetch.mjs` → `public/logos/`, `public/img/`.

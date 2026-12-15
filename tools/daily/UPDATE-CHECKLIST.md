@@ -57,3 +57,11 @@ that mentions the name, so nothing stale is left behind. Real changes go through
       MAKER map in tools/media/fetch.mjs if the model url isn't on the lab's own domain).
 - [ ] `equivalents`: usually the "Others" column.
 - [ ] From then on it is part of the daily lab-by-lab model check.
+
+## The bookshelf logo (sp/components/Shelf.tsx)
+The site logo is a photo: one book per AI product, with the product name and logo printed on the spine.
+Text can't be edited in the photo by the daily job, so don't touch the image.
+- [ ] A shelf product is renamed, retired or gets a new product page: update its `fallback` link in `BOOKS` (the photo stays as it is).
+- [ ] A spine's slug in `fallback` no longer resolves (/p/… or /m/… 404): point it at the new page, or `/models`.
+- Automatic: a vendor that gets a full cheat sheet (8+ rows) is linked from its spine via /book with no code change.
+- Leave a note in the check log if a shelf book is badly out of date (e.g. a product shut down); Chad redoes the photo by hand.
