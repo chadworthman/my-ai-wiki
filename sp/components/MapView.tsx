@@ -72,7 +72,8 @@ export async function loadLayers(): Promise<Layer[]> {
   const count = (who: string): number => products.filter((p) => headOf(p.maker) === who).length;
   const flabs: Lab[] = owners.filter((o) => count(o) >= 2).sort((a, b) => count(b) - count(a)).slice(0, 10).map((o) => {
     const tr = trees.filter((t) => headOf(t.maker) === o).concat([])[0];
-    const pr = products.filter((p) => headOf(p.maker) === o && p.icon)[0];
+    // logo: the company's own model list, else a product sold under its own name (Copilot, not GitHub Copilot)
+    const pr = products.filter((p) => p.maker.indexOf(o) === 0 && p.icon).concat(products.filter((p) => headOf(p.maker) === o && p.icon))[0];
     return { name: o, icon: tr && tr.icon !== "" ? tr.icon : pr ? pr.icon || "" : "" };
   });
   const coOf = (maker: string): number => {
