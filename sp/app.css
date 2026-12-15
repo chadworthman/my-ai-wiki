@@ -1174,15 +1174,19 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 /* phone header: logo row with search button and theme toggle, then one scrolling row of tabs;
    the search field stays folded away until the magnifier (a label for it) focuses it */
 .sbtn { display: none; }
+.tshort { display: none; }
 @media (max-width: 700px) {
-  .top { grid-template-columns: 1fr auto auto; grid-template-areas: "brand sbtn tog" "tabs tabs tabs" "search search search"; gap: 0 8px; }
+  .top { grid-template-columns: 1fr auto auto; grid-template-areas: "brand sbtn tog" "search search search"; gap: 0 8px; }
   .sbtn { grid-area: sbtn; display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 36px; color: var(--dim); border: 1px solid var(--line); border-radius: 4px; cursor: pointer; }
   .sbtn:hover, .top:has(.search :focus) .sbtn { color: var(--acc); border-color: var(--acc); }
   .themetog { height: 36px; }
-  .tabs { grid-area: tabs; display: flex; flex-wrap: nowrap; gap: 0; overflow-x: auto; scrollbar-width: none; margin: 6px -4px 0; }
-  .tabs::-webkit-scrollbar { display: none; }
-  .tabs a { flex: none; border: 0 !important; border-bottom: 2px solid transparent !important; padding: 9px 10px !important; }
-  .tabs a.on { border-bottom-color: var(--acc) !important; }
+  .tlong { display: none; } .tshort { display: inline; }
+  /* tabs become a fixed bottom menu; no banner ad on phones */
+  .hostedon { display: none; }
+  body { padding-bottom: calc(52px + env(safe-area-inset-bottom)); }
+  .tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 50; display: flex; flex-wrap: nowrap; gap: 0; margin: 0; padding: 0 0 env(safe-area-inset-bottom); background: var(--panel); border-top: 1px solid var(--line); }
+  .tabs a { flex: 1 1 0; min-width: 0; text-align: center; font-size: 13px; border: 0 !important; border-top: 2px solid transparent !important; border-radius: 0 !important; padding: 15px 2px 15px !important; }
+  .tabs a.on { border-top-color: var(--acc) !important; color: var(--text) !important; }
   .search { height: 0; overflow: hidden; }
   .search:focus-within, .search:has(input:not(:placeholder-shown)) { height: auto; overflow: visible; margin: 6px 0 4px; }
 }

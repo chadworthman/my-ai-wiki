@@ -191,7 +191,7 @@ export function Shell({ tab, q, children }: { tab: string; q: string; children: 
       <header class="top">
         <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><b class="wm">my-ai-<span>wiki</span></b></a>
         <nav class="tabs" aria-label="Sections">
-          <a href="/" class={tab === "map" ? "on" : ""}>10,000 ft view</a>
+          <a href="/" class={tab === "map" ? "on" : ""}><span class="tlong">10,000 ft view</span><span class="tshort">map</span></a>
           <a href="/models" class={tab === "models" ? "on" : ""}>models</a>
           <a href="/products" class={tab === "products" ? "on" : ""}>products</a>
           <a href="/glossary" class={tab === "glossary" ? "on" : ""}>glossary</a>
