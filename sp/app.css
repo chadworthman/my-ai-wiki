@@ -1137,3 +1137,6 @@ a.sheetlink span { color: var(--dim); font-size: 13px; }
 .smgroup li, .smflow li { font-size: 14px; line-height: 1.7; }
 .smflow { columns: 4 200px; column-gap: 24px; }
 .smflow li { break-inside: avoid; }
+.smap .box h2 { background: none; text-align: left; border-bottom: 0; padding: 0; text-transform: none; }
+.smtop h2 { margin-bottom: 4px; }
+.smlist h2 { margin-bottom: 10px; }
