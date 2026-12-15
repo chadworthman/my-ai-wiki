@@ -182,12 +182,6 @@ export const SUB_NEWS = [{ href: "/news", label: "news" }, { href: "/timeline", 
 export function Shell({ tab, q, children }: { tab: string; q: string; children: JSX.Element }) {
   return (
     <div class="wrap">
-      <a class="hostedon" href="https://spacefast.com/" rel="noopener" aria-label="Spacefast: Home for what your AI makes. Make it with Spacefast.">
-        <picture>
-          <source media="(max-width: 760px)" srcset="/img/hosted-on-spacefast.png" width="320" height="100" />
-          <img src="/img/hosted-on-spacefast-wide.png" alt="Spacefast: Home for what your AI makes. Make it with Spacefast." width="728" height="90" fetchpriority="high" />
-        </picture>
-      </a>
       <header class="top">
         <a class="brand" href="/"><img src="/favicon.svg" alt="" width="28" height="28" /><b class="wm">my-ai-<span>wiki</span></b></a>
         <nav class="tabs" aria-label="Sections">
