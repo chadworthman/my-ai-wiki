@@ -38,7 +38,7 @@ PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{
   echo "== $(date) =="
   claude -p "$PROMPT" \
     --max-turns 120 \
-    --allowedTools "WebSearch" "WebFetch" "Read" "Edit(./tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
+    --allowedTools "WebSearch" "WebFetch" "Read" "Edit(/$DIR/tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
     --output-format text
   # independent verifier pass over today's changes (skipped for one-off prompts)
   if [[ "$PROMPT_FILE" == "prompt.md" ]]; then
@@ -46,7 +46,7 @@ PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{
     echo "-- verifier --"
     claude -p "$VPROMPT" \
       --max-turns 120 \
-      --allowedTools "WebSearch" "WebFetch" "Read" "Edit(./tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
+      --allowedTools "WebSearch" "WebFetch" "Read" "Edit(/$DIR/tmp/**)" "Bash(node $DIR/wiki.mjs:*)" \
       --output-format text
   fi
   # self-host logos/previews for anything new, then push them so Spacefast redeploys
