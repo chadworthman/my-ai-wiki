@@ -27,6 +27,15 @@ that mentions the name, so nothing stale is left behind. Real changes go through
 - [ ] `equivalents`: replace it in every model cell.
 - [ ] `refs` the name: fix products/features/compares that still point to it as current.
 
+## A media model gets a new version (music, image, video, voice: Lyria, Veo, Nano Banana, Kling…)
+These aren't `models` rows; they live inside `products` rows (e.g. Lyria in `google-audio`).
+- [ ] `refs` the family name ("Lyria") and the previous version ("Lyria 3"), not just the new name.
+- [ ] Update every `products` row that names it: `name` if it lists versions, `what`, `workflows`,
+      `tips`, `access`, pricing fields + `priceCheckedOn`, `updatedOn`. Drop or reword anything the
+      new version changes (old model ids in example calls, shut-down APIs).
+- [ ] `refs` hits in rival products (`skip`/`alternatives` lines that point to it).
+- [ ] `equivalents`: the matching cell (music / image / video / voice) if it names a version.
+
 ## A product is discovered or launched
 - [ ] `products`: full row incl. kind, what, why, skip, workflows, tips, access, normalized pricing
       (priceModel, freeTier, priceEntry/Top, usageIn/Out/Unit, ttsPrice, pricingUrl, priceCheckedOn).
