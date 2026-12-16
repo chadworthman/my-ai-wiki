@@ -18,6 +18,19 @@ ROOT="${DIR:h:h}"
 git -C "$ROOT" pull --ff-only --quiet || echo "git pull failed; continuing with local copy" >>"$LOG"
 find tmp -name "*.json" -delete
 
+# preflight: if the database can't be reached (expired or wrong sf login), stop now
+# instead of spending two Claude runs discovering it
+if ! PRE="$(node "$DIR/wiki.mjs" list models 2>&1 >/dev/null)"; then
+  {
+    echo "== $(date) =="
+    echo "PREFLIGHT FAILED: wiki.mjs can't reach the database. Nothing ran."
+    echo "$PRE" | head -c 400; echo
+    echo "Fix on this machine: SPACEFAST_CREDENTIAL_STORE=plaintext sf login (as chad.worthman@automattic.com, team chad-team)"
+  } >>"$LOG"
+  osascript -e 'display notification "Spacefast sign-in failed; daily update skipped. See ~/Library/Logs/my-ai-wiki." with title "my-ai-wiki" sound name "Basso"' >/dev/null 2>&1 || true
+  exit 1
+fi
+
 PROMPT_FILE="${1:-prompt.md}"   # e.g. backfill.md for a one-off run
 PROMPT="$(sed -e "s|{{TODAY}}|$TODAY|g" -e "s|{{WIKI}}|$DIR/wiki.mjs|g" -e "s|{{TMP}}|$DIR/tmp|g" -e "s|{{DIR}}|$DIR|g" "$PROMPT_FILE")"
 
