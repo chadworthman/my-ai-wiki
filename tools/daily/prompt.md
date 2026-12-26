@@ -16,7 +16,8 @@ Run `node {{WIKI}} age` first.
 
 ## 2. News (table `stories`)
 - `list stories` to see what's already there.
-- Search for the most important AI news of the last ~36 hours: model launches, major product releases, research results, funding/M&A, policy, outages, notable open-weights releases. Run several searches (e.g. "AI news today", lab names, "open weights model release", "Claude", "OpenAI", "Gemini", "xAI", "Meta AI"). Prefer primary sources (company blogs, official docs) and reputable outlets.
+- Work out the window: normally the last ~36 hours. If `list checks` shows the last run was more than a day ago, cover every day since that run (search each missed day by date; the 3–8 story limit below is then per missed day).
+- Search for the most important AI news in that window: model launches, major product releases, research results, funding/M&A, policy, outages, notable open-weights releases. Run several searches (e.g. "AI news today", lab names, "open weights model release", "Claude", "OpenAI", "Gemini", "xAI", "Meta AI"). Prefer primary sources (company blogs, official docs) and reputable outlets.
 - Add 3–8 new stories that matter. Skip anything already covered (same event, even if the URL differs). For each: `title` (≤110 chars, factual), `url` (primary source if possible, ≤191 chars), `source` (outlet/company name), `summary` (1–2 sentences: what happened and why it matters to a practitioner), `storyDate` (YYYY-MM-DD the event happened), `bucket` "day", `score` 1–10 (10 = industry-changing; most stories 4–7).
 - If an existing story got bigger (follow-ups, wide adoption), raise its `score` via `update`.
 - Run `age` again after adding.

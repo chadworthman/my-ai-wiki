@@ -7,6 +7,9 @@ export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin"
 # launchd jobs can't read the login keychain; use sf's plaintext store
 # (sign in once on the job machine with: SPACEFAST_CREDENTIAL_STORE=plaintext sf login)
 export SPACEFAST_CREDENTIAL_STORE=plaintext
+# long-lived Claude token (from `claude setup-token`), kept outside the repo
+CLAUDE_TOKEN_FILE="$HOME/.config/my-ai-wiki/claude-token"
+if [[ -s "$CLAUDE_TOKEN_FILE" ]]; then export CLAUDE_CODE_OAUTH_TOKEN="$(<"$CLAUDE_TOKEN_FILE")"; fi
 DIR="${0:A:h}"
 LOGDIR="$HOME/Library/Logs/my-ai-wiki"
 mkdir -p "$LOGDIR" "$DIR/tmp"
@@ -28,6 +31,18 @@ if ! PRE="$(node "$DIR/wiki.mjs" list models 2>&1 >/dev/null)"; then
     echo "Fix on this machine: SPACEFAST_CREDENTIAL_STORE=plaintext sf login (as chad.worthman@automattic.com, team chad-team)"
   } >>"$LOG"
   osascript -e 'display notification "Spacefast sign-in failed; daily update skipped. See ~/Library/Logs/my-ai-wiki." with title "my-ai-wiki" sound name "Basso"' >/dev/null 2>&1 || true
+  exit 1
+fi
+
+# same for Claude: one tiny request proves the sign-in works
+if ! PRE="$(claude -p "Reply with OK" --max-turns 1 --output-format text </dev/null 2>&1)"; then
+  {
+    echo "== $(date) =="
+    echo "PREFLIGHT FAILED: Claude can't run. Nothing ran."
+    echo "$PRE" | head -c 400; echo
+    echo "If it's the sign-in: run claude setup-token on this machine and save the sk-ant-oat... token it prints to $CLAUDE_TOKEN_FILE"
+  } >>"$LOG"
+  osascript -e 'display notification "Claude check failed; daily update skipped. See ~/Library/Logs/my-ai-wiki." with title "my-ai-wiki" sound name "Basso"' >/dev/null 2>&1 || true
   exit 1
 fi
 
